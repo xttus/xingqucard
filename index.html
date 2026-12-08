@@ -271,6 +271,16 @@
   .pack-3d-shell.squishing {
     transition: none !important;
   }
+  .pack-3d-shell.pack-charge {
+    animation: packChargeTremor 0.23s ease-in-out;
+  }
+  @keyframes packChargeTremor {
+    0% { transform: scale(1) translate(0, 0); }
+    25% { transform: scale(1.03, 0.97) translate(-2px, 1px); }
+    55% { transform: scale(0.97, 1.03) translate(2px, -1px); }
+    82% { transform: scale(1.04, 0.96) translate(-1px, 2px); }
+    100% { transform: scale(1.02) translate(0, 0); }
+  }
   .pack-3d-shell.sink-away {
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
     transform: translateY(155px) scale(0.84) rotateZ(4deg) !important;
@@ -330,25 +340,27 @@
     opacity: 1 !important;
     transform: translateY(-112px) scale(1.12) !important;
     box-shadow:
-      0 26px 56px rgba(0, 0, 0, 0.50),
-      0 0 64px rgba(var(--accent-rgb), 0.98),
-      0 0 24px rgba(255, 255, 255, 0.65);
+      0 26px 56px rgba(0, 0, 0, 0.42),
+      0 0 96px rgba(var(--accent-rgb), 0.98),
+      0 0 38px rgba(255, 255, 255, 0.65);
   }
 
-  /* 撕口体积光束扇面（拖拽时从裂口渐强透光，撕断瞬间向天空喷涌出货光柱） */
+  /* 撕口体积光束扇面（360° 全方向羽化衰减，上下左右均在边界内归零，绝不出现裁切横线） */
   .tear-light-fan {
     position: absolute;
-    bottom: 290px;
-    left: -88px;
-    width: 420px;
-    height: 330px;
-    z-index: 6;
+    bottom: 110px;
+    left: -158px;
+    width: 560px;
+    height: 590px;
+    z-index: 4;
     pointer-events: none;
     opacity: 0;
-    transform-origin: 50% 100%;
+    transform-origin: 50% 68%;
     transform: scaleY(0.15);
     will-change: transform, opacity, left, clip-path;
     mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(ellipse 46% 44% at 50% 54%, #000 0%, rgba(0,0,0,0.82) 32%, rgba(0,0,0,0.20) 64%, rgba(0,0,0,0) 92%);
+    mask-image: radial-gradient(ellipse 46% 44% at 50% 54%, #000 0%, rgba(0,0,0,0.82) 32%, rgba(0,0,0,0.20) 64%, rgba(0,0,0,0) 92%);
   }
   .tear-light-fan.spring-back {
     transition: opacity 0.3s ease, transform 0.35s ease;
@@ -356,62 +368,66 @@
   .tear-light-fan .light-rays {
     position: absolute;
     inset: 0;
-    background: repeating-conic-gradient(
-      from -58deg at 50% 100%,
-      rgba(255, 255, 255, 0.72) 0deg 5deg,
-      rgba(var(--accent-rgb), 0.48) 5deg 11deg,
-      rgba(var(--accent-rgb), 0) 11deg 18deg,
-      rgba(255, 255, 255, 0.56) 18deg 22deg,
-      rgba(var(--accent-rgb), 0) 22deg 31deg
+    background: conic-gradient(
+      from -54deg at 50% 68%,
+      rgba(var(--accent-rgb), 0) 0deg,
+      rgba(var(--accent-rgb), 0.36) 8deg,
+      rgba(255, 255, 255, 0.54) 14deg,
+      rgba(var(--accent-rgb), 0.12) 22deg,
+      rgba(var(--accent-rgb), 0.46) 32deg,
+      rgba(255, 255, 255, 0.68) 40deg,
+      rgba(var(--accent-rgb), 0.40) 48deg,
+      rgba(var(--accent-rgb), 0.10) 56deg,
+      rgba(255, 255, 255, 0.66) 66deg,
+      rgba(var(--accent-rgb), 0.48) 74deg,
+      rgba(var(--accent-rgb), 0.12) 84deg,
+      rgba(255, 255, 255, 0.50) 92deg,
+      rgba(var(--accent-rgb), 0.32) 100deg,
+      rgba(var(--accent-rgb), 0) 108deg,
+      rgba(var(--accent-rgb), 0) 360deg
     );
-    -webkit-mask-image: radial-gradient(ellipse 64% 92% at 50% 100%, #000 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0) 92%);
-    mask-image: radial-gradient(ellipse 64% 92% at 50% 100%, #000 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0) 92%);
-    filter: blur(4px);
+    filter: blur(14px);
   }
   .tear-light-fan .light-pillar {
     position: absolute;
-    left: 22%;
-    right: 22%;
-    top: 0;
-    bottom: 0;
-    background: linear-gradient(
-      to top,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(var(--accent-rgb), 0.72) 28%,
-      rgba(var(--accent-rgb), 0.28) 64%,
-      rgba(var(--accent-rgb), 0) 100%
+    inset: 0;
+    background: radial-gradient(
+      ellipse 44% 44% at 50% 56%,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(var(--accent-rgb), 0.78) 28%,
+      rgba(var(--accent-rgb), 0.34) 56%,
+      rgba(var(--accent-rgb), 0) 86%
     );
-    filter: blur(18px);
-    transform: scaleX(0.7);
+    filter: blur(22px);
   }
   .tear-light-fan .light-core {
     position: absolute;
-    left: 20%;
-    right: 20%;
-    bottom: -14px;
-    height: 76px;
+    left: 16%;
+    right: 16%;
+    top: 56%;
+    height: 120px;
     border-radius: 50%;
     background: radial-gradient(
-      ellipse at 50% 65%,
+      ellipse at 50% 50%,
       #ffffff 0%,
-      rgba(255, 255, 255, 0.9) 28%,
-      rgba(var(--accent-rgb), 0.75) 58%,
+      rgba(255, 255, 255, 0.88) 28%,
+      rgba(var(--accent-rgb), 0.76) 58%,
       rgba(var(--accent-rgb), 0) 100%
     );
-    filter: blur(10px);
+    filter: blur(18px);
   }
   .tear-light-fan.burst {
-    transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
     opacity: 1 !important;
-    transform: scale(1.16, 1.34) !important;
+    transform: scale(1.22, 1.18) !important;
   }
   .tear-light-fan.burst .light-rays {
-    animation: rayShimmer 0.75s ease-out forwards;
+    animation: rayShimmer 0.95s ease-out forwards;
   }
   @keyframes rayShimmer {
-    0% { transform: scaleX(0.65); opacity: 0.75; }
-    35% { transform: scaleX(1.12); opacity: 1; }
-    100% { transform: scaleX(1.24); opacity: 0.92; }
+    0% { transform: scaleX(0.76); opacity: 0.72; }
+    40% { transform: scaleX(1.06); opacity: 1; }
+    100% { transform: scaleX(1.14); opacity: 0.92; }
   }
 
   /* 实时跟手的不规则裂口 + 内部光效层（严格随 progress 裁剪显示） */
@@ -1812,10 +1828,13 @@
       <div class="card-tilt-hint" id="card-tilt-hint">👆 手指在卡面滑动，赏玩彩虹金属镭射反光</div>
     </div>
 
-    <button class="btn-tactile" id="btn-go-quiz" style="opacity:0;pointer-events:none;transition:opacity 0.35s ease;">
-      <span class="btn-dot"></span>
-      <span>立刻开练（15 秒）</span>
-    </button>
+    <div class="btn-row" id="reveal-actions" style="opacity:0;pointer-events:none;transition:opacity 0.35s ease;">
+      <button class="btn-outline" id="btn-reveal-again" type="button">再撕一包</button>
+      <button class="btn-tactile" id="btn-go-quiz" type="button">
+        <span class="btn-dot"></span>
+        <span>立刻开练（15 秒）</span>
+      </button>
+    </div>
   </section>
 
   <!-- ========== 状态 3：15 秒微训练 ========== -->
@@ -2315,70 +2334,77 @@ function spawnTearMistAndFoil(x, y, color, intensity = 1) {
   const mistCount = Math.ceil(2 * intensity);
   for (let i = 0; i < mistCount; i++) {
     mists.push({
-      x: x + (Math.random() - 0.5) * 20,
-      y: y + (Math.random() - 0.5) * 6,
-      vx: (Math.random() - 0.5) * 1.1,
-      vy: -2.0 - Math.random() * 2.6,
-      r: 16 + Math.random() * 24,
-      grow: 0.55 + Math.random() * 0.45,
+      x: x + (Math.random() - 0.5) * 24,
+      y: y + (Math.random() - 0.5) * 8,
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: -2.2 - Math.random() * 2.4,
+      r: 18 + Math.random() * 28,
+      grow: 0.6 + Math.random() * 0.5,
       rgb,
-      alpha: 0.42 + Math.random() * 0.24,
-      decay: 0.015 + Math.random() * 0.008
+      alpha: 0.36 + Math.random() * 0.22,
+      decay: 0.012 + Math.random() * 0.007
     });
   }
-  if (Math.random() < 0.72) {
-    streaks.push({
-      x: x + (Math.random() - 0.5) * 16,
-      y: y,
-      vx: (Math.random() - 0.5) * 1.8,
-      vy: -5.5 - Math.random() * 5.0,
-      len: 22 + Math.random() * 26,
-      width: 1.4 + Math.random() * 1.4,
-      rgb,
-      alpha: 0.85,
-      decay: 0.036 + Math.random() * 0.02
-    });
-  }
-  const pCount = Math.ceil(3 * intensity);
+  const pCount = Math.ceil(2.5 * intensity);
   for (let i = 0; i < pCount; i++) {
-    const isFoil = Math.random() < 0.42;
-    const angle = -Math.PI * 0.88 + Math.random() * Math.PI * 0.76;
-    const speed = 1.8 + Math.random() * 4.8;
+    const isFoil = Math.random() < 0.35;
+    const angle = -Math.PI * 0.85 + Math.random() * Math.PI * 0.70;
+    const speed = 1.6 + Math.random() * 4.2;
     particles.push({
       x, y,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 1.8,
-      w: isFoil ? (4 + Math.random() * 5) : (3 + Math.random() * 4),
-      h: isFoil ? (2 + Math.random() * 3) : (3 + Math.random() * 4),
+      vy: Math.sin(angle) * speed - 2.0,
+      w: isFoil ? (3.5 + Math.random() * 4.5) : (2.5 + Math.random() * 4.0),
+      h: isFoil ? (2 + Math.random() * 2.5) : (2.5 + Math.random() * 4.0),
       rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.35,
-      color: isFoil ? (Math.random() < 0.5 ? "#f8fafc" : "#cbd5e1") : (Math.random() < 0.55 ? "#ffffff" : color),
+      vrot: (Math.random() - 0.5) * 0.28,
+      color: isFoil ? (Math.random() < 0.5 ? "#f8fafc" : "#cbd5e1") : (Math.random() < 0.5 ? "#ffffff" : color),
       shape: isFoil ? "foil" : "star",
       gravity: isFoil ? 0.16 : -0.04,
-      drag: 0.985,
+      drag: 0.982,
       alpha: 1,
-      decay: 0.018 + Math.random() * 0.016
+      decay: 0.014 + Math.random() * 0.014
     });
   }
 }
 
-// 撕断瞬间：向天空扇形喷涌的高亮光束丝线
-function spawnTearLightStreaks(cx, cy, color, count = 24) {
+// 撕断与变色瞬间：宽幅上升的发光星尘与大范围彩色光雾
+function spawnTearStarDust(cx, cy, color, count = 26) {
   const rgb = hexToRgbStr(color);
   for (let i = 0; i < count; i++) {
-    const spread = (Math.random() - 0.5) * 1.15;
+    const spread = (Math.random() - 0.5) * 1.28;
     const ang = -Math.PI / 2 + spread;
-    const speed = 7.5 + Math.random() * 10.5;
-    streaks.push({
-      x: cx + (Math.random() - 0.5) * 140,
-      y: cy + (Math.random() - 0.5) * 10,
+    const speed = 2.8 + Math.random() * 6.8;
+    const isStar = Math.random() < 0.62;
+    particles.push({
+      x: cx + (Math.random() - 0.5) * 220,
+      y: cy + (Math.random() - 0.5) * 18,
       vx: Math.cos(ang) * speed,
-      vy: Math.sin(ang) * speed,
-      len: 42 + Math.random() * 64,
-      width: 1.6 + Math.random() * 2.4,
-      rgb,
+      vy: Math.sin(ang) * speed - 1.2,
+      w: isStar ? (3.2 + Math.random() * 5.4) : (2.4 + Math.random() * 3.8),
+      h: isStar ? (3.2 + Math.random() * 5.4) : (2.4 + Math.random() * 3.8),
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.18,
+      color: Math.random() < 0.42 ? "#ffffff" : color,
+      shape: isStar ? "star" : "mote",
+      gravity: -0.05,
+      drag: 0.978,
       alpha: 0.96,
-      decay: 0.022 + Math.random() * 0.018
+      decay: 0.010 + Math.random() * 0.011
+    });
+  }
+  // 宽幅柔和上升体积光雾，包裹卡牌两侧与上方
+  for (let i = 0; i < 8; i++) {
+    mists.push({
+      x: cx + (Math.random() - 0.5) * 200,
+      y: cy - Math.random() * 18,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: -2.2 - Math.random() * 2.2,
+      r: 36 + Math.random() * 44,
+      grow: 0.95 + Math.random() * 0.55,
+      rgb,
+      alpha: 0.48 + Math.random() * 0.18,
+      decay: 0.009 + Math.random() * 0.005
     });
   }
 }
@@ -2544,6 +2570,12 @@ function drawFXLoop() {
       ctx.fill();
     } else if (p.shape === "foil") {
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    } else if (p.shape === "mote") {
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(0, 0, p.w * 0.55, 0, Math.PI * 2);
+      ctx.fill();
     } else {
       const s = p.w;
       ctx.beginPath();
@@ -2828,6 +2860,11 @@ function showScreen(id, collectorMode = false) {
   document.body.classList.toggle("collector-mode", collectorMode);
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
+}
+
+function setNeutralWhiteTheme() {
+  document.documentElement.style.setProperty("--accent", "#f8fafc");
+  document.documentElement.style.setProperty("--accent-rgb", "248, 250, 252");
 }
 
 function setThemeColor(rarity) {
@@ -3142,14 +3179,15 @@ function prepareNewPack() {
   }
   currentCard = GachaEngine.draw();
   packCount++;
-  setThemeColor("R");
+  // 未拆封及撕包初期统一使用中性纯白光，绝不提前暴露稀有度
+  setNeutralWhiteTheme();
   document.body.classList.remove("tear-burst-mode");
 
   tearState = "idle";
   activeTearPointerId = null;
   setSpringBackClasses(false);
 
-  tearPackShell.classList.remove("sink-away", "squish", "squishing", "dragging");
+  tearPackShell.classList.remove("sink-away", "squish", "squishing", "dragging", "pack-charge");
   tearPackShell.style.transform = "";
   tearShadow.style.opacity = "1";
   tearShadow.style.transform = "";
@@ -3169,7 +3207,7 @@ function prepareNewPack() {
 
   tearLightFan.classList.remove("burst");
   tearLightFan.style.opacity = "0";
-  tearLightFan.style.left = "-206px";
+  tearLightFan.style.left = "-276px";
   tearLightFan.style.clipPath = "inset(0 100% 0 0)";
   tearLightFan.style.transform = "scale(0.18, 0.15)";
 
@@ -3189,7 +3227,7 @@ function prepareNewPack() {
   innerCardPeek.style.transform = "translateY(28px) scale(0.92)";
 }
 
-// 核心：将任意进度 p ∈ [0, 1] 实时映射到渐进撕裂裂口、封条卷曲、拉扯形变和内部光效
+// 核心：将任意进度 p ∈ [0, 1] 实时映射到渐进撕裂裂口、封条卷曲、拉扯形变和纯白微光（全程不剧透稀有度）
 function applyTearProgress(progress, speed = 0, emitFX = false, zoneRect = null) {
   const p = Math.max(0, Math.min(1, progress));
   const pct = p * 100;
@@ -3197,15 +3235,13 @@ function applyTearProgress(progress, speed = 0, emitFX = false, zoneRect = null)
   const trackW = Math.max(1, rect.width - 34);
   const maxX = Math.max(1, trackW - 44);
 
-  if (p > 0.28) setThemeColor(currentCard.rarity);
-
   // 1. 荧光绿易撕拉片随手指拉扯微翘，与铝箔撕口连为一体
   tearTab.style.left = `${-8 + p * maxX}px`;
   tearTab.style.transform = `translateY(${-p * 12}px) rotateZ(${-8 - p * 14}deg) scale(${1 + p * 0.05})`;
   tearCutGlow.style.width = `${pct}%`;
   tearHint.style.opacity = String(Math.max(0, 1 - p * 2.6));
 
-  // 2. 双层封条实时拆分：右侧未撕段不动，左侧已撕段以当前撕裂点为支点向上翻卷！
+  // 2. 双层封条实时拆分：右侧未撕段不动，左侧已撕段以当前撕裂点为支点向上翻卷
   foilTopSealed.style.clipPath = `inset(0 0 0 ${pct}%)`;
   foilTopTorn.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
   foilTopTorn.style.transformOrigin = `${Math.min(96, pct + 2)}% 92%`;
@@ -3215,32 +3251,31 @@ function applyTearProgress(progress, speed = 0, emitFX = false, zoneRect = null)
   const skewX = -p * 9;
   foilTopTorn.style.transform = `translate(${p * 6}px, ${liftY}px) rotateZ(${rotZ}deg) rotateX(${rotX}deg) skewX(${skewX}deg)`;
 
-  // 3. 不规则裂口与体积光束严格对齐“已撕开的左侧口子”，右侧未撕部分完全遮挡不漏光
+  // 3. 裂口仅透出中性白光，严格对齐已撕开的左侧口子
   tearCrackLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
   tearCrackLayer.style.opacity = String(Math.min(1, p * 2.8));
   if (p > 0.06) {
     const lp = Math.min(1, (p - 0.06) / 0.69);
     const slitWidth = p * 236;
     const slitCenterX = 4 + slitWidth * 0.5;
-    // 光源中心实时落在已撕裂口的正中，右侧在未撕封口边界精确裁切
-    tearLightFan.style.left = `${(slitCenterX - 210).toFixed(1)}px`;
-    const localSealedX = 210 + slitWidth * 0.5;
-    const clipRight = Math.max(0, 420 - localSealedX - 10);
+    tearLightFan.style.left = `${(slitCenterX - 280).toFixed(1)}px`;
+    const localSealedX = 280 + slitWidth * 0.5;
+    const clipRight = Math.max(0, 560 - localSealedX - 10);
     tearLightFan.style.clipPath = `inset(0px ${clipRight.toFixed(1)}px 0px 0px)`;
-    tearLightFan.style.opacity = String((0.18 + lp * 0.72).toFixed(3));
-    const fanTilt = -12 * (1 - lp);
-    tearLightFan.style.transform = `rotateZ(${fanTilt.toFixed(1)}deg) scale(${(0.24 + lp * 0.58).toFixed(3)}, ${(0.22 + lp * 0.72).toFixed(3)})`;
+    tearLightFan.style.opacity = String((0.18 + lp * 0.68).toFixed(3));
+    const fanTilt = -10 * (1 - lp);
+    tearLightFan.style.transform = `rotateZ(${fanTilt.toFixed(1)}deg) scale(${(0.24 + lp * 0.54).toFixed(3)}, ${(0.22 + lp * 0.68).toFixed(3)})`;
   } else {
     tearLightFan.style.opacity = "0";
     tearLightFan.style.clipPath = "inset(0 100% 0 0)";
   }
 
-  // 4. 袋内卡片仅从已撕开的裂口区域逐渐露头
+  // 4. 袋内卡片仅露中性银白轮廓背影，不暴露稀有度
   if (p > 0.14) {
     const openP = Math.min(1, (p - 0.14) / 0.62);
     innerCardPeek.style.clipPath = `inset(0 ${Math.max(0, 100 - pct - 6)}% 0 0)`;
-    innerCardPeek.style.opacity = String(Math.min(0.95, openP * 1.1));
-    innerCardPeek.style.transform = `translateY(${28 - openP * 32}px) scale(${0.92 + openP * 0.06})`;
+    innerCardPeek.style.opacity = String(Math.min(0.92, openP * 1.05));
+    innerCardPeek.style.transform = `translateY(${28 - openP * 28}px) scale(${0.92 + openP * 0.05})`;
   } else {
     innerCardPeek.style.opacity = "0";
     innerCardPeek.style.clipPath = "inset(0 100% 0 0)";
@@ -3259,13 +3294,12 @@ function applyTearProgress(progress, speed = 0, emitFX = false, zoneRect = null)
   tearGlare.style.setProperty("--gy", `${20 + p * 24}%`);
   tearGlare.style.setProperty("--gang", `${95 + p * 58}deg`);
 
-  // 6. 撕裂音效与星光雾气/碎屑
+  // 6. 撕裂音效与中性纯白星雾/银色铝箔碎屑
   if (emitFX) {
     SoundFX.playTear(p, speed);
     const sparkX = rect.left + 18 + p * maxX + 26;
     const sparkY = rect.top + rect.height / 2;
-    const mistColor = p > 0.28 ? RARITY_CONFIG[currentCard.rarity].hex : "#facc15";
-    spawnTearMistAndFoil(sparkX, sparkY, mistColor, p > 0.5 ? 1.35 : 0.9);
+    spawnTearMistAndFoil(sparkX, sparkY, "#ffffff", p > 0.5 ? 1.15 : 0.8);
   }
 }
 
@@ -3287,7 +3321,7 @@ function snapBackTear() {
   tearCrackLayer.style.clipPath = "inset(0 100% 0 0)";
   tearCrackLayer.style.opacity = "0";
   tearLightFan.style.opacity = "0";
-  tearLightFan.style.left = "-206px";
+  tearLightFan.style.left = "-276px";
   tearLightFan.style.clipPath = "inset(0 100% 0 0)";
   tearLightFan.style.transform = "scale(0.18, 0.15)";
   tearTab.style.left = "-8px";
@@ -3297,14 +3331,18 @@ function snapBackTear() {
   innerCardPeek.style.opacity = "0";
   innerCardPeek.style.clipPath = "inset(0 100% 0 0)";
   innerCardPeek.style.transform = "translateY(28px) scale(0.92)";
-  setThemeColor("R");
+  setNeutralWhiteTheme();
 
   setTimeout(() => {
     if (tearState === "idle") setSpringBackClasses(false);
   }, 450);
 }
 
-// 撕断完成：环境微暗对比 + 体积光束扇面喷涌 + 光线流/星雾 + 铝箔碎片飞出 + 卡牌升空
+// 分阶段稀有度揭晓高潮：
+// Beat 1 (0ms)    铝箔撕断 + 中性纯白蓄力微震（320ms 悬念清晰可见）
+// Beat 2 (320ms)  白光绽放转为稀有度色 + 音效 + 震动 + 上升星尘光雾
+// Beat 3 (420ms)  自动弹卡（在稀有度光柱中完整停留展示 ~600ms，看得清清楚楚）
+// Beat 4 (1120ms) 无缝切入黑曜石展台并立刻翻面揭晓
 function completeTear(zoneRect) {
   if (tearState === "done") return;
   tearState = "done";
@@ -3316,12 +3354,16 @@ function completeTear(zoneRect) {
   }
 
   const cfg = RARITY_CONFIG[currentCard.rarity];
-  setThemeColor(currentCard.rarity);
+  const root = document.documentElement.style;
+  const rect = zoneRect || tearZone.getBoundingClientRect();
+  const mouthY = rect.top + rect.height / 2;
+
+  // === Beat 1 (0ms): 撕断瞬间，中性纯白光 + 320ms 短暂蓄力 ===
+  setNeutralWhiteTheme();
   setSpringBackClasses(false);
   tearPackShell.classList.remove("dragging");
   tearPackShell.style.transform = "";
-
-  // 压暗背景提升光线对比度，并自然衔接后续黑曜石展台
+  tearPackShell.classList.add("pack-charge");
   document.body.classList.add("tear-burst-mode");
 
   tearHint.style.opacity = "0";
@@ -3330,46 +3372,60 @@ function completeTear(zoneRect) {
   tearCutGlow.style.width = "100%";
   tearCrackLayer.style.clipPath = "inset(0 0 0 0)";
   tearCrackLayer.style.opacity = "1";
-  // 顶部封条完全扯飞后，解除右侧裁切并居中全口喷涌体积光柱
-  tearLightFan.style.left = "-88px";
+  tearLightFan.style.left = "-158px";
   tearLightFan.style.clipPath = "none";
   tearLightFan.classList.add("burst");
   btnTapOpen.disabled = true;
   btnTapOpen.style.opacity = "0.4";
 
-  // 合并顶部封条并卷飞 + 顶部铝箔碎片四散飞出
   foilTopSealed.style.opacity = "0";
   foilTopTorn.classList.add("fly-away");
 
   SoundFX.playTearSnap();
-  Haptics.vibrate([35, 30, 50]);
+  Haptics.vibrate(28);
+  spawnTopFoilShards(viewW / 2, mouthY, "#ffffff");
+  spawnTearStarDust(viewW / 2, mouthY, "#ffffff", 16);
 
-  const rect = zoneRect || tearZone.getBoundingClientRect();
-  const mouthY = rect.top + rect.height / 2;
-  const streakCount = currentCard.rarity === "SSR" ? 34 : (currentCard.rarity === "SR" ? 26 : 20);
-  spawnTopFoilShards(viewW / 2, mouthY, cfg.hex);
-  spawnTearLightStreaks(viewW / 2, mouthY, cfg.hex, streakCount);
-  setTimeout(() => spawnTearLightStreaks(viewW / 2, mouthY, "#ffffff", Math.round(streakCount * 0.55)), 95);
-  for (let i = 0; i < 4; i++) {
-    setTimeout(() => {
-      spawnTearMistAndFoil(viewW / 2 + (Math.random() - 0.5) * 90, mouthY, cfg.hex, 1.8);
-    }, i * 65);
-  }
-  triggerCamShake(1);
+  // === Beat 2 (320ms): 蓄力转色！纯白光瞬间染成稀有度色并持续绽放 ===
+  setTimeout(() => {
+    tearPackShell.classList.remove("pack-charge");
+    setThemeColor(currentCard.rarity);
+    root.setProperty("--flash-peak", String(cfg.flashPeak));
+    root.setProperty("--flash-dur", cfg.flashDur);
+    root.setProperty("--flash-mid", cfg.flashMid);
 
+    screenFlash.classList.remove("pop");
+    void screenFlash.offsetWidth;
+    screenFlash.classList.add("pop");
+
+    triggerCamShake(cfg.shakeLevel || 1);
+    SoundFX.playReveal(cfg.audio);
+    Haptics.vibrate(cfg.vibrate);
+
+    const dustCount = currentCard.rarity === "SSR" ? 44 : (currentCard.rarity === "SR" ? 34 : 24);
+    spawnTearStarDust(viewW / 2, mouthY, cfg.hex, dustCount);
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => {
+        spawnTearMistAndFoil(viewW / 2 + (Math.random() - 0.5) * 96, mouthY, cfg.hex, 1.7);
+      }, i * 85);
+    }
+  }, 320);
+
+  // === Beat 3 (420ms): 自动弹卡，在稀有度光柱中升空展示 ===
   setTimeout(() => {
     innerCardPeek.classList.add("pull-out");
     tearShadow.style.opacity = "0";
-  }, 150);
+  }, 420);
 
   setTimeout(() => {
     tearPackShell.classList.add("sink-away");
-  }, 390);
+  }, 800);
 
+  // === Beat 4 (1120ms): 无缝切入黑曜石展台并翻面揭晓 ===
   setTimeout(() => {
     document.body.classList.remove("tear-burst-mode");
     playRevealSequence(currentCard);
-  }, 720);
+  }, 1120);
 }
 
 // 点击拆包降级操作（完整演示渐进撕裂 -> 75% 自动完成）
@@ -3464,14 +3520,16 @@ document.addEventListener("visibilitychange", () => {
 const flipCard = document.getElementById("flip-card");
 const cardBackGlow = document.getElementById("card-back-glow");
 const revealBanner = document.getElementById("reveal-banner");
+const revealActions = document.getElementById("reveal-actions");
 const btnGoQuiz = document.getElementById("btn-go-quiz");
+const btnRevealAgain = document.getElementById("btn-reveal-again");
 const tiltHint = document.getElementById("card-tilt-hint");
 
 function playRevealSequence(card) {
   const cfg = RARITY_CONFIG[card.rarity] || RARITY_CONFIG.N;
   const root = document.documentElement.style;
 
-  // 仅通过参数注入控制不同稀有度的光效、色彩、翻转圈数与爆闪强度
+  // 承接撕断瞬间的变色与弹卡动势，无缝完成翻面揭晓（不再二次停顿蓄力）
   setThemeColor(card.rarity);
   root.setProperty("--flip-deg", cfg.flipDeg);
   root.setProperty("--flip-dur", cfg.flipDur);
@@ -3479,12 +3537,12 @@ function playRevealSequence(card) {
   root.setProperty("--flash-dur", cfg.flashDur);
   root.setProperty("--flash-mid", cfg.flashMid);
 
-  flipCard.className = "flip-card";
+  flipCard.className = "flip-card enter";
   cardBackGlow.classList.remove("show");
   revealBanner.classList.remove("show");
   tiltHint.classList.remove("show");
-  btnGoQuiz.style.opacity = "0";
-  btnGoQuiz.style.pointerEvents = "none";
+  revealActions.style.opacity = "0";
+  revealActions.style.pointerEvents = "none";
   resetCardTilt();
 
   document.getElementById("reveal-serial").textContent = `NO.0${card.id} // 2K26`;
@@ -3502,31 +3560,21 @@ function playRevealSequence(card) {
 
   showScreen("screen-2", true);
 
-  requestAnimationFrame(() => flipCard.classList.add("enter"));
-  setTimeout(() => flipCard.classList.add("charging"), 180);
-
-  setTimeout(() => {
-    flipCard.classList.remove("charging");
-    flipCard.classList.add("flipped");
-    cardBackGlow.classList.add("show");
-    revealBanner.classList.add("show");
-
-    // 共享爆闪、震屏、粒子、音效、震动全部按 cfg 参数执行
-    screenFlash.classList.remove("pop");
-    void screenFlash.offsetWidth;
-    screenFlash.classList.add("pop");
-
-    triggerCamShake(cfg.shakeLevel);
-    SoundFX.playReveal(cfg.audio);
-    spawnGachaBurst(cfg);
-    Haptics.vibrate(cfg.vibrate);
-
+  // 卡片承接弹射直接翻转揭晓，并爆发稀有度星芒冲击波
+  requestAnimationFrame(() => {
     setTimeout(() => {
-      btnGoQuiz.style.opacity = "1";
-      btnGoQuiz.style.pointerEvents = "auto";
-      tiltHint.classList.add("show");
-    }, card.rarity === "SSR" ? 660 : 420);
-  }, cfg.revealDelay);
+      flipCard.classList.add("flipped");
+      cardBackGlow.classList.add("show");
+      revealBanner.classList.add("show");
+      spawnGachaBurst(cfg);
+
+      setTimeout(() => {
+        revealActions.style.opacity = "1";
+        revealActions.style.pointerEvents = "auto";
+        tiltHint.classList.add("show");
+      }, card.rarity === "SSR" ? 540 : 340);
+    }, 65);
+  });
 }
 
 // 收藏卡 3D 视差倾斜（统一 Pointer Events）
@@ -3583,6 +3631,12 @@ cardScene.addEventListener("pointerleave", e => {
 btnGoQuiz.addEventListener("pointerup", () => {
   SoundFX.playSquish();
   enterQuiz();
+});
+
+btnRevealAgain.addEventListener("pointerup", () => {
+  SoundFX.playSquish();
+  prepareNewPack();
+  showScreen("screen-1", false);
 });
 
 /* ================= 10. 状态 3：15 秒微训练 ================= */
