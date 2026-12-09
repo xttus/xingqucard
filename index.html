@@ -866,15 +866,8 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     border-radius: 22px;
-    padding: 7px;
-    background:
-      linear-gradient(var(--bezel-ang, 130deg),
-        #e2e8f0 0%,
-        #38bdf8 20%,
-        #b8ff00 38%,
-        #facc15 54%,
-        #c084fc 74%,
-        #f8fafc 100%);
+    padding: var(--card-bezel-pad, 7px);
+    background: var(--card-bezel-bg, linear-gradient(var(--bezel-ang, 130deg), #e2e8f0 0%, #38bdf8 24%, #facc15 58%, #c084fc 84%, #f8fafc 100%));
     box-shadow:
       0 26px 54px rgba(0, 0, 0, 0.78),
       0 0 0 1px rgba(255, 255, 255, 0.35),
@@ -917,66 +910,164 @@
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 16px;
+    border-radius: 15px;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 34%, rgba(var(--accent-rgb), 0.28) 0%, transparent 60%),
-      linear-gradient(165deg, #1a2033 0%, #0d101b 55%, #161428 100%);
+    background: #0d101b;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+  }
+  .tcg-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* L1 · 背景氛围层（微沉底层视差） */
+  .tcg-layer-l1 {
+    z-index: 1;
+    inset: -14px;
+    background: var(--l1-bg);
+    transform: translate3d(var(--px-l1, 0px), var(--py-l1, 0px), 0);
+    transition: transform 0.08s linear;
+  }
+
+  /* L2 · 中性金属卡框层（fullbleed 模式下自动弱化，让插画呼吸） */
+  .tcg-layer-l2 {
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    opacity: 0.92;
+    transition: opacity 0.25s ease;
+  }
+  .tcg-inner[data-art-mode="fullbleed"] .tcg-layer-l2 {
+    z-index: 4;
+    opacity: 0.52;
+  }
+
+  /* L3 · 核心美术资产层（透明角色 cutout vs 全幅故事插画 fullbleed） */
+  .tcg-layer-l3 {
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate3d(var(--px-l3, 0px), var(--py-l3, 0px), 0);
+    transition: transform 0.08s linear;
+  }
+  .tcg-inner[data-art-mode="cutout"] .tcg-layer-l3 {
+    padding: 42px 14px 128px;
+  }
+  .tcg-inner[data-art-mode="cutout"] .tcg-l3-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: translateY(var(--art-offset-y, 0px)) scale(var(--art-scale, 1));
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.58));
+  }
+  .tcg-inner[data-art-mode="fullbleed"] .tcg-layer-l3 {
+    inset: -14px;
+    padding: 0;
+  }
+  .tcg-inner[data-art-mode="fullbleed"] .tcg-l3-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateY(var(--art-offset-y, 0px)) scale(calc(var(--art-scale, 1) * 1.06));
+  }
+  .tcg-l3-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tcg-l3-fallback svg {
+    width: 152px;
+    height: 152px;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65));
+  }
+
+  /* L4 · 动态镭射与角度响应闪粉层（位于 L3 之上、L5 之下） */
+  .tcg-layer-l4 {
+    z-index: 5;
+    overflow: hidden;
+  }
+  .tcg-l4-texture {
+    position: absolute;
+    inset: 0;
+    opacity: var(--l4-tex-op, 0.16);
+    background-image:
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.26) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 6px);
+  }
+  .tcg-l4-holo {
+    position: absolute;
+    inset: -38%;
+    opacity: var(--l4-holo-op, 0.42);
+    mix-blend-mode: color-dodge;
+    background: linear-gradient(
+      118deg,
+      transparent 20%,
+      rgba(56, 189, 248, 0.58) 35%,
+      rgba(184, 255, 0, 0.48) 45%,
+      rgba(250, 204, 21, 0.56) 54%,
+      rgba(192, 132, 252, 0.60) 64%,
+      transparent 80%
+    );
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0);
+    transition: transform 0.08s linear;
+  }
+  /* 角度响应细碎闪粉（仅 SR / SSR 显著开启） */
+  .tcg-l4-sparkle {
+    position: absolute;
+    inset: -24px;
+    opacity: var(--l4-sparkle-op, 0);
+    mix-blend-mode: screen;
+    background-image:
+      radial-gradient(circle at 18% 24%, #ffffff 0 1.2px, transparent 2px),
+      radial-gradient(circle at 74% 32%, rgba(250,204,21,0.95) 0 1.4px, transparent 2.4px),
+      radial-gradient(circle at 42% 62%, #ffffff 0 1.1px, transparent 2px),
+      radial-gradient(circle at 84% 72%, rgba(56,189,248,0.95) 0 1.3px, transparent 2.2px),
+      radial-gradient(circle at 26% 80%, rgba(192,132,252,0.95) 0 1.2px, transparent 2.2px),
+      radial-gradient(circle at 60% 18%, #ffffff 0 1px, transparent 1.8px);
+    background-size: 92px 92px;
+    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+    transition: transform 0.08s linear;
+  }
+  .tcg-l4-glare {
+    position: absolute;
+    inset: 0;
+    opacity: var(--l4-glare-op, 0.34);
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 28%),
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.16) 36%,
+      transparent 68%
+    );
+  }
+
+  /* L5 · 文字信息层（最前层轻微视差 + 底部可读性暗幕） */
+  .tcg-layer-l5 {
+    z-index: 6;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-  }
-  .tcg-texture {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.16;
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(255,255,255,0.22) 0px,
-      rgba(255,255,255,0.22) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-  }
-  .tcg-holo {
-    position: absolute;
-    inset: -35%;
-    pointer-events: none;
-    z-index: 7;
-    opacity: 0.42;
-    mix-blend-mode: color-dodge;
-    background: linear-gradient(
-      118deg,
-      transparent 22%,
-      rgba(56, 189, 248, 0.55) 36%,
-      rgba(184, 255, 0, 0.50) 45%,
-      rgba(250, 204, 21, 0.55) 54%,
-      rgba(192, 132, 252, 0.58) 63%,
-      transparent 78%
-    );
-    transform: translate(var(--hx, 0px), var(--hy, 0px));
+    transform: translate3d(var(--px-l5, 0px), var(--py-l5, 0px), 0);
     transition: transform 0.08s linear;
   }
-  .tcg-glare {
+  .tcg-l5-scrim {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 8;
-    background: radial-gradient(
-      circle at var(--gx, 50%) var(--gy, 28%),
-      rgba(255, 255, 255, 0.34) 0%,
-      rgba(255, 255, 255, 0.06) 36%,
-      transparent 66%
-    );
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 52%;
+    z-index: 0;
+    background: linear-gradient(to top, rgba(6, 8, 14, 0.90) 0%, rgba(6, 8, 14, 0.56) 58%, rgba(6, 8, 14, 0) 100%);
   }
 
   .tcg-header {
     position: relative;
-    z-index: 4;
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -985,7 +1076,8 @@
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
-    color: rgba(226, 232, 240, 0.72);
+    color: rgba(241, 245, 249, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .rarity-badge {
@@ -1002,33 +1094,14 @@
     box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.5);
   }
 
-  .tcg-art-box {
-    position: relative;
-    z-index: 4;
-    flex: 1;
-    margin: 10px 0;
-    border-radius: 12px;
-    background: radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.25) 0%, rgba(10, 12, 20, 0.72) 72%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .tcg-art-box svg {
-    width: 148px;
-    height: 148px;
-    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
-  }
-
   .tcg-footer {
     position: relative;
-    z-index: 4;
-    background: rgba(7, 9, 15, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    z-index: 2;
+    background: rgba(7, 9, 15, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 12px;
     padding: 10px 12px;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
   }
   .tcg-name {
     font-size: 19px;
@@ -1039,14 +1112,14 @@
   }
   .tcg-desc {
     font-size: 11.5px;
-    color: #94a3b8;
+    color: #cbd5e1;
     text-align: center;
     margin-top: 3px;
   }
   .tcg-stats {
     margin-top: 9px;
     padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
@@ -1789,34 +1862,56 @@
               </div>
             </div>
 
-            <div class="tcg-face tcg-front" id="tcg-front-bezel">
-              <div class="tcg-inner">
-                <div class="tcg-texture"></div>
-                <div class="tcg-holo" id="tcg-holo"></div>
-                <div class="tcg-glare" id="tcg-glare"></div>
+            <div class="tcg-face tcg-front" id="tcg-front-bezel" data-rarity="SSR">
+              <div class="tcg-inner" id="tcg-inner" data-art-mode="cutout">
+                <!-- L1 · 背景氛围层 -->
+                <div class="tcg-layer tcg-layer-l1"></div>
 
-                <div class="tcg-header">
-                  <span class="tcg-serial" id="reveal-serial">NO.06 // 2K26</span>
-                  <span class="rarity-badge" id="reveal-rarity">★ SSR</span>
+                <!-- L2 · 通用中性金属卡框层（无锁定装饰，可配置替换） -->
+                <svg class="tcg-layer tcg-layer-l2" viewBox="0 0 266 388" preserveAspectRatio="none" aria-hidden="true">
+                  <rect x="8" y="8" width="250" height="372" rx="11" fill="none" stroke="var(--l2-stroke)" stroke-width="1.2"/>
+                  <path d="M12,30 L12,12 L30,12 M236,12 L254,12 L254,30 M12,358 L12,376 L30,376 M236,376 L254,376 L254,358"
+                    fill="none" stroke="var(--l2-corner)" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+
+                <!-- L3 · 核心美术资产热插拔层（支持 cutout 透明角色 / fullbleed 全幅故事插画） -->
+                <div class="tcg-layer tcg-layer-l3" id="tcg-l3-stage">
+                  <img class="tcg-l3-img" id="tcg-l3-img" alt="" style="display:none;"/>
+                  <div class="tcg-l3-fallback" id="tcg-l3-fallback"></div>
                 </div>
 
-                <div class="tcg-art-box" id="reveal-art"></div>
+                <!-- L4 · 动态镭射与角度闪粉层（位于 L3 之上、L5 之下） -->
+                <div class="tcg-layer tcg-layer-l4">
+                  <div class="tcg-l4-texture"></div>
+                  <div class="tcg-l4-holo"></div>
+                  <div class="tcg-l4-sparkle"></div>
+                  <div class="tcg-l4-glare"></div>
+                </div>
 
-                <div class="tcg-footer">
-                  <div class="tcg-name" id="reveal-name">顶级决策陷阱</div>
-                  <div class="tcg-desc" id="reveal-desc">行为经济学经典心理账户测试</div>
-                  <div class="tcg-stats">
-                    <div>
-                      <div class="tcg-stat-k" id="stat-k1">FOCUS</div>
-                      <div class="tcg-stat-v" id="stat-v1">95</div>
-                    </div>
-                    <div>
-                      <div class="tcg-stat-k" id="stat-k2">LOGIC</div>
-                      <div class="tcg-stat-v" id="stat-v2">92</div>
-                    </div>
-                    <div>
-                      <div class="tcg-stat-k" id="stat-k3">IMMUNITY</div>
-                      <div class="tcg-stat-v" id="stat-v3">99</div>
+                <!-- L5 · 文字信息与可读性暗幕层 -->
+                <div class="tcg-layer tcg-layer-l5">
+                  <div class="tcg-l5-scrim"></div>
+                  <div class="tcg-header">
+                    <span class="tcg-serial" id="reveal-serial">NO.06 // 2K26</span>
+                    <span class="rarity-badge" id="reveal-rarity">★ SSR</span>
+                  </div>
+
+                  <div class="tcg-footer">
+                    <div class="tcg-name" id="reveal-name">顶级决策陷阱</div>
+                    <div class="tcg-desc" id="reveal-desc">行为经济学经典心理账户测试</div>
+                    <div class="tcg-stats">
+                      <div>
+                        <div class="tcg-stat-k" id="stat-k1">FOCUS</div>
+                        <div class="tcg-stat-v" id="stat-v1">95</div>
+                      </div>
+                      <div>
+                        <div class="tcg-stat-k" id="stat-k2">LOGIC</div>
+                        <div class="tcg-stat-v" id="stat-v2">92</div>
+                      </div>
+                      <div>
+                        <div class="tcg-stat-k" id="stat-k3">IMMUNITY</div>
+                        <div class="tcg-stat-v" id="stat-v3">99</div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2639,9 +2734,15 @@ const CARD_ART = {
       </svg>`
 };
 
+// 每张卡的 art 字段支持热插拔替换：
+// mode: "cutout"（透明背景角色） | "fullbleed"（全幅故事插画）
+// src:  本地路径 / URL / Base64（留空或加载失败自动回退到占位 SVG）
+// 每张卡的 art 字段支持热插拔替换：mode 支持 "cutout"（透明角色）与 "fullbleed"（全幅插画）
 const CARDS = [
   {
     id: 1, rarity: "N",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
     name: "专注力深蹲", desc: "测测刷短视频有没有把你的眼睛刷花",
     stats: [["FOCUS", 82], ["SPEED", 78], ["CLARITY", 80]],
     q: "15 秒内找出下面哪一个词是错别字？",
@@ -2652,6 +2753,8 @@ const CARDS = [
   },
   {
     id: 2, rarity: "N",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
     name: "视觉防走神", desc: "一道让 90% 的人秒答错的心算陷阱",
     stats: [["MATH", 84], ["TRAP", 86], ["LOGIC", 79]],
     q: "快速心算：你把 100 块钱分成两半，再除以 0.5，最后加上 20，现在你有多少钱？",
@@ -2662,6 +2765,8 @@ const CARDS = [
   },
   {
     id: 3, rarity: "R",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
     name: "画饼防弹衣", desc: "专治各种职场/社交经典画饼话术",
     stats: [["SHIELD", 91], ["WIT", 88], ["CALM", 86]],
     q: "老板说：“这个项目虽然没奖金，但能极大锻炼能力，年轻人别只看眼前。”这属于哪种逻辑陷阱？",
@@ -2672,6 +2777,8 @@ const CARDS = [
   },
   {
     id: 4, rarity: "R",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
     name: "反常识直觉", desc: "用物理直觉打败 85% 的摸鱼人类",
     stats: [["PHYSICS", 90], ["INTUIT", 87], ["IQ", 89]],
     q: "一杯热咖啡加冰牛奶，想让它 10 分钟后喝起来【最烫】，应该什么时候加牛奶？",
@@ -2682,6 +2789,8 @@ const CARDS = [
   },
   {
     id: 5, rarity: "SR",
+    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
     name: "杠精反杀拳击台", desc: "高情商优雅 KO 群聊杠精",
     stats: [["ATTACK", 94], ["EQ", 96], ["KO RATE", 93]],
     q: "你在群里分享了一个好用工具，杠精秒回：“这玩意早就有了，你现在才发？”哪句回怼杀伤力最高？",
@@ -2696,6 +2805,8 @@ const CARDS = [
   },
   {
     id: 6, rarity: "SSR",
+    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
     name: "顶级决策陷阱", desc: "行为经济学经典“心理账户”测试",
     stats: [["CLARITY", 99], ["LOGIC", 98], ["RARE", 100]],
     q: "花 200 元买了张电影票，进场前票弄丢了；兜里还有 200 元，理性决策下你会再买一张吗？",
@@ -3517,6 +3628,138 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* ================= 9. 共享抽卡演出组件（按稀有度参数化驱动） ================= */
+/* ================= 9. 模块化 5 层收藏卡引擎（L1背景 / L2卡框 / L3热插拔素材 / L4动态镭射闪粉 / L5文字） ================= */
+// 四级稀有度材质预设（全部参数可配置，未锁定最终美术风格）
+const CARD_MATERIAL_PRESETS = {
+  N: {
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #94a3b8 0%, #e2e8f0 32%, #64748b 62%, #cbd5e1 100%)",
+    bezelPad: "6px",
+    l1Bg: "radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.20) 0%, transparent 62%), linear-gradient(165deg, #161c2c 0%, #0d111a 60%, #121726 100%)",
+    l2Stroke: "rgba(203, 213, 225, 0.34)",
+    l2Corner: "rgba(148, 163, 184, 0.72)",
+    l4TexOp: "0.08",
+    l4HoloOp: "0.14",
+    l4SparkleOp: "0",
+    l4GlareOp: "0.24"
+  },
+  R: {
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #99f6e4 0%, #14b8a6 28%, #e2e8f0 52%, #0f766e 78%, #5eead4 100%)",
+    bezelPad: "6.5px",
+    l1Bg: "radial-gradient(circle at 50% 34%, rgba(20, 184, 166, 0.28) 0%, transparent 62%), linear-gradient(165deg, #13222b 0%, #0c121b 58%, #101d26 100%)",
+    l2Stroke: "rgba(94, 234, 212, 0.42)",
+    l2Corner: "rgba(45, 212, 191, 0.85)",
+    l4TexOp: "0.14",
+    l4HoloOp: "0.28",
+    l4SparkleOp: "0.10",
+    l4GlareOp: "0.30"
+  },
+  SR: {
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #f5d0fe 0%, #a855f7 26%, #38bdf8 50%, #7c3aed 76%, #e9d5ff 100%)",
+    bezelPad: "7px",
+    l1Bg: "radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.36) 0%, transparent 62%), linear-gradient(165deg, #211636 0%, #0e0b1a 56%, #1d1233 100%)",
+    l2Stroke: "rgba(216, 180, 254, 0.52)",
+    l2Corner: "rgba(192, 132, 252, 0.95)",
+    l4TexOp: "0.22",
+    l4HoloOp: "0.46",
+    l4SparkleOp: "0.42",
+    l4GlareOp: "0.36"
+  },
+  SSR: {
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #fef08a 0%, #38bdf8 18%, #b8ff00 34%, #facc15 52%, #c084fc 72%, #ffffff 88%, #eab308 100%)",
+    bezelPad: "8px",
+    l1Bg: "radial-gradient(circle at 50% 30%, rgba(250, 204, 21, 0.38) 0%, rgba(168, 85, 247, 0.14) 44%, transparent 70%), linear-gradient(165deg, #261f12 0%, #0f0d16 56%, #1e1828 100%)",
+    l2Stroke: "rgba(254, 240, 138, 0.68)",
+    l2Corner: "rgba(250, 204, 21, 1)",
+    l4TexOp: "0.28",
+    l4HoloOp: "0.62",
+    l4SparkleOp: "0.72",
+    l4GlareOp: "0.42"
+  }
+};
+
+// 通用卡牌组件渲染器：支持透明角色（cutout）与全幅故事插画（fullbleed）两种热插拔模式
+const CardRenderer = {
+  bezelEl: document.getElementById("tcg-front-bezel"),
+  innerEl: document.getElementById("tcg-inner"),
+  l3StageEl: document.getElementById("tcg-l3-stage"),
+  l3ImgEl: document.getElementById("tcg-l3-img"),
+  l3FallbackEl: document.getElementById("tcg-l3-fallback"),
+
+  applyMaterial(rarity) {
+    const mat = CARD_MATERIAL_PRESETS[rarity] || CARD_MATERIAL_PRESETS.N;
+    this.bezelEl.dataset.rarity = rarity;
+    this.bezelEl.style.setProperty("--card-bezel-bg", mat.bezelBg);
+    this.bezelEl.style.setProperty("--card-bezel-pad", mat.bezelPad);
+    this.bezelEl.style.setProperty("--l1-bg", mat.l1Bg);
+    this.bezelEl.style.setProperty("--l2-stroke", mat.l2Stroke);
+    this.bezelEl.style.setProperty("--l2-corner", mat.l2Corner);
+    this.bezelEl.style.setProperty("--l4-tex-op", mat.l4TexOp);
+    this.bezelEl.style.setProperty("--l4-holo-op", mat.l4HoloOp);
+    this.bezelEl.style.setProperty("--l4-sparkle-op", mat.l4SparkleOp);
+    this.bezelEl.style.setProperty("--l4-glare-op", mat.l4GlareOp);
+  },
+
+  applyArt(card) {
+    const artCfg = card.art || { mode: "cutout", src: "", scale: 1, offsetY: 0 };
+    const mode = artCfg.mode === "fullbleed" ? "fullbleed" : "cutout";
+    this.innerEl.dataset.artMode = mode;
+    this.l3StageEl.style.setProperty("--art-scale", String(artCfg.scale || 1));
+    this.l3StageEl.style.setProperty("--art-offset-y", `${artCfg.offsetY || 0}px`);
+
+    // 先写入中性占位 SVG 作为安全回退
+    this.l3FallbackEl.innerHTML = CARD_ART[card.id] || "";
+
+    if (artCfg.src) {
+      this.l3ImgEl.onload = () => {
+        this.l3ImgEl.style.display = "block";
+        this.l3FallbackEl.style.display = "none";
+      };
+      this.l3ImgEl.onerror = () => {
+        this.l3ImgEl.style.display = "none";
+        this.l3FallbackEl.style.display = "flex";
+      };
+      this.l3ImgEl.alt = card.name;
+      this.l3ImgEl.src = artCfg.src;
+    } else {
+      this.l3ImgEl.removeAttribute("src");
+      this.l3ImgEl.style.display = "none";
+      this.l3FallbackEl.style.display = "flex";
+    }
+  },
+
+  render(card) {
+    this.applyMaterial(card.rarity);
+    this.applyArt(card);
+    document.getElementById("reveal-serial").textContent = `NO.0${card.id} // 2K26`;
+    document.getElementById("reveal-rarity").textContent = `★ ${card.rarity}`;
+    document.getElementById("reveal-name").textContent = card.name;
+    document.getElementById("reveal-desc").textContent = card.desc;
+    document.getElementById("stat-k1").textContent = card.stats[0][0];
+    document.getElementById("stat-v1").textContent = card.stats[0][1];
+    document.getElementById("stat-k2").textContent = card.stats[1][0];
+    document.getElementById("stat-v2").textContent = card.stats[1][1];
+    document.getElementById("stat-k3").textContent = card.stats[2][0];
+    document.getElementById("stat-v3").textContent = card.stats[2][1];
+  }
+};
+
+// 开发者热插拔调试接口（控制台可直接测试任意透明图 / 全幅插画与稀有度材质，不侵入 UI）
+window.CardStudio = {
+  presets: CARD_MATERIAL_PRESETS,
+  setArt(cardId, artConfig) {
+    const target = CARDS.find(c => c.id === cardId);
+    if (!target) return false;
+    target.art = Object.assign({ mode: "cutout", src: "", scale: 1, offsetY: 0 }, target.art, artConfig);
+    if (currentCard && currentCard.id === cardId) CardRenderer.applyArt(target);
+    return true;
+  },
+  previewCard(cardId, rarityOverride) {
+    const target = CARDS.find(c => c.id === cardId) || CARDS[0];
+    currentCard = rarityOverride ? Object.assign({}, target, { rarity: rarityOverride }) : target;
+    playRevealSequence(currentCard);
+  }
+};
+
 const flipCard = document.getElementById("flip-card");
 const cardBackGlow = document.getElementById("card-back-glow");
 const revealBanner = document.getElementById("reveal-banner");
@@ -3545,17 +3788,7 @@ function playRevealSequence(card) {
   revealActions.style.pointerEvents = "none";
   resetCardTilt();
 
-  document.getElementById("reveal-serial").textContent = `NO.0${card.id} // 2K26`;
-  document.getElementById("reveal-rarity").textContent = `★ ${card.rarity}`;
-  document.getElementById("reveal-art").innerHTML = CARD_ART[card.id];
-  document.getElementById("reveal-name").textContent = card.name;
-  document.getElementById("reveal-desc").textContent = card.desc;
-  document.getElementById("stat-k1").textContent = card.stats[0][0];
-  document.getElementById("stat-v1").textContent = card.stats[0][1];
-  document.getElementById("stat-k2").textContent = card.stats[1][0];
-  document.getElementById("stat-v2").textContent = card.stats[1][1];
-  document.getElementById("stat-k3").textContent = card.stats[2][0];
-  document.getElementById("stat-v3").textContent = card.stats[2][1];
+  CardRenderer.render(card);
   revealBanner.textContent = cfg.banner;
 
   showScreen("screen-2", true);
@@ -3577,37 +3810,57 @@ function playRevealSequence(card) {
   });
 }
 
-// 收藏卡 3D 视差倾斜（统一 Pointer Events）
+// 收藏卡 5 层 3D 视差倾斜 + 动态全息与角度闪粉（统一 Pointer Events）
 const cardScene = document.getElementById("card-scene");
 const cardTiltWrap = document.getElementById("card-tilt-wrap");
-const tcgHolo = document.getElementById("tcg-holo");
-const tcgGlare = document.getElementById("tcg-glare");
 const tcgFrontBezel = document.getElementById("tcg-front-bezel");
 let cardTiltPointerId = null;
 
 function resetCardTilt() {
   cardTiltPointerId = null;
   cardTiltWrap.style.transform = "rotateX(0deg) rotateY(0deg)";
-  tcgHolo.style.setProperty("--hx", "0px");
-  tcgHolo.style.setProperty("--hy", "0px");
-  tcgGlare.style.setProperty("--gx", "50%");
-  tcgGlare.style.setProperty("--gy", "28%");
   tcgFrontBezel.style.setProperty("--bezel-ang", "130deg");
+  tcgFrontBezel.style.setProperty("--hx", "0px");
+  tcgFrontBezel.style.setProperty("--hy", "0px");
+  tcgFrontBezel.style.setProperty("--sx", "0px");
+  tcgFrontBezel.style.setProperty("--sy", "0px");
+  tcgFrontBezel.style.setProperty("--gx", "50%");
+  tcgFrontBezel.style.setProperty("--gy", "28%");
+  tcgFrontBezel.style.setProperty("--px-l1", "0px");
+  tcgFrontBezel.style.setProperty("--py-l1", "0px");
+  tcgFrontBezel.style.setProperty("--px-l3", "0px");
+  tcgFrontBezel.style.setProperty("--py-l3", "0px");
+  tcgFrontBezel.style.setProperty("--px-l5", "0px");
+  tcgFrontBezel.style.setProperty("--py-l5", "0px");
 }
 
 function handleCardTilt(clientX, clientY) {
   const rect = cardScene.getBoundingClientRect();
   const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
   const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-  const rotY = (px - 0.5) * 26;
-  const rotX = (0.5 - py) * 22;
+  const dx = px - 0.5;
+  const dy = py - 0.5;
+  const rotY = dx * 26;
+  const rotX = -dy * 22;
 
-  cardTiltWrap.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-  tcgHolo.style.setProperty("--hx", `${(px - 0.5) * 52}px`);
-  tcgHolo.style.setProperty("--hy", `${(py - 0.5) * 38}px`);
-  tcgGlare.style.setProperty("--gx", `${px * 100}%`);
-  tcgGlare.style.setProperty("--gy", `${py * 100}%`);
-  tcgFrontBezel.style.setProperty("--bezel-ang", `${100 + px * 80 + py * 30}deg`);
+  cardTiltWrap.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+  tcgFrontBezel.style.setProperty("--bezel-ang", `${(100 + px * 85 + py * 32).toFixed(1)}deg`);
+
+  // L4 动态全息扫光 + 闪粉错位 + 顶光镜面
+  tcgFrontBezel.style.setProperty("--hx", `${(dx * 62).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--hy", `${(dy * 44).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--sx", `${(-dx * 22).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--sy", `${(-dy * 18).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+  tcgFrontBezel.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+
+  // 分层 3D 视差：L1 沉底反向微移、L3 角色居中悬浮、L5 文字微浮最前
+  tcgFrontBezel.style.setProperty("--px-l1", `${(-dx * 10).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--py-l1", `${(-dy * 10).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--px-l3", `${(dx * 12).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--py-l3", `${(dy * 10).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--px-l5", `${(dx * 6).toFixed(1)}px`);
+  tcgFrontBezel.style.setProperty("--py-l5", `${(dy * 5).toFixed(1)}px`);
 }
 
 cardScene.addEventListener("pointerdown", e => {
