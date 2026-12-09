@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>AI 健脑房 · 脑雾急救包</title>
+<title>解压健脑房 · 醒脑拉伸包</title>
 <style>
   :root {
     --studio-bg-1: #eef0f4;
@@ -819,6 +819,7 @@
     height: 404px;
     perspective: 1150px;
     touch-action: none;
+    cursor: pointer;
   }
   .card-back-glow {
     position: absolute;
@@ -877,41 +878,94 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    transform: rotateY(0deg) translateZ(1px);
   }
   .tcg-back-inner {
+    position: relative;
     width: 100%;
     height: 100%;
     border-radius: 16px;
+    overflow: hidden;
+    isolation: isolate;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     background:
-      radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.25) 0%, transparent 62%),
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 9px),
-      linear-gradient(155deg, #171c2b 0%, #090b12 100%);
+      radial-gradient(ellipse 85% 60% at 22% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 62% at 84% 78%, rgba(192, 132, 252, 0.44) 0%, transparent 62%),
+      radial-gradient(ellipse 72% 48% at 50% 50%, rgba(99, 102, 241, 0.38) 0%, transparent 68%),
+      linear-gradient(160deg, #121433 0%, #090a1a 52%, #191136 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
   }
-  .tcg-back-emblem {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    border: 2px solid rgba(var(--accent-rgb), 0.65);
+  .tcg-back-nebula {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .tcg-back-brand-wrap {
+    position: relative;
+    z-index: 2;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.35), inset 0 0 20px rgba(var(--accent-rgb), 0.25);
+    gap: 5px;
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .tcg-back-brand {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1.4px;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 2px 18px rgba(129, 140, 248, 0.72), 0 0 28px rgba(56, 189, 248, 0.38);
+  }
+  .tcg-back-sub {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(241, 245, 249, 0.90);
+    text-shadow: 0 1px 10px rgba(15, 23, 42, 0.85);
+    padding-left: 3px;
   }
 
-  .tcg-front { transform: rotateY(180deg); }
+  .tcg-front { transform: rotateY(180deg) translateZ(1px); }
+  .tcg-front[data-rarity="SSR"] {
+    animation: ssrBezelPulse 3.2s ease-in-out infinite;
+  }
+  @keyframes ssrBezelPulse {
+    0%, 100% {
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(254, 240, 138, 0.65),
+        0 0 38px rgba(234, 179, 8, 0.55),
+        0 0 72px rgba(192, 132, 252, 0.24);
+    }
+    50% {
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.80),
+        0 0 0 1.5px rgba(255, 255, 255, 0.90),
+        0 0 54px rgba(250, 204, 21, 0.85),
+        0 0 96px rgba(56, 189, 248, 0.36);
+    }
+  }
   .tcg-inner {
     position: relative;
     width: 100%;
     height: 100%;
     border-radius: 15px;
     overflow: hidden;
+    isolation: isolate;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     background: #0d101b;
     border: 1px solid rgba(255, 255, 255, 0.20);
   }
@@ -954,7 +1008,7 @@
     transition: transform 0.08s linear;
   }
   .tcg-inner[data-art-mode="cutout"] .tcg-layer-l3 {
-    padding: 42px 14px 128px;
+    padding: 46px 14px 96px;
   }
   .tcg-inner[data-art-mode="cutout"] .tcg-l3-img {
     max-width: 100%;
@@ -986,83 +1040,141 @@
     filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65));
   }
 
-  /* L4 · 动态镭射与角度响应闪粉层（位于 L3 之上、L5 之下） */
+  /* L4 · 丝滑液态全息彩虹膜 + 镜面流光 + 极简星芒（无网格、无规律白点，保持画面通透） */
   .tcg-layer-l4 {
     z-index: 5;
     overflow: hidden;
   }
+  /* 丝滑棱镜全息折射膜：仅在受光区域绽放彩虹光晕，绝不发灰盖脸 */
   .tcg-l4-texture {
     position: absolute;
-    inset: 0;
-    opacity: var(--l4-tex-op, 0.16);
-    background-image:
-      repeating-linear-gradient(-45deg, rgba(255,255,255,0.26) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 6px);
+    inset: -20%;
+    opacity: var(--l4-tex-op, 0.26);
+    mix-blend-mode: color-dodge;
+    background:
+      conic-gradient(
+        from var(--bezel-ang, 130deg) at var(--gx, 50%) var(--gy, 32%),
+        rgba(56, 189, 248, 0.0) 0deg,
+        rgba(56, 189, 248, 0.42) 48deg,
+        rgba(184, 255, 0, 0.34) 96deg,
+        rgba(250, 204, 21, 0.48) 150deg,
+        rgba(244, 114, 182, 0.40) 210deg,
+        rgba(192, 132, 252, 0.46) 275deg,
+        rgba(56, 189, 248, 0.0) 360deg
+      );
+    -webkit-mask-image: radial-gradient(circle 190px at var(--gx, 50%) var(--gy, 32%), #000 0%, rgba(0,0,0,0.45) 52%, transparent 86%);
+    mask-image: radial-gradient(circle 190px at var(--gx, 50%) var(--gy, 32%), #000 0%, rgba(0,0,0,0.45) 52%, transparent 86%);
+    filter: saturate(1.35);
   }
+  /* 角度响应全息彩虹光带（随手指倾斜丝滑游走） */
   .tcg-l4-holo {
     position: absolute;
-    inset: -38%;
-    opacity: var(--l4-holo-op, 0.42);
+    inset: -44%;
+    opacity: var(--l4-holo-op, 0.46);
     mix-blend-mode: color-dodge;
+    filter: saturate(1.4) brightness(1.06);
     background: linear-gradient(
       118deg,
-      transparent 20%,
-      rgba(56, 189, 248, 0.58) 35%,
-      rgba(184, 255, 0, 0.48) 45%,
-      rgba(250, 204, 21, 0.56) 54%,
-      rgba(192, 132, 252, 0.60) 64%,
-      transparent 80%
+      transparent 22%,
+      rgba(56, 189, 248, 0.48) 34%,
+      rgba(184, 255, 0, 0.34) 41%,
+      rgba(255, 255, 255, 0.56) 47%,
+      rgba(250, 204, 21, 0.58) 53%,
+      rgba(244, 114, 182, 0.44) 60%,
+      rgba(192, 132, 252, 0.48) 67%,
+      transparent 78%
     );
     transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0);
     transition: transform 0.08s linear;
   }
-  /* 角度响应细碎闪粉（仅 SR / SSR 显著开启） */
-  .tcg-l4-sparkle {
+  /* 静止时自动划过的清透玻璃镜面流光带 */
+  .tcg-l4-sweep {
     position: absolute;
-    inset: -24px;
+    inset: -48%;
+    opacity: var(--l4-sweep-op, 0);
+    mix-blend-mode: screen;
+    background: linear-gradient(
+      114deg,
+      transparent 38%,
+      rgba(56, 189, 248, 0.22) 44%,
+      rgba(254, 240, 138, 0.52) 48.5%,
+      rgba(255, 255, 255, 0.88) 50%,
+      rgba(244, 114, 182, 0.32) 52.5%,
+      rgba(192, 132, 252, 0.18) 56%,
+      transparent 62%
+    );
+    animation: holoIdleSweep 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+  @keyframes holoIdleSweep {
+    0% { transform: translate3d(-60%, -18%, 0); }
+    44%, 100% { transform: translate3d(60%, 18%, 0); }
+  }
+  /* 极微弱的边角折射高光（已移除规则圆点平铺） */
+  .tcg-l4-sparkle {
+    display: none;
+  }
+  /* 避开角色面部的 4 颗精致边角星芒高光 */
+  .tcg-l4-glints {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     opacity: var(--l4-sparkle-op, 0);
     mix-blend-mode: screen;
-    background-image:
-      radial-gradient(circle at 18% 24%, #ffffff 0 1.2px, transparent 2px),
-      radial-gradient(circle at 74% 32%, rgba(250,204,21,0.95) 0 1.4px, transparent 2.4px),
-      radial-gradient(circle at 42% 62%, #ffffff 0 1.1px, transparent 2px),
-      radial-gradient(circle at 84% 72%, rgba(56,189,248,0.95) 0 1.3px, transparent 2.2px),
-      radial-gradient(circle at 26% 80%, rgba(192,132,252,0.95) 0 1.2px, transparent 2.2px),
-      radial-gradient(circle at 60% 18%, #ffffff 0 1px, transparent 1.8px);
-    background-size: 92px 92px;
-    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
-    transition: transform 0.08s linear;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+  }
+  .tcg-l4-glints .glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glintTwinkle 2.8s ease-in-out infinite;
+  }
+  .tcg-l4-glints .g2 { animation-delay: 0.7s; animation-duration: 2.5s; }
+  .tcg-l4-glints .g3 { animation-delay: 1.4s; animation-duration: 3.0s; }
+  .tcg-l4-glints .g4 { animation-delay: 2.0s; animation-duration: 2.6s; }
+  @keyframes glintTwinkle {
+    0%, 100% { opacity: 0.08; transform: scale(0.4) rotate(0deg); }
+    48% { opacity: 0.95; transform: scale(1.08) rotate(18deg); }
   }
   .tcg-l4-glare {
     position: absolute;
     inset: 0;
-    opacity: var(--l4-glare-op, 0.34);
+    opacity: var(--l4-glare-op, 0.36);
+    mix-blend-mode: soft-light;
     background: radial-gradient(
       circle at var(--gx, 50%) var(--gy, 28%),
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0.16) 36%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(254, 240, 138, 0.24) 36%,
       transparent 68%
     );
   }
 
-  /* L5 · 文字信息层（最前层轻微视差 + 底部可读性暗幕） */
+  /* L5 · 文字信息层（最前层轻微视差 + 上下可读性暗幕，突出独立思维模型卡名） */
   .tcg-layer-l5 {
     z-index: 6;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 14px;
+    padding: 13px 13px 14px;
     transform: translate3d(var(--px-l5, 0px), var(--py-l5, 0px), 0);
     transition: transform 0.08s linear;
+  }
+  .tcg-l5-top-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 22%;
+    z-index: 0;
+    background: linear-gradient(to bottom, rgba(6, 8, 16, 0.68) 0%, rgba(6, 8, 16, 0.24) 60%, rgba(6, 8, 16, 0) 100%);
   }
   .tcg-l5-scrim {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 52%;
+    height: 44%;
     z-index: 0;
-    background: linear-gradient(to top, rgba(6, 8, 14, 0.90) 0%, rgba(6, 8, 14, 0.56) 58%, rgba(6, 8, 14, 0) 100%);
+    background: linear-gradient(to top, rgba(6, 8, 16, 0.90) 0%, rgba(6, 8, 16, 0.50) 56%, rgba(6, 8, 16, 0) 100%);
   }
 
   .tcg-header {
@@ -1071,14 +1183,25 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
-  .tcg-serial {
+  .tcg-brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+  }
+  .tcg-brand-logo {
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: -0.6px;
+    color: #ffffff;
+  }
+  .tcg-brand-series {
     font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    color: rgba(241, 245, 249, 0.85);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: rgba(241, 245, 249, 0.88);
   }
   .rarity-badge {
     display: inline-flex;
@@ -1093,50 +1216,89 @@
     letter-spacing: 1px;
     box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.5);
   }
+  .tcg-rarity-wrap {
+    filter: drop-shadow(0 2px 10px rgba(var(--accent-rgb), 0.65));
+  }
+  .tcg-rarity-hex {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 3.5px 12px;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #090b12;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 68%, #ffffff 100%);
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+  }
 
   .tcg-footer {
     position: relative;
     z-index: 2;
-    background: rgba(7, 9, 15, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 12px;
-    padding: 10px 12px;
-    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0 2px;
   }
   .tcg-name {
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 900;
-    letter-spacing: 0.5px;
-    color: #ffffff;
-    text-align: center;
-  }
-  .tcg-desc {
-    font-size: 11.5px;
-    color: #cbd5e1;
-    text-align: center;
-    margin-top: 3px;
-  }
-  .tcg-stats {
-    margin-top: 9px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    text-align: center;
-  }
-  .tcg-stat-k {
-    font-size: 9px;
     letter-spacing: 0.8px;
-    color: #94a3b8;
-    font-weight: 700;
-  }
-  .tcg-stat-v {
-    font-size: 16px;
-    font-weight: 900;
+    line-height: 1.2;
     color: #ffffff;
-    margin-top: 1px;
+    text-align: center;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 18px rgba(var(--accent-rgb), 0.32);
+  }
+  .tcg-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(9, 12, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  .tcg-char-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .tcg-char-icon svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+  .tcg-char-text {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #f8fafc;
+    white-space: nowrap;
+  }
+  .tcg-meta-sep {
+    width: 1px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.24);
+    flex-shrink: 0;
+  }
+  .tcg-serial {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: rgba(226, 232, 240, 0.84);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
   }
 
   .card-tilt-hint {
@@ -1391,10 +1553,347 @@
   }
   .global-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ========== V3 落地页图鉴与彩蛋常驻入口 ========== */
+  .hero-actions-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .atlas-entry-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(17, 19, 24, 0.12);
+    color: #1f2937;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(17, 19, 24, 0.06);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .atlas-entry-pill:active { transform: scale(0.97); }
+  .atlas-entry-pill .pill-egg {
+    color: #0284c7;
+    font-weight: 800;
+  }
+
+  /* 图鉴抽屉弹窗 */
+  .atlas-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(9, 11, 18, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .atlas-modal.open { display: flex; }
+  .atlas-sheet {
+    width: 100%;
+    max-width: 430px;
+    max-height: 84dvh;
+    background: #ffffff;
+    color: #111318;
+    border-radius: 26px 26px 0 0;
+    padding: 18px 18px max(20px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.28);
+  }
+  .atlas-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .atlas-title { font-size: 17px; font-weight: 900; }
+  .atlas-progress { font-size: 12px; font-weight: 700; color: #4b5563; margin-top: 2px; }
+  .atlas-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #f3f4f6;
+    color: #111318;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .atlas-section-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+  .atlas-egg-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .atlas-egg-btn {
+    text-align: left;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(56, 189, 248, 0.36);
+    background: linear-gradient(145deg, #f0f9ff 0%, #f5f3ff 100%);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .atlas-egg-btn:active { transform: scale(0.97); }
+  .atlas-egg-tag { font-size: 10px; font-weight: 900; color: #0284c7; letter-spacing: 0.6px; }
+  .atlas-egg-name { font-size: 14px; font-weight: 900; color: #0f172a; margin-top: 3px; }
+  .atlas-egg-sub { font-size: 11px; color: #475569; margin-top: 2px; }
+  .atlas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .atlas-tile {
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+    transition: transform 0.12s ease;
+  }
+  .atlas-tile.locked { opacity: 0.56; cursor: default; background: #f3f4f6; }
+  .atlas-tile:not(.locked):active { transform: scale(0.96); }
+  .atlas-tile-id { font-size: 10px; font-weight: 800; color: #64748b; font-family: ui-monospace, monospace; }
+  .atlas-tile-name { font-size: 12px; font-weight: 800; color: #111318; line-height: 1.25; }
+  .atlas-tile-tier { font-size: 9.5px; font-weight: 900; padding: 1.5px 6px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+
+  /* ========== V3 状态 3：四卡种交互样式 ========== */
+  .quiz-teaser {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    background: #f8fafc;
+    border-left: 3px solid var(--accent);
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+  .quiz-premises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .premise-chip {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .doors-diagram {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .door-box {
+    border-radius: 12px;
+    padding: 9px 6px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+  .door-box.chosen { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+  .door-box.open-goat { border-style: dashed; border-color: #94a3b8; background: #f1f5f9; color: #64748b; }
+  .door-box.remain { border-color: #eab308; background: #fefce8; color: #854d0e; }
+  .door-sym { display: block; font-size: 18px; font-weight: 900; margin-bottom: 2px; }
+  .quiz-goal-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #6d28d9;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    padding: 5px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .memory-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+  }
+  .memory-countdown {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f766e;
+    letter-spacing: 0.5px;
+  }
+  .memory-words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .memory-word-pill {
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+  }
+  .opt-btn.selected-neutral { border-color: #6366f1; background: #eef2ff; color: #312e81; }
+  .opt-btn.selected-neutral .opt-key { background: #6366f1; }
+  .opt-btn.recommended { border-color: #0d9488; background: #f0fdfa; color: #115e59; }
+  .opt-btn.recommended .opt-key { background: #0d9488; }
+  .feedback-takeaway {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(17, 19, 24, 0.14);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111318;
+  }
+
+  /* 恢复彩蛋卡专属面板 */
+  .easter-panel {
+    width: 100%;
+    background: linear-gradient(160deg, #f0f9ff 0%, #ffffff 48%, #f5f3ff 100%);
+    border-radius: 24px;
+    padding: 18px 16px;
+    border: 1.5px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .easter-top-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .easter-ctrl-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: rgba(255, 255, 255, 0.85);
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .easter-timer {
+    font-size: 13px;
+    font-weight: 900;
+    color: #0284c7;
+    font-variant-numeric: tabular-nums;
+  }
+  .easter-stage {
+    position: relative;
+    width: 186px;
+    height: 186px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .huu-cloud-btn {
+    width: 152px;
+    height: 152px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .huu-cloud-btn.boing { transform: scale(1.16, 0.84); }
+  .breath-orb {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #ffffff 0%, #bae6fd 48%, #c4b5fd 100%);
+    box-shadow: 0 0 36px rgba(125, 211, 252, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #0f172a;
+    transition: transform 1s ease-in-out;
+  }
+  .easter-rhythm-row {
+    display: flex;
+    gap: 8px;
+  }
+  .easter-rhythm-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+  }
+  .easter-rhythm-btn.active {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .easter-note { font-size: 11.5px; color: #64748b; line-height: 1.45; }
+
+  /* 打卡单补充样式 */
+  .poster-series-row {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .poster-share-inline {
+    border: none;
+    background: rgba(17, 19, 24, 0.07);
+    color: #111318;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .poster-share-inline:active { transform: scale(0.96); }
+
   @media (max-height: 700px) {
-    .pack-stage { transform: scale(0.84); height: 312px; }
+    .pack-stage { transform: scale(0.82); height: 296px; }
     .card-scene { transform: scale(0.85); height: 344px; }
-    .hook-title { font-size: 21px; margin-top: 8px; }
+    .hook-title { font-size: 20px; margin-top: 8px; }
     .quiz-card { padding: 15px 14px; }
     .quiz-q { font-size: 15.5px; margin-bottom: 12px; }
     .opt-btn { padding: 10px 12px; font-size: 13.5px; }
@@ -1531,9 +2030,9 @@
   <!-- ========== 状态 0：卡面首屏（仅点击触发） ========== -->
   <section class="screen active" id="screen-0">
     <div class="top-header">
-      <div class="studio-tag"><span class="dot"></span>AI 健脑房 · SERIES 01</div>
-      <div class="hook-title">刷了一天短视频<br>脑子快生锈了？</div>
-      <div class="hook-sub">领一包充气铝箔盲盒，30 秒给大脑做个深蹲</div>
+      <div class="studio-tag"><span class="dot"></span>解压健脑房 · SERIES 01</div>
+      <div class="hook-title">刷屏累了吗？<br>撕开一包，15 秒给大脑做个拉伸</div>
+      <div class="hook-sub">挑战卡十几秒，偶尔还有 30 秒休息彩蛋</div>
     </div>
 
     <div class="pack-stage pack-float" id="hero-pack-stage">
@@ -1612,15 +2111,15 @@
               <text x="122" y="138" text-anchor="middle" font-size="42" font-weight="900" fill="#090b10" letter-spacing="-2">brain.</text>
               <g transform="translate(122, 162) rotate(-3)">
                 <rect x="-72" y="-16" width="144" height="30" rx="5" fill="#090b10"/>
-                <text x="0" y="5" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff" letter-spacing="2.5">脑雾急救包</text>
+                <text x="0" y="5" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff" letter-spacing="2.5">醒脑拉伸包</text>
               </g>
 
-              <g transform="translate(128, 192) rotate(4)">
-                <rect x="-54" y="-10" width="108" height="20" rx="4" fill="#7c3aed" stroke="#090b10" stroke-width="1.5"/>
-                <text x="0" y="3.5" text-anchor="middle" font-size="9" font-weight="900" fill="#ffffff" letter-spacing="0.8">1 CARD · SSR 10%</text>
+              <g transform="translate(126, 192) rotate(3)">
+                <rect x="-62" y="-10" width="124" height="20" rx="4" fill="#7c3aed" stroke="#090b10" stroke-width="1.5"/>
+                <text x="0" y="3.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff" letter-spacing="0.5">六位小伙伴 · 17 张趣味卡</text>
               </g>
 
-              <text x="228" y="158" text-anchor="middle" font-size="7.5" font-weight="900" fill="#090b10" opacity="0.78" letter-spacing="1.5" transform="rotate(90 228 158)">ANTI-BRAINROT · SERIES 01 · 2K26</text>
+              <text x="228" y="158" text-anchor="middle" font-size="7.5" font-weight="900" fill="#090b10" opacity="0.78" letter-spacing="1.5" transform="rotate(90 228 158)">BRAIN STRETCH · SERIES 01 · 2K26</text>
 
               <g transform="translate(20, 224)">
                 <rect width="24" height="24" fill="rgba(255,255,255,0.45)" stroke="#090b10" stroke-width="1.6"/>
@@ -1634,7 +2133,7 @@
                 <rect x="0" width="2" height="12"/><rect x="4" width="1" height="12"/><rect x="7" width="3" height="12"/>
                 <rect x="12" width="1.5" height="12"/><rect x="16" width="2.5" height="12"/><rect x="21" width="1" height="12"/>
                 <rect x="24" width="3" height="12"/><rect x="29" width="1.5" height="12"/><rect x="33" width="2" height="12"/>
-                <text x="0" y="21" font-size="7.5" font-weight="900" letter-spacing="0.6">FOR RUSTY BRAINS</text>
+                <text x="0" y="21" font-size="7" font-weight="900" letter-spacing="0.3">洞察·判断·逻辑·表达·决策·恢复</text>
               </g>
             </g>
           </svg>
@@ -1643,10 +2142,17 @@
       </div>
     </div>
 
-    <button class="btn-tactile" id="btn-start">
-      <span class="btn-dot"></span>
-      <span>点击领包，撕开醒脑</span>
-    </button>
+    <div class="hero-actions-col">
+      <button class="atlas-entry-pill" id="btn-open-atlas" type="button">
+        <span id="hero-atlas-progress">图鉴 0/15</span>
+        <span>·</span>
+        <span class="pill-egg">☁️ 30 秒放空入口</span>
+      </button>
+      <button class="btn-tactile" id="btn-start">
+        <span class="btn-dot"></span>
+        <span>点击领包，撕开醒脑</span>
+      </button>
+    </div>
   </section>
 
   <!-- ========== 状态 1：实时跟手渐进撕裂 + 捏捏彩蛋 + 点击拆包降级 ========== -->
@@ -1786,15 +2292,15 @@
                 <text x="122" y="138" text-anchor="middle" font-size="42" font-weight="900" fill="#090b10" letter-spacing="-2">brain.</text>
                 <g transform="translate(122, 162) rotate(-3)">
                   <rect x="-72" y="-16" width="144" height="30" rx="5" fill="#090b10"/>
-                  <text x="0" y="5" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff" letter-spacing="2.5">脑雾急救包</text>
+                  <text x="0" y="5" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff" letter-spacing="2.5">醒脑拉伸包</text>
                 </g>
 
-                <g transform="translate(128, 192) rotate(4)">
-                  <rect x="-54" y="-10" width="108" height="20" rx="4" fill="#7c3aed" stroke="#090b10" stroke-width="1.5"/>
-                  <text x="0" y="3.5" text-anchor="middle" font-size="9" font-weight="900" fill="#ffffff" letter-spacing="0.8">1 CARD · SSR 10%</text>
+                <g transform="translate(126, 192) rotate(3)">
+                  <rect x="-62" y="-10" width="124" height="20" rx="4" fill="#7c3aed" stroke="#090b10" stroke-width="1.5"/>
+                  <text x="0" y="3.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff" letter-spacing="0.5">六位小伙伴 · 17 张趣味卡</text>
                 </g>
 
-                <text x="228" y="158" text-anchor="middle" font-size="7.5" font-weight="900" fill="#090b10" opacity="0.78" letter-spacing="1.5" transform="rotate(90 228 158)">ANTI-BRAINROT · SERIES 01 · 2K26</text>
+                <text x="228" y="158" text-anchor="middle" font-size="7.5" font-weight="900" fill="#090b10" opacity="0.78" letter-spacing="1.5" transform="rotate(90 228 158)">BRAIN STRETCH · SERIES 01 · 2K26</text>
 
                 <g transform="translate(20, 224)">
                   <rect width="24" height="24" fill="rgba(255,255,255,0.45)" stroke="#090b10" stroke-width="1.6"/>
@@ -1808,7 +2314,7 @@
                   <rect x="0" width="2" height="12"/><rect x="4" width="1" height="12"/><rect x="7" width="3" height="12"/>
                   <rect x="12" width="1.5" height="12"/><rect x="16" width="2.5" height="12"/><rect x="21" width="1" height="12"/>
                   <rect x="24" width="3" height="12"/><rect x="29" width="1.5" height="12"/><rect x="33" width="2" height="12"/>
-                  <text x="0" y="21" font-size="7.5" font-weight="900" letter-spacing="0.6">N35 R35 SR20 SSR10</text>
+                  <text x="0" y="21" font-size="7" font-weight="900" letter-spacing="0.3">洞察·判断·逻辑·表达·决策·恢复</text>
                 </g>
               </g>
 
@@ -1857,8 +2363,34 @@
           <div class="flip-card" id="flip-card">
             <div class="tcg-face tcg-back">
               <div class="tcg-back-inner">
-                <div class="tcg-back-emblem">⚡</div>
-                <div style="font-size:11px;letter-spacing:2.5px;color:#94a3b8;font-weight:800;">BRAIN GYM TCG</div>
+                <svg class="tcg-back-nebula" viewBox="0 0 268 390" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nebulaArc1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+                      <stop offset="45%" stop-color="#e0f2fe" stop-opacity="0.85"/>
+                      <stop offset="78%" stop-color="#c084fc" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="nebulaArc2" x1="100%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#f472b6" stop-opacity="0"/>
+                      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.68"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="134" cy="195" rx="112" ry="56" transform="rotate(-28 134 195)" stroke="url(#nebulaArc1)" stroke-width="2.2"/>
+                  <ellipse cx="134" cy="195" rx="96" ry="42" transform="rotate(24 134 195)" stroke="url(#nebulaArc2)" stroke-width="1.4" opacity="0.8"/>
+                  <path d="M204 114 L207 123 L216 126 L207 129 L204 138 L201 129 L192 126 L201 123 Z" fill="#ffffff" opacity="0.92"/>
+                  <path d="M62 252 L64 258 L70 260 L64 262 L62 268 L60 262 L54 260 L60 258 Z" fill="#bae6fd" opacity="0.86"/>
+                  <circle cx="56" cy="88" r="1.6" fill="#ffffff" opacity="0.75"/>
+                  <circle cx="222" cy="286" r="1.8" fill="#e9d5ff" opacity="0.78"/>
+                  <circle cx="178" cy="68" r="1.3" fill="#7dd3fc" opacity="0.7"/>
+                  <circle cx="84" cy="324" r="1.4" fill="#ffffff" opacity="0.65"/>
+                  <rect x="10" y="10" width="248" height="370" rx="11" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                </svg>
+                <div class="tcg-back-brand-wrap">
+                  <div class="tcg-back-brand">brain.</div>
+                  <div class="tcg-back-sub">脑内小宇宙</div>
+                </div>
               </div>
             </div>
 
@@ -1880,38 +2412,42 @@
                   <div class="tcg-l3-fallback" id="tcg-l3-fallback"></div>
                 </div>
 
-                <!-- L4 · 动态镭射与角度闪粉层（位于 L3 之上、L5 之下） -->
+                <!-- L4 · 动态镭射、自动流光与闪烁星芒层（位于 L3 之上、L5 之下） -->
                 <div class="tcg-layer tcg-layer-l4">
                   <div class="tcg-l4-texture"></div>
                   <div class="tcg-l4-holo"></div>
+                  <div class="tcg-l4-sweep"></div>
                   <div class="tcg-l4-sparkle"></div>
+                  <svg class="tcg-l4-glints" viewBox="0 0 268 390" fill="none" aria-hidden="true">
+                    <path class="glint g1" d="M36 68 L38.5 76 L46.5 78.5 L38.5 81 L36 89 L33.5 81 L25.5 78.5 L33.5 76 Z" fill="#ffffff"/>
+                    <path class="glint g2" d="M230 92 L232 99 L239 101 L232 103 L230 110 L228 103 L221 101 L228 99 Z" fill="#fef08a"/>
+                    <path class="glint g3" d="M32 258 L34 265 L41 267 L34 269 L32 276 L30 269 L23 267 L30 265 Z" fill="#bae6fd"/>
+                    <path class="glint g4" d="M234 274 L236.5 282 L244.5 284.5 L236.5 287 L234 295 L231.5 287 L223.5 284.5 L231.5 282 Z" fill="#ffffff"/>
+                  </svg>
                   <div class="tcg-l4-glare"></div>
                 </div>
 
                 <!-- L5 · 文字信息与可读性暗幕层 -->
                 <div class="tcg-layer tcg-layer-l5">
+                  <div class="tcg-l5-top-scrim"></div>
                   <div class="tcg-l5-scrim"></div>
                   <div class="tcg-header">
-                    <span class="tcg-serial" id="reveal-serial">NO.06 // 2K26</span>
-                    <span class="rarity-badge" id="reveal-rarity">★ SSR</span>
+                    <div class="tcg-brand">
+                      <span class="tcg-brand-logo" id="reveal-brand">brain.</span>
+                      <span class="tcg-brand-series" id="reveal-series">脑内小宇宙</span>
+                    </div>
+                    <span class="tcg-rarity-wrap">
+                      <span class="tcg-rarity-hex" id="reveal-rarity">SSR</span>
+                    </span>
                   </div>
 
                   <div class="tcg-footer">
                     <div class="tcg-name" id="reveal-name">顶级决策陷阱</div>
-                    <div class="tcg-desc" id="reveal-desc">行为经济学经典心理账户测试</div>
-                    <div class="tcg-stats">
-                      <div>
-                        <div class="tcg-stat-k" id="stat-k1">FOCUS</div>
-                        <div class="tcg-stat-v" id="stat-v1">95</div>
-                      </div>
-                      <div>
-                        <div class="tcg-stat-k" id="stat-k2">LOGIC</div>
-                        <div class="tcg-stat-v" id="stat-v2">92</div>
-                      </div>
-                      <div>
-                        <div class="tcg-stat-k" id="stat-k3">IMMUNITY</div>
-                        <div class="tcg-stat-v" id="stat-v3">99</div>
-                      </div>
+                    <div class="tcg-meta-pill">
+                      <span class="tcg-char-icon" id="reveal-char-icon"></span>
+                      <span class="tcg-char-text" id="reveal-char-text">衡衡 · 决策力</span>
+                      <span class="tcg-meta-sep"></span>
+                      <span class="tcg-serial" id="reveal-serial">#06/14</span>
                     </div>
                   </div>
                 </div>
@@ -1920,98 +2456,166 @@
           </div>
         </div>
       </div>
-      <div class="card-tilt-hint" id="card-tilt-hint">👆 手指在卡面滑动，赏玩彩虹金属镭射反光</div>
+      <div class="card-tilt-hint" id="card-tilt-hint">👆 滑动赏玩镭射反光 · 点击卡牌翻面看卡背</div>
     </div>
 
     <div class="btn-row" id="reveal-actions" style="opacity:0;pointer-events:none;transition:opacity 0.35s ease;">
       <button class="btn-outline" id="btn-reveal-again" type="button">再撕一包</button>
       <button class="btn-tactile" id="btn-go-quiz" type="button">
         <span class="btn-dot"></span>
-        <span>立刻开练（15 秒）</span>
+        <span id="btn-go-quiz-label">开始拉伸</span>
       </button>
     </div>
   </section>
 
-  <!-- ========== 状态 3：15 秒微训练 ========== -->
+  <!-- ========== 状态 3：四卡种互动（客观 / 直觉 / 情境 / 恢复彩蛋） ========== -->
   <section class="screen" id="screen-3">
-    <div class="quiz-wrap">
-      <div class="timer-bar-row">
-        <span class="rarity-badge" id="quiz-rarity">R 级</span>
-        <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    <div class="quiz-wrap" id="quiz-wrap">
+      <div class="timer-bar-row" id="timer-bar-row">
+        <span class="rarity-badge" id="quiz-rarity">R</span>
+        <div class="timer-track" id="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
         <div class="timer-num" id="timer-num">15s</div>
       </div>
 
       <div class="quiz-card" id="quiz-card">
         <div class="quiz-meta">
           <span id="quiz-card-name">画饼防弹衣</span>
-          <span>15S SPEED TEST</span>
+          <span id="quiz-type-tag">客观挑战</span>
+        </div>
+        <div class="quiz-teaser" id="quiz-teaser" style="display:none;"></div>
+        <div class="quiz-premises" id="quiz-premises" style="display:none;"></div>
+        <div class="doors-diagram" id="doors-diagram" style="display:none;">
+          <div class="door-box chosen"><span class="door-sym">？</span>你的选择</div>
+          <div class="door-box open-goat"><span class="door-sym">羊</span>已排除</div>
+          <div class="door-box remain"><span class="door-sym">？</span>剩余门</div>
+        </div>
+        <div class="quiz-goal-pill" id="quiz-goal-pill" style="display:none;"></div>
+        <div class="memory-stage" id="memory-stage" style="display:none;">
+          <div class="memory-countdown" id="memory-countdown">给你 4 秒，记住它们的顺序</div>
+          <div class="memory-words" id="memory-words"></div>
         </div>
         <div class="quiz-q" id="quiz-q">题目加载中...</div>
         <div class="options" id="quiz-options"></div>
         <div class="feedback-box" id="feedback-box">
           <div class="feedback-title" id="feedback-title"></div>
           <div id="feedback-text"></div>
+          <div class="feedback-takeaway" id="feedback-takeaway" style="display:none;"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- 恢复彩蛋卡专属互动面板（16 大脑休假卡 / 17 清空缓存卡） -->
+    <div class="quiz-wrap" id="easter-wrap" style="display:none;">
+      <div class="easter-panel">
+        <div class="easter-top-bar">
+          <button class="easter-ctrl-btn" id="btn-easter-mute" type="button">🔊 声音开</button>
+          <span class="easter-timer" id="easter-timer">剩余 30s</span>
+          <button class="easter-ctrl-btn" id="btn-easter-skip" type="button">随时结束</button>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:900;color:#0f172a;" id="easter-title">大脑休假卡</div>
+          <div style="font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45;" id="easter-desc"></div>
+        </div>
+        <div class="easter-stage" id="easter-stage"></div>
+        <div class="easter-rhythm-row" id="easter-rhythm-row" style="display:none;">
+          <button class="easter-rhythm-btn active" id="btn-rhythm-free" type="button">自由放空</button>
+          <button class="easter-rhythm-btn" id="btn-rhythm-46" type="button">吸 4 秒 · 呼 6 秒（3 轮）</button>
+        </div>
+        <div class="easter-note" id="easter-note">点击呼呼触发轻弹音效 · 可随时跳过或静音</div>
       </div>
     </div>
 
     <button class="btn-tactile" id="btn-to-poster" style="visibility:hidden;">
       <span class="btn-dot"></span>
-      <span>领取今日练脑报告</span>
+      <span>查看今日拉伸打卡单</span>
     </button>
   </section>
 
-  <!-- ========== 状态 4：实体潮玩结课打卡海报 ========== -->
+  <!-- ========== 状态 4：V3 合规打卡单（底部单一主按钮：再撕一包） ========== -->
   <section class="screen" id="screen-4">
     <div class="top-header">
-      <div class="studio-tag"><span class="dot"></span>AI 健脑房 · 今日练脑打卡单</div>
+      <div class="studio-tag"><span class="dot"></span>解压健脑房 · 今日拉伸打卡单</div>
     </div>
 
     <div class="poster-card">
       <div class="poster-stripe"></div>
       <div class="poster-top-meta">
-        <span id="poster-serial">BRAIN-LAB // #001</span>
+        <span id="poster-serial">BRAIN-STRETCH // #01</span>
         <span id="poster-date">TODAY</span>
       </div>
 
       <div class="poster-head">
         <div class="poster-title-row">
-          <span id="poster-card-name">画饼防弹衣</span>
+          <span id="poster-card-name">别脑补</span>
         </div>
-        <span class="rarity-badge" id="poster-rarity">R 级</span>
+        <span class="rarity-badge" id="poster-rarity">N</span>
+      </div>
+
+      <div class="poster-series-row">
+        <span id="poster-series-line">今日挑战：洞察力</span>
+        <button class="poster-share-inline" id="btn-share" type="button">复制分享文案</button>
       </div>
 
       <div class="poster-stats">
         <div class="poster-stat-box">
-          <div class="poster-stat-val" id="poster-stat1">脑龄 -2 岁</div>
-          <div class="poster-stat-lbl">本次大脑状态</div>
+          <div class="poster-stat-val" id="poster-stat1">用时 4.2s</div>
+          <div class="poster-stat-lbl" id="poster-stat1-lbl">真实用时</div>
         </div>
         <div class="poster-stat-box">
-          <div class="poster-stat-val" id="poster-stat2">击败 89%</div>
-          <div class="poster-stat-lbl">同期摸鱼人类</div>
+          <div class="poster-stat-val" id="poster-stat2" style="font-size:15px;">1/15 · 彩蛋 0/2</div>
+          <div class="poster-stat-lbl">图鉴解锁进度</div>
         </div>
       </div>
 
       <div class="poster-rank-box">
-        <div class="poster-rank-tag">CERTIFIED TITLE · 专属称号</div>
-        <div class="poster-rank-name" id="poster-rank">SSR 级画饼免疫体</div>
-        <div class="poster-rank-desc" id="poster-comment">脑子非常清醒，建议立刻去统治职场。</div>
+        <div class="poster-rank-tag" id="poster-rank-tag">TAKEAWAY · 今日收获</div>
+        <div class="poster-rank-name" id="poster-rank">别脑补</div>
+        <div class="poster-rank-desc" id="poster-comment">越熟悉的词，越容易凭印象扫过，漏掉细节。</div>
       </div>
 
-      <div class="poster-cta">关注主页，解锁更多硬核 AI 提效神器 ⚡</div>
+      <div class="poster-cta" id="poster-progress-line">还有 14 张没解锁</div>
     </div>
 
-    <div class="btn-row">
-      <button class="btn-outline" id="btn-again">再撕一包</button>
-      <button class="btn-tactile" id="btn-share">
-        <span class="btn-dot"></span>
-        <span>甩给朋友测脑龄</span>
-      </button>
-    </div>
+    <button class="btn-tactile" id="btn-again" type="button">
+      <span class="btn-dot"></span>
+      <span>再撕一包</span>
+    </button>
   </section>
 </div>
 
-<div class="global-toast" id="global-toast">已复制战绩，快去群里炫耀！</div>
+<!-- 落地页图鉴与彩蛋常驻放空入口弹窗 -->
+<div class="atlas-modal" id="atlas-modal">
+  <div class="atlas-sheet">
+    <div class="atlas-head">
+      <div>
+        <div class="atlas-title">脑内小宇宙 · 17 张图鉴</div>
+        <div class="atlas-progress" id="atlas-progress-text">挑战卡已解锁 0/15 · 彩蛋已解锁 0/2</div>
+      </div>
+      <button class="atlas-close" id="btn-close-atlas" type="button">✕</button>
+    </div>
+    <div>
+      <div class="atlas-section-label">☁️ 随时放空 · 恢复彩蛋卡（免抽直接进）</div>
+      <div class="atlas-egg-row">
+        <button class="atlas-egg-btn" id="btn-atlas-egg-16" type="button">
+          <div class="atlas-egg-tag">彩蛋 ✦ · 呼呼</div>
+          <div class="atlas-egg-name">16 大脑休假卡</div>
+          <div class="atlas-egg-sub">免做题 · 轻点云朵 30 秒</div>
+        </button>
+        <button class="atlas-egg-btn" id="btn-atlas-egg-17" type="button">
+          <div class="atlas-egg-tag">彩蛋 ✦ · 呼呼</div>
+          <div class="atlas-egg-name">17 清空缓存卡</div>
+          <div class="atlas-egg-sub">气泡呼吸 · 随时停下</div>
+        </button>
+      </div>
+    </div>
+    <div>
+      <div class="atlas-section-label">✦ 15 张挑战卡收集进度（已解锁可重温）</div>
+      <div class="atlas-grid" id="atlas-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="global-toast" id="global-toast">已复制分享文案！</div>
 
 <script>
 /* ================= 1. 节流音效引擎 & 震动静默降级 ================= */
@@ -2321,7 +2925,7 @@ const RARITY_CONFIG = {
     weight: 35,
     hex: "#38bdf8",
     rgb: "56, 189, 248",
-    banner: "✦ N 级 · 基础唤醒卡 ✦",
+    banner: "✦ N 级 · 轻量拉伸卡 ✦",
     revealDelay: 400,
     flipDeg: "180deg",
     flipDur: "0.78s",
@@ -2391,6 +2995,26 @@ const RARITY_CONFIG = {
     particles: { count: 135, speedMin: 3.2, speedMax: 13.0, confettiRatio: 0.48, decayBase: 0.009, palette: ["#facc15", "#fef08a", "#ffffff", "#b8ff00", "#38bdf8"] },
     audio: { notes: [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98], step: 0.065, waveType: "triangle", gain: 0.23, sustain: 0.56, subBass: { startFreq: 130, gain: 0.34 } },
     vibrate: [50, 40, 80, 40, 100]
+  },
+  EGG: {
+    weight: 0,
+    hex: "#7dd3fc",
+    rgb: "125, 211, 252",
+    banner: "☁️ 隐藏彩蛋 · 恢复卡出货！☁️",
+    revealDelay: 460,
+    flipDeg: "180deg",
+    flipDur: "0.90s",
+    flashPeak: 0.72,
+    flashDur: "0.68s",
+    flashMid: "rgba(125, 211, 252, 0.78)",
+    shakeLevel: 0,
+    shockwaves: [
+      { delay: 0, maxR: 280, width: 4, color: "#7dd3fc" },
+      { delay: 130, maxR: 340, width: 2.5, color: "#e9d5ff" }
+    ],
+    particles: { count: 72, speedMin: 2.0, speedMax: 8.6, confettiRatio: 0.16, decayBase: 0.011, palette: ["#7dd3fc", "#bae6fd", "#e9d5ff", "#ffffff"] },
+    audio: { notes: [523.25, 659.25, 783.99, 1046.5], step: 0.11, waveType: "sine", gain: 0.16, sustain: 0.58, subBass: null },
+    vibrate: [20, 40, 20]
   }
 };
 
@@ -2690,154 +3314,320 @@ function drawFXLoop() {
 }
 drawFXLoop();
 
-/* ================= 4. 原创独立矢量插画 + 6 张训练卡题库 ================= */
-const CARD_ART = {
-  1: `<svg viewBox="0 0 160 160" fill="none">
-        <circle cx="80" cy="80" r="62" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5"/>
-        <path d="M18 80 C42 42, 118 42, 142 80 C118 118, 42 118, 18 80 Z" fill="rgba(56,189,248,0.16)" stroke="#7dd3fc" stroke-width="3.5"/>
-        <circle cx="80" cy="80" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-        <circle cx="80" cy="80" r="12" fill="#b8ff00"/>
-        <circle cx="88" cy="72" r="4" fill="#ffffff"/>
-        <line x1="80" y1="24" x2="80" y2="42" stroke="#b8ff00" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="80" y1="118" x2="80" y2="136" stroke="#b8ff00" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>`,
-  2: `<svg viewBox="0 0 160 160" fill="none">
-        <polygon points="80,18 134,50 134,110 80,142 26,110 26,50" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="3"/>
-        <polygon points="80,36 118,58 118,102 80,124 42,102 42,58" fill="rgba(184,255,0,0.12)" stroke="#b8ff00" stroke-width="2"/>
-        <text x="80" y="90" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff" font-family="ui-monospace,monospace">÷0.5</text>
-      </svg>`,
-  3: `<svg viewBox="0 0 160 160" fill="none">
-        <path d="M80 18 L132 38 V82 C132 114 108 134 80 144 C52 134 28 114 28 82 V38 Z" fill="rgba(20,184,166,0.22)" stroke="#2dd4bf" stroke-width="3.5"/>
-        <path d="M80 34 L118 48 V80 C118 104 101 119 80 128 C59 119 42 104 42 80 V48 Z" fill="rgba(17,19,24,0.65)" stroke="#b8ff00" stroke-width="2"/>
-        <path d="M85 48 L64 82 H82 L75 112 L98 76 H80 Z" fill="#b8ff00"/>
-      </svg>`,
-  4: `<svg viewBox="0 0 160 160" fill="none">
-        <path d="M44 58 H110 V106 C110 122 96 134 77 134 C58 134 44 122 44 106 Z" fill="rgba(20,184,166,0.24)" stroke="#5eead4" stroke-width="3.5"/>
-        <path d="M110 68 H122 C130 68 134 74 134 82 C134 90 130 96 122 96 H110" stroke="#5eead4" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M62 46 C58 34 68 30 64 20" stroke="#b8ff00" stroke-width="3" stroke-linecap="round"/>
-        <path d="M80 44 C76 32 86 28 82 18" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-        <path d="M98 46 C94 34 104 30 100 20" stroke="#b8ff00" stroke-width="3" stroke-linecap="round"/>
-      </svg>`,
-  5: `<svg viewBox="0 0 160 160" fill="none">
-        <circle cx="80" cy="80" r="58" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="2.5" stroke-dasharray="6 4"/>
-        <path d="M48 86 C48 60 66 44 92 44 H104 C116 44 124 52 124 64 V82 C124 102 108 116 88 116 H64 C54 116 48 108 48 98 Z" fill="rgba(168,85,247,0.34)" stroke="#e9d5ff" stroke-width="3.5"/>
-        <path d="M48 84 H36 C28 84 24 78 24 70 C24 62 28 56 36 56 H54" fill="#c084fc" stroke="#ffffff" stroke-width="2.5"/>
-        <path d="M98 28 L104 16 M124 38 L136 30 M130 66 L144 64" stroke="#b8ff00" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>`,
-  6: `<svg viewBox="0 0 160 160" fill="none">
-        <circle cx="80" cy="80" r="62" fill="rgba(234,179,8,0.18)" stroke="#facc15" stroke-width="2"/>
-        <path d="M30 112 L42 52 L68 80 L80 34 L92 80 L118 52 L130 112 Z" fill="rgba(250,204,21,0.32)" stroke="#fef08a" stroke-width="3.5" stroke-linejoin="round"/>
-        <rect x="34" y="114" width="92" height="14" rx="5" fill="#facc15"/>
-        <circle cx="80" cy="28" r="6" fill="#ffffff"/>
-        <circle cx="42" cy="46" r="4.5" fill="#b8ff00"/>
-        <circle cx="118" cy="46" r="4.5" fill="#b8ff00"/>
-      </svg>`
+/* ================= 4. 首发 V3 卡池（17 张：15 张挑战卡 + 2 张恢复彩蛋） ================= */
+const CARD_DECK_META = {
+  brand: "brain.",
+  series: "脑内小宇宙",
+  totalCount: 15
 };
 
-// 每张卡的 art 字段支持热插拔替换：
-// mode: "cutout"（透明背景角色） | "fullbleed"（全幅故事插画）
-// src:  本地路径 / URL / Base64（留空或加载失败自动回退到占位 SVG）
-// 每张卡的 art 字段支持热插拔替换：mode 支持 "cutout"（透明角色）与 "fullbleed"（全幅插画）
+const CHARACTERS = {
+  qiaoqiao: {
+    name: "瞧瞧",
+    ability: "洞察力",
+    accent: "#38bdf8",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><circle cx="11" cy="11" r="2.2" fill="currentColor" stroke="none"/></svg>`
+  },
+  manbanpai: {
+    name: "慢半拍",
+    ability: "判断力",
+    accent: "#facc15",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor" stroke="none"/></svg>`
+  },
+  pinpin: {
+    name: "拼拼",
+    ability: "逻辑力",
+    accent: "#2dd4bf",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4v2a2 2 0 1 0 4 0h2v4h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H4v-6h2a2 2 0 1 0 0-4H4V6h6V4z"/></svg>`
+  },
+  bobo: {
+    name: "啵啵",
+    ability: "表达力",
+    accent: "#f472b6",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`
+  },
+  hengheng: {
+    name: "衡衡",
+    ability: "决策力",
+    accent: "#c084fc",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17"/><path d="M5 7h14"/><path d="M3 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/><path d="M17 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/><path d="M8 20h8"/></svg>`
+  },
+  huhu: {
+    name: "呼呼",
+    ability: "恢复力",
+    accent: "#7dd3fc",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"/></svg>`
+  }
+};
+
+// 角色主题矢量回退插画（未挂载实景插画的 13 张卡自动呈现高质感角色纹章）
+function getCardFallbackArt(card) {
+  const ch = CHARACTERS[card.character] || CHARACTERS.qiaoqiao;
+  const col = ch.accent || "#38bdf8";
+  const symbols = {
+    qiaoqiao: `<circle cx="74" cy="74" r="30" fill="rgba(56,189,248,0.18)" stroke="${col}" stroke-width="4"/><line x1="96" y1="96" x2="126" y2="126" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><circle cx="74" cy="74" r="10" fill="#b8ff00"/>`,
+    manbanpai: `<circle cx="80" cy="80" r="42" fill="rgba(250,204,21,0.16)" stroke="${col}" stroke-width="3.5"/><rect x="62" y="56" width="13" height="48" rx="5" fill="#ffffff"/><rect x="85" y="56" width="13" height="48" rx="5" fill="${col}"/>`,
+    pinpin: `<path d="M62 42h36v14a10 10 0 1 1 0 20v14h14a10 10 0 1 1 0 20H98v14H62v-14a10 10 0 1 1 0-20V76H48a10 10 0 1 1 0-20h14V42z" fill="rgba(45,212,191,0.22)" stroke="${col}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="80" cy="80" r="9" fill="#b8ff00"/>`,
+    bobo: `<path d="M38 74c0-22 19-38 42-38s42 16 42 38-19 38-42 38c-6 0-12-1-17-3l-21 11 6-20c-6-7-10-16-10-26z" fill="rgba(244,114,182,0.20)" stroke="${col}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="66" cy="74" r="4.5" fill="#ffffff"/><circle cx="80" cy="74" r="4.5" fill="#b8ff00"/><circle cx="94" cy="74" r="4.5" fill="#ffffff"/>`,
+    hengheng: `<line x1="80" y1="34" x2="80" y2="124" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><line x1="42" y1="56" x2="118" y2="56" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M42 56l-14 34h28z" fill="rgba(192,132,252,0.28)" stroke="${col}" stroke-width="2.5"/><path d="M118 56l-14 34h28z" fill="rgba(192,132,252,0.28)" stroke="${col}" stroke-width="2.5"/><line x1="58" y1="124" x2="102" y2="124" stroke="#b8ff00" stroke-width="4" stroke-linecap="round"/>`,
+    huhu: `<path d="M44 102h72a20 20 0 0 0 2-40 28 28 0 0 0-54-6 18 18 0 0 0-20 46z" fill="rgba(125,211,252,0.26)" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="68" cy="84" r="3.5" fill="#0f172a"/><circle cx="92" cy="84" r="3.5" fill="#0f172a"/><path d="M74 92q6 5 12 0" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" fill="none"/>`
+  };
+  return `<svg viewBox="0 0 160 160" fill="none">
+    <circle cx="80" cy="80" r="62" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.48"/>
+    <circle cx="80" cy="80" r="48" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    ${symbols[card.character] || symbols.qiaoqiao}
+  </svg>`;
+}
+
 const CARDS = [
   {
-    id: 1, rarity: "N",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    name: "专注力深蹲", desc: "测测刷短视频有没有把你的眼睛刷花",
-    stats: [["FOCUS", 82], ["SPEED", 78], ["CLARITY", 80]],
-    q: "15 秒内找出下面哪一个词是错别字？",
+    id: 1, rarity: "N", type: "objective", character: "qiaoqiao", timeLimit: 12,
+    art: { mode: "fullbleed", src: "./霓虹全息侦探瞧瞧.png", scale: 1.03, offsetY: -10 },
+    name: "别脑补",
+    teaser: "瞧瞧举起放大镜：熟悉的词里，藏着一个小破绽！",
+    q: "下面哪个词写错了？",
     options: ["墨守成规", "迫不急待", "一筹莫展"],
-    answer: 1,
-    explain: "应为“迫不及待”！刷短视频太多，大脑会自动帮你脑补正确字形。",
-    winRank: "火眼金睛扫描仪", loseRank: "自动补全受害者"
+    correct: "迫不急待",
+    takeaway: "越熟悉的词，越容易凭印象扫过，漏掉细节。",
+    win: "瞧瞧眨眨眼：这个小破绽被你发现啦！",
+    lose: "瞧瞧递上放大镜：再看一眼，正确写法是「迫不及待」。",
+    hook: "三个熟悉的词，竟然藏了一个错别字？"
   },
   {
-    id: 2, rarity: "N",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    name: "视觉防走神", desc: "一道让 90% 的人秒答错的心算陷阱",
-    stats: [["MATH", 84], ["TRAP", 86], ["LOGIC", 79]],
-    q: "快速心算：你把 100 块钱分成两半，再除以 0.5，最后加上 20，现在你有多少钱？",
-    options: ["70 元", "120 元", "220 元"],
-    answer: 1,
-    explain: "100÷2=50，50÷0.5=100，100+20=120！90% 的大脑会把“除以 0.5”直觉算成“除以 2”。",
-    winRank: "人类心算外挂", loseRank: "直觉冲动型选手"
+    id: 2, rarity: "R", type: "objective", character: "qiaoqiao", timeLimit: 12, memoryTime: 4,
+    art: { mode: "fullbleed", src: "./魔法图书馆里的探险瞧瞧.png", scale: 1.02, offsetY: -8 },
+    name: "多看了一眼",
+    teaser: "瞧瞧藏起一串词：给你 4 秒，记住它们的顺序！",
+    memoryWords: ["苹果", "钥匙", "火车", "雨伞", "眼镜"],
+    q: "刚刚排在第三位的是什么？",
+    options: ["钥匙", "火车", "雨伞"],
+    correct: "火车",
+    takeaway: "回忆一串信息时，开头和结尾往往更容易被记住，中间段最容易丢。",
+    win: "瞧瞧举起放大镜：位置记准了！中间那段你没漏。",
+    lose: "瞧瞧摊开词语卡：中间这段最难记，心理学里叫系列位置效应。",
+    hook: "五个词只给你 4 秒，第三位是哪个？"
   },
   {
-    id: 3, rarity: "R",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    name: "画饼防弹衣", desc: "专治各种职场/社交经典画饼话术",
-    stats: [["SHIELD", 91], ["WIT", 88], ["CALM", 86]],
-    q: "老板说：“这个项目虽然没奖金，但能极大锻炼能力，年轻人别只看眼前。”这属于哪种逻辑陷阱？",
-    options: ["滑坡谬误", "虚假二分法", "偷换概念 / 道德绑架"],
-    answer: 2,
-    explain: "把“劳动换报酬”偷换成了“要钱=目光短浅”，下次听见直接开启免疫！",
-    winRank: "职场画饼免疫体", loseRank: "老板最爱大冤种"
+    id: 3, rarity: "N", type: "intuition", character: "qiaoqiao",
+    art: { mode: "fullbleed", src: "./聚光灯下的六角色图书馆.png", scale: 1.02, offsetY: 0 },
+    name: "聚光灯下",
+    teaser: "瞧瞧打开聚光灯：等等，大家真的都在看你吗？",
+    q: "实验里，参与者穿着一件印有搞笑人物的 T 恤走进教室。你猜有多少人真的注意到了？",
+    options: ["约一半的人", "约四分之一的人", "几乎没人"],
+    commonReveal: "参与者自己平均估计约 46% 的人注意到了；实际只有约 23%。这是该实验的结果，不是普遍固定规律。",
+    branchFeedback: {
+      "约一半的人": "瞧瞧调暗灯光：你的直觉落在「约一半」——参与者自己也普遍这么猜，实际只有约 23%。",
+      "约四分之一的人": "瞧瞧关掉灯：你的直觉落在「约四分之一」——和实际数字（约 23%）最接近。",
+      "几乎没人": "瞧瞧关掉灯：你的直觉落在「几乎没人」——实际比这多一些，约 23%。"
+    },
+    hook: "穿件搞笑 T 恤出门，你猜多少人注意到了？"
   },
   {
-    id: 4, rarity: "R",
+    id: 4, rarity: "R", type: "objective", character: "manbanpai", timeLimit: 15,
     art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
-    name: "反常识直觉", desc: "用物理直觉打败 85% 的摸鱼人类",
-    stats: [["PHYSICS", 90], ["INTUIT", 87], ["IQ", 89]],
-    q: "一杯热咖啡加冰牛奶，想让它 10 分钟后喝起来【最烫】，应该什么时候加牛奶？",
-    options: ["立刻加牛奶", "10 分钟后再加", "一样烫"],
-    answer: 0,
-    explain: "牛顿冷却定律！立刻加奶会降低温差，让热量散失变慢，10 分钟后反而更烫。",
-    winRank: "物理直觉天花板", loseRank: "温差受害咖啡党"
+    name: "脑子急刹车",
+    teaser: "慢半拍拉响小警报：先别急着按答案！",
+    q: "50 ÷ 0.5 + 20 = ？",
+    options: ["120", "45", "70"],
+    correct: "120",
+    takeaway: "除以 0.5 等于乘以 2。第一反应不一定可靠，值得检查一步。",
+    win: "慢半拍点点头：稳稳踩住刹车啦！",
+    lose: "慢半拍拿出算式：50 ÷ 0.5 = 100，再加 20，就是 120。",
+    hook: "50 ÷ 0.5 + 20 = ？先别急着按答案。"
   },
   {
-    id: 5, rarity: "SR",
-    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
-    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
-    name: "杠精反杀拳击台", desc: "高情商优雅 KO 群聊杠精",
-    stats: [["ATTACK", 94], ["EQ", 96], ["KO RATE", 93]],
-    q: "你在群里分享了一个好用工具，杠精秒回：“这玩意早就有了，你现在才发？”哪句回怼杀伤力最高？",
-    options: [
-      "“我只是分享给不知道的人”",
-      "“哇你这么懂，怎么没见你早点分享呢？”",
-      "“关你什么事”"
-    ],
-    answer: 1,
-    explain: "A 陷入自证，C 显得急眼；B 用“捧杀+反问”直接把球踢回给对方，优雅 KO！",
-    winRank: "SR 级杠精克星", loseRank: "容易陷入自证的老实人"
+    id: 5, rarity: "SR", type: "objective", character: "manbanpai", timeLimit: 18,
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "成功者滤镜",
+    teaser: "慢半拍扒开奖杯堆：镜头之外，还有谁没被看见？",
+    q: "刷到几个辞职创业、年入百万的博主，就认为辞职创业更容易赚钱。哪一项最能说明这个推断不可靠？",
+    options: ["博主的人数太少了", "那些同样辞职创业、却没成功的人没被算进来", "博主说的收入不一定真实"],
+    correct: "那些同样辞职创业、却没成功的人没被算进来",
+    takeaway: "你看到的成功故事，不等于所有尝试者的真实结果。",
+    win: "慢半拍举起奖杯：你看见了镜头之外的人！",
+    lose: "慢半拍掀开奖杯后的幕布：只看成功者，容易漏掉那些没成功的尝试。",
+    hook: "刷到的成功故事，真能代表所有人吗？"
   },
   {
-    id: 6, rarity: "SSR",
-    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
-    art: { mode: "fullbleed", src: "", scale: 1, offsetY: 0 },
-    name: "顶级决策陷阱", desc: "行为经济学经典“心理账户”测试",
-    stats: [["CLARITY", 99], ["LOGIC", 98], ["RARE", 100]],
-    q: "花 200 元买了张电影票，进场前票弄丢了；兜里还有 200 元，理性决策下你会再买一张吗？",
-    options: [
-      "不买了，看场电影花 400 太亏",
-      "再买一张，不然刚才白跑一趟",
-      "选哪个都行，只看我现在多想看"
-    ],
-    answer: 2,
-    explain: "丢掉的 200 元已是沉没成本！真正理性的决策只看“此刻看电影值不值 200 元”。",
-    winRank: "SSR 级清醒大脑", loseRank: "沉没成本俘虏"
+    id: 6, rarity: "SSR", type: "objective", character: "manbanpai", timeLimit: 20,
+    art: { mode: "fullbleed", src: "./慢半拍的幸运之门.png", scale: 1.04, offsetY: -14 },
+    name: "幸运三扇门",
+    teaser: "一道曾让数学家展开激烈争论的选择题。",
+    premises: ["奖品随机藏放", "主持人知情", "必开未选羊门"],
+    hasDoorsDiagram: true,
+    q: "主持人给你一次换门机会，换吗？",
+    options: ["不换，相信第一选择", "随便，都是五五开", "换，赢面更大"],
+    correct: "换，赢面更大",
+    takeaway: "第一次选对是 1/3，选错是 2/3。主持人开空门后，换门胜率升到 2/3。",
+    win: "慢半拍鼓掌：解锁概率反转！换门胜率是 2/3。",
+    lose: "慢半拍推开另一扇门：不是五五开——第一次选错的 2/3，都是换门能赢的情况。",
+    hook: "三扇门，一辆车，两只羊。主持人开了扇羊门后，你会换吗？"
+  },
+  {
+    id: 7, rarity: "R", type: "objective", character: "pinpin", timeLimit: 15,
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "画饼防弹衣",
+    teaser: "拼拼掰开一块大饼：这句话是在回答问题，还是在评价你？",
+    q: "员工问加班报酬，老板说：「真正有上进心的人，才不会计较这点钱。」问题在哪？",
+    options: ["老板没说明这钱什么时候给", "用评价员工动机代替回答报酬问题", "「上进心」这个词不该由老板来定义"],
+    correct: "用评价员工动机代替回答报酬问题",
+    takeaway: "一个人的动机如何，和他提的问题是否合理，是两回事。",
+    win: "拼拼拼上缺失的一块：问题归问题，评价归评价！",
+    lose: "拼拼指向缺失的一块：评价上进心，并没有回答报酬问题。",
+    hook: "老板说「真正有上进心的人，才不会计较这点钱」，问题在哪？"
+  },
+  {
+    id: 8, rarity: "R", type: "objective", character: "pinpin", timeLimit: 15,
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "拒绝二选一",
+    teaser: "拼拼推开第三扇门：谁规定只能二选一？",
+    q: "有人说「你不支持我的方案，就是不支持我」。哪句话最能拆掉这个陷阱？",
+    options: ["我可以支持你，同时不同意这个方案。", "那你也没有支持我。", "好吧，那我只能支持了。"],
+    correct: "我可以支持你，同时不同意这个方案。",
+    takeaway: "不同意一个方案，不等于反对提出方案的人。",
+    win: "拼拼找到第三块拼图：原来还有另一种可能！",
+    lose: "拼拼推开第三扇门：支持一个人，也可以对他的方案提修改意见。",
+    hook: "「你不支持我的方案，就是不支持我」——还有第三种回答吗？"
+  },
+  {
+    id: 9, rarity: "R", type: "objective", character: "pinpin", timeLimit: 15,
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "多米诺警报",
+    teaser: "拼拼推倒第一块骨牌：后面真的会全部倒下吗？",
+    q: "有人说「今天允许迟到 5 分钟，明天就会有人迟到 1 小时」，这段推断缺了什么？",
+    options: ["没证明真的会有人迟到 1 小时", "没说明从 5 分钟到 1 小时之间的因果依据", "没说明这个规定对谁适用"],
+    correct: "没说明从 5 分钟到 1 小时之间的因果依据",
+    takeaway: "第一块骨牌会倒，不代表最后一块一定倒。连续后果的每一环都要单独给依据。",
+    win: "拼拼扶住骨牌：找到缺失的那一环啦！",
+    lose: "拼拼指向骨牌之间的空隙：重点不是后果会不会发生，而是有没有依据说明它会发生。",
+    hook: "今天放宽 5 分钟，明天就会失控？中间那一环谁证明了？"
+  },
+  {
+    id: 10, rarity: "N", type: "scenario", character: "bobo",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "任务排排队",
+    goal: "说明当前安排，并确认优先级",
+    teaser: "啵啵抱着一摞积木：新任务来了，先把顺序排清楚！",
+    q: "手头正处理两项任务，领导又交来急活。想说明当前安排并确认优先级，怎么回复？",
+    options: ["好，我今晚加班全部赶出来。", "我实在太忙了，做不完。", "我正在处理 A 和 B，您看这三项需要优先完成哪一项？"],
+    recommended: "我正在处理 A 和 B，您看这三项需要优先完成哪一项？",
+    recFeedback: "啵啵排好积木：既说明了现状，也留出了协商空间！",
+    otherFeedback: "啵啵挪动积木：可以先把手上的任务说清楚，再一起排顺序。",
+    hook: "手头两件事，领导又塞来一件，怎么回最不内耗？"
+  },
+  {
+    id: 11, rarity: "N", type: "scenario", character: "bobo",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "温柔拒绝术",
+    goal: "理解对方处境，同时明确拒绝",
+    teaser: "啵啵举起爱心和拒绝牌：温柔和坚定，可以同时存在。",
+    q: "朋友开口借钱，但你不想借。既想理解对方，又想明确拒绝，哪句更合适？",
+    options: ["我理解你现在需要帮助，不过这次我不方便借钱。", "我再想想吧，过几天再说。", "你怎么又找人借钱？"],
+    recommended: "我理解你现在需要帮助，不过这次我不方便借钱。",
+    recFeedback: "啵啵捧起爱心：把关心和边界都说清楚啦！",
+    otherFeedback: "啵啵递出拒绝牌：不用编造理由，也可以直接、友善地说不。",
+    hook: "怎么说出「不行」，才既不伤感情又不拖泥带水？"
+  },
+  {
+    id: 12, rarity: "R", type: "scenario", character: "bobo",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "群聊接招",
+    goal: "继续分享，且不引起争吵",
+    teaser: "啵啵拿起话筒：不接火药味，也能好好说话。",
+    q: "群里分享好物，有人回复「这早就有了，你才知道啊？」如果想继续分享，又不想引起争吵，怎么回？",
+    options: ["那我来补个分享，给还没发现的朋友～", "你这么厉害，怎么不早点分享？", "不喜欢看就别看。"],
+    recommended: "那我来补个分享，给还没发现的朋友～",
+    recFeedback: "啵啵收起话筒：分享继续，火药味就留在原地吧！",
+    otherFeedback: "啵啵递上小话筒：如果目标是不引起争吵，可以试着把话题拉回分享本身。",
+    hook: "群里有人回「这早有了你才发」，想继续分享又不想吵，怎么回？"
+  },
+  {
+    id: 13, rarity: "N", type: "intuition", character: "hengheng",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "折扣照妖镜",
+    teaser: "衡衡盯着两张价格签：到底省了多少？",
+    q: "同款衣服，300 元打 4 折 vs 直接标 120 元。你觉得哪个更划算？",
+    options: ["打 4 折的", "直接标价的", "一样"],
+    commonReveal: "实际支付都是 120 元。但很多人会觉得打 4 折的更值——原价成了判断的锚点。",
+    branchFeedback: {
+      "打 4 折的": "衡衡翻开价格签：两边实际都付 120 元。觉得前者更值，是因为「300」这个数字成了锚点。",
+      "直接标价的": "衡衡翻开价格签：两边实际都付 120 元。你的判断没被原价带走。",
+      "一样": "衡衡稳住天平：两边都是 120 元，正好平衡。"
+    },
+    hook: "300 打 4 折和直接标 120，你会选哪个？"
+  },
+  {
+    id: 14, rarity: "SR", type: "objective", character: "hengheng", timeLimit: 18,
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "纠结粉碎机",
+    teaser: "衡衡放下一枚旧砝码：已经花掉的钱，还能替你做决定吗？",
+    q: "花了 99 元买了一门不能退款的课，学了几节发现不适合自己。接下来怎么决定？",
+    options: ["必须学完，不然钱就白花了", "买错了，以后再也不买课了", "比较继续学习的收益和接下来要投入的时间"],
+    correct: "比较继续学习的收益和接下来要投入的时间",
+    takeaway: "别让已经无法挽回的成本，决定下一步的投入。",
+    win: "衡衡放下旧砝码：过去归过去，下一步重新算！",
+    lose: "衡衡重新摆好天平：钱已经花掉了，现在更值得考虑的是继续投入能带来什么。",
+    hook: "已经花掉的钱，还该不该替你决定下一步？"
+  },
+  {
+    id: 15, rarity: "R", type: "intuition", character: "hengheng",
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "得失平衡球",
+    teaser: "衡衡守着金币天平：同样是 100 元，为什么两边感受可能不一样？",
+    q: "路上捡到 100 元的快乐，能抵消弄丢 100 元的难受吗？",
+    options: ["能，账面上不亏不赚", "不能，丢钱的更难受", "看当天心情"],
+    commonReveal: "研究里，人们对损失的敏感度通常高于等额收益，这叫损失厌恶。但个体差异很大，「看心情」也是真实答案。",
+    branchFeedback: {
+      "能，账面上不亏不赚": "衡衡轻轻倾斜天平：账面确实打平，但研究里人们对「失去」通常更敏感。",
+      "不能，丢钱的更难受": "衡衡扶住天平：和多数研究结果一致——人对损失比对等额收益更敏感。",
+      "看当天心情": "衡衡稳住天平：个体差异确实存在，同一天的不同时刻感受都可能不同。"
+    },
+    hook: "捡到 100 的快乐，能抵消丢 100 的难受吗？"
+  },
+  {
+    id: 16, rarity: "EGG", type: "easter", character: "huhu", eggIndex: 1, mode: "tap", timeLimit: 30,
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "大脑休假卡",
+    teaser: "恭喜抽中隐藏款！呼呼铺好了云朵软垫，今天免做题，允许发呆 30 秒。",
+    closingQuote: "休息不需要理由。",
+    closingMsg: "呼呼翻了个身：想继续的时候，我们再出发吧～",
+    title: "今日已休息",
+    hook: "今日份云朵休息站，休息不需要理由。"
+  },
+  {
+    id: 17, rarity: "EGG", type: "easter", character: "huhu", eggIndex: 2, mode: "breath", timeLimit: 30,
+    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    name: "清空缓存卡",
+    teaser: "呼呼吹起一颗透明气泡：这一刻，不用想那么多。",
+    closingQuote: "不必同时处理所有事情，一次只专注当下这一刻。",
+    closingMsg: "呼呼吐出小气泡：慢慢来，下一张卡还在等你。",
+    title: "云朵停靠员",
+    hook: "暂停 30 秒，把塞满屏幕的信息流倒出去。"
   }
 ];
 
-/* ================= 5. 精确两段式权重抽卡引擎（严格按稀有度权重 + 绝不连抽同卡） ================= */
+/* ================= 5. V3 两段式权重抽卡引擎（5% 恢复彩蛋 + 95% 挑战卡 N35/R35/SR20/SSR10 + 绝不连抽同卡） ================= */
 const GachaEngine = {
   lastCardId: null,
   usedIds: new Set(),
   draw() {
-    // 1. 排除上一张卡，避免任何情况下连续抽到同一张卡
-    let candidates = CARDS.filter(c => c.id !== this.lastCardId);
-    // 优先从本轮未抽过的卡中抽取
+    // 第一阶段：5% 命中隐藏恢复彩蛋（16 / 17 各占 50%，避免连抽同一张）
+    if (Math.random() < 0.05) {
+      const eggs = CARDS.filter(c => c.type === "easter" && c.id !== this.lastCardId);
+      const egg = eggs[Math.floor(Math.random() * eggs.length)] || CARDS.find(c => c.id === 16);
+      this.lastCardId = egg.id;
+      return egg;
+    }
+
+    // 第二阶段：95% 挑战卡池（1-15），排除上一张卡并优先未抽过的卡
+    let candidates = CARDS.filter(c => c.type !== "easter" && c.id !== this.lastCardId);
     const fresh = candidates.filter(c => !this.usedIds.has(c.id));
     if (fresh.length > 0) {
       candidates = fresh;
     } else {
-      // 本轮全部抽完则重置防重复池，但依然排除 lastCardId
       this.usedIds.clear();
     }
 
-    // 2. 按稀有度聚合当前可用稀有度，严格按 RARITY_CONFIG[r].weight 抽取稀有度
     const tiers = ["N", "R", "SR", "SSR"].filter(r => candidates.some(c => c.rarity === r));
     const totalWeight = tiers.reduce((sum, r) => sum + RARITY_CONFIG[r].weight, 0);
     let roll = Math.random() * totalWeight;
@@ -2850,7 +3640,6 @@ const GachaEngine = {
       }
     }
 
-    // 3. 在命中的稀有度档位内随机抽取一张卡
     const tierCards = candidates.filter(c => c.rarity === pickedTier);
     const card = tierCards[Math.floor(Math.random() * tierCards.length)];
     this.lastCardId = card.id;
@@ -2955,7 +3744,7 @@ let tearDragAccum = 0;
 const SQUISH_MSGS = [
   "别光捏我，快撕开！",
   "充气铝箔手感上头吧？",
-  "再捏就要漏脑雾啦！",
+  "再捏就要弹起来啦！",
   "拉上面荧光拉片，一秒撕开~"
 ];
 
@@ -3638,7 +4427,8 @@ const CARD_MATERIAL_PRESETS = {
     l2Stroke: "rgba(203, 213, 225, 0.34)",
     l2Corner: "rgba(148, 163, 184, 0.72)",
     l4TexOp: "0.08",
-    l4HoloOp: "0.14",
+    l4HoloOp: "0.16",
+    l4SweepOp: "0",
     l4SparkleOp: "0",
     l4GlareOp: "0.24"
   },
@@ -3648,9 +4438,10 @@ const CARD_MATERIAL_PRESETS = {
     l1Bg: "radial-gradient(circle at 50% 34%, rgba(20, 184, 166, 0.28) 0%, transparent 62%), linear-gradient(165deg, #13222b 0%, #0c121b 58%, #101d26 100%)",
     l2Stroke: "rgba(94, 234, 212, 0.42)",
     l2Corner: "rgba(45, 212, 191, 0.85)",
-    l4TexOp: "0.14",
+    l4TexOp: "0.18",
     l4HoloOp: "0.28",
-    l4SparkleOp: "0.10",
+    l4SweepOp: "0.25",
+    l4SparkleOp: "0.22",
     l4GlareOp: "0.30"
   },
   SR: {
@@ -3659,9 +4450,10 @@ const CARD_MATERIAL_PRESETS = {
     l1Bg: "radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.36) 0%, transparent 62%), linear-gradient(165deg, #211636 0%, #0e0b1a 56%, #1d1233 100%)",
     l2Stroke: "rgba(216, 180, 254, 0.52)",
     l2Corner: "rgba(192, 132, 252, 0.95)",
-    l4TexOp: "0.22",
-    l4HoloOp: "0.46",
-    l4SparkleOp: "0.42",
+    l4TexOp: "0.34",
+    l4HoloOp: "0.44",
+    l4SweepOp: "0.55",
+    l4SparkleOp: "0.58",
     l4GlareOp: "0.36"
   },
   SSR: {
@@ -3670,10 +4462,23 @@ const CARD_MATERIAL_PRESETS = {
     l1Bg: "radial-gradient(circle at 50% 30%, rgba(250, 204, 21, 0.38) 0%, rgba(168, 85, 247, 0.14) 44%, transparent 70%), linear-gradient(165deg, #261f12 0%, #0f0d16 56%, #1e1828 100%)",
     l2Stroke: "rgba(254, 240, 138, 0.68)",
     l2Corner: "rgba(250, 204, 21, 1)",
-    l4TexOp: "0.28",
-    l4HoloOp: "0.62",
-    l4SparkleOp: "0.72",
+    l4TexOp: "0.52",
+    l4HoloOp: "0.58",
+    l4SweepOp: "0.82",
+    l4SparkleOp: "0.85",
     l4GlareOp: "0.42"
+  },
+  EGG: {
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #e0f2fe 0%, #7dd3fc 28%, #e9d5ff 56%, #ffffff 80%, #bae6fd 100%)",
+    bezelPad: "7.5px",
+    l1Bg: "radial-gradient(circle at 50% 32%, rgba(125, 211, 252, 0.36) 0%, rgba(196, 181, 253, 0.18) 48%, transparent 72%), linear-gradient(165deg, #102033 0%, #0b1120 58%, #1a1533 100%)",
+    l2Stroke: "rgba(186, 230, 253, 0.56)",
+    l2Corner: "rgba(125, 211, 252, 0.95)",
+    l4TexOp: "0.32",
+    l4HoloOp: "0.42",
+    l4SweepOp: "0.60",
+    l4SparkleOp: "0.68",
+    l4GlareOp: "0.38"
   }
 };
 
@@ -3695,6 +4500,7 @@ const CardRenderer = {
     this.bezelEl.style.setProperty("--l2-corner", mat.l2Corner);
     this.bezelEl.style.setProperty("--l4-tex-op", mat.l4TexOp);
     this.bezelEl.style.setProperty("--l4-holo-op", mat.l4HoloOp);
+    this.bezelEl.style.setProperty("--l4-sweep-op", mat.l4SweepOp || "0");
     this.bezelEl.style.setProperty("--l4-sparkle-op", mat.l4SparkleOp);
     this.bezelEl.style.setProperty("--l4-glare-op", mat.l4GlareOp);
   },
@@ -3706,8 +4512,7 @@ const CardRenderer = {
     this.l3StageEl.style.setProperty("--art-scale", String(artCfg.scale || 1));
     this.l3StageEl.style.setProperty("--art-offset-y", `${artCfg.offsetY || 0}px`);
 
-    // 先写入中性占位 SVG 作为安全回退
-    this.l3FallbackEl.innerHTML = CARD_ART[card.id] || "";
+    this.l3FallbackEl.innerHTML = getCardFallbackArt(card);
 
     if (artCfg.src) {
       this.l3ImgEl.onload = () => {
@@ -3730,22 +4535,124 @@ const CardRenderer = {
   render(card) {
     this.applyMaterial(card.rarity);
     this.applyArt(card);
-    document.getElementById("reveal-serial").textContent = `NO.0${card.id} // 2K26`;
-    document.getElementById("reveal-rarity").textContent = `★ ${card.rarity}`;
+    const char = CHARACTERS[card.character] || CHARACTERS.qiaoqiao;
+    const isEgg = card.rarity === "EGG";
+    const serial = isEgg
+      ? `彩蛋 ${card.eggIndex || 1}/2`
+      : `#${String(card.id).padStart(2, "0")}/${String(CARD_DECK_META.totalCount).padStart(2, "0")}`;
+
+    document.getElementById("reveal-brand").textContent = CARD_DECK_META.brand;
+    document.getElementById("reveal-series").textContent = CARD_DECK_META.series;
+    document.getElementById("reveal-rarity").textContent = isEgg ? "彩蛋 ✦" : card.rarity;
     document.getElementById("reveal-name").textContent = card.name;
-    document.getElementById("reveal-desc").textContent = card.desc;
-    document.getElementById("stat-k1").textContent = card.stats[0][0];
-    document.getElementById("stat-v1").textContent = card.stats[0][1];
-    document.getElementById("stat-k2").textContent = card.stats[1][0];
-    document.getElementById("stat-v2").textContent = card.stats[1][1];
-    document.getElementById("stat-k3").textContent = card.stats[2][0];
-    document.getElementById("stat-v3").textContent = card.stats[2][1];
+    document.getElementById("reveal-char-icon").innerHTML = char.icon;
+    document.getElementById("reveal-char-text").textContent = `${char.name} · ${char.ability}`;
+    document.getElementById("reveal-serial").textContent = serial;
   }
 };
 
-// 开发者热插拔调试接口（控制台可直接测试任意透明图 / 全幅插画与稀有度材质，不侵入 UI）
+// 图鉴持久化与落地页彩蛋常驻入口管理
+const AtlasStore = {
+  STORAGE_KEY: "brain_gym_unlocked_v3",
+  unlocked: new Set(),
+  load() {
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) arr.forEach(id => this.unlocked.add(Number(id)));
+      }
+    } catch (_) {}
+  },
+  save() {
+    try {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(Array.from(this.unlocked)));
+    } catch (_) {}
+  },
+  unlock(id) {
+    if (!id) return;
+    this.unlocked.add(Number(id));
+    this.save();
+    this.syncUI();
+  },
+  getCounts() {
+    let challenge = 0;
+    let egg = 0;
+    CARDS.forEach(c => {
+      if (!this.unlocked.has(c.id)) return;
+      if (c.type === "easter") egg++;
+      else challenge++;
+    });
+    return { challenge, egg, totalChallenge: 15, totalEgg: 2 };
+  },
+  syncUI() {
+    const c = this.getCounts();
+    const heroProg = document.getElementById("hero-atlas-progress");
+    if (heroProg) heroProg.textContent = `图鉴 ${c.challenge}/${c.totalChallenge}`;
+    const modalProg = document.getElementById("atlas-progress-text");
+    if (modalProg) modalProg.textContent = `挑战卡已解锁 ${c.challenge}/${c.totalChallenge} · 彩蛋已解锁 ${c.egg}/${c.totalEgg}`;
+  },
+  renderModal() {
+    this.syncUI();
+    const grid = document.getElementById("atlas-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    CARDS.filter(c => c.type !== "easter").forEach(card => {
+      const isOpen = this.unlocked.has(card.id);
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = isOpen ? "atlas-tile" : "atlas-tile locked";
+      tile.innerHTML = `
+        <span class="atlas-tile-id">#${String(card.id).padStart(2, "0")}</span>
+        <span class="atlas-tile-name">${isOpen ? card.name : "未解锁"}</span>
+        <span class="atlas-tile-tier">${card.rarity}</span>
+      `;
+      if (isOpen) {
+        tile.addEventListener("click", () => {
+          this.close();
+          currentCard = card;
+          playRevealSequence(card);
+        });
+      }
+      grid.appendChild(tile);
+    });
+  },
+  open() {
+    this.renderModal();
+    document.getElementById("atlas-modal").classList.add("open");
+  },
+  close() {
+    document.getElementById("atlas-modal").classList.remove("open");
+  }
+};
+AtlasStore.load();
+
+document.getElementById("btn-open-atlas").addEventListener("click", () => {
+  SoundFX.init();
+  AtlasStore.open();
+});
+document.getElementById("btn-close-atlas").addEventListener("click", () => AtlasStore.close());
+document.getElementById("atlas-modal").addEventListener("click", e => {
+  if (e.target && e.target.id === "atlas-modal") AtlasStore.close();
+});
+[16, 17].forEach(eggId => {
+  document.getElementById(`btn-atlas-egg-${eggId}`).addEventListener("click", () => {
+    SoundFX.init();
+    AtlasStore.close();
+    const eggCard = CARDS.find(c => c.id === eggId);
+    if (!eggCard) return;
+    currentCard = eggCard;
+    AtlasStore.unlock(eggId);
+    enterQuiz();
+  });
+});
+
+// 开发者热插拔调试接口（控制台可直接测试任意 1-17 号卡与素材）
 window.CardStudio = {
+  deckMeta: CARD_DECK_META,
+  characters: CHARACTERS,
   presets: CARD_MATERIAL_PRESETS,
+  cards: CARDS,
   setArt(cardId, artConfig) {
     const target = CARDS.find(c => c.id === cardId);
     if (!target) return false;
@@ -3767,12 +4674,19 @@ const revealActions = document.getElementById("reveal-actions");
 const btnGoQuiz = document.getElementById("btn-go-quiz");
 const btnRevealAgain = document.getElementById("btn-reveal-again");
 const tiltHint = document.getElementById("card-tilt-hint");
+let canManualFlip = false;
+let isShowingBack = false;
+let frontFlipDeg = 180;
 
 function playRevealSequence(card) {
   const cfg = RARITY_CONFIG[card.rarity] || RARITY_CONFIG.N;
   const root = document.documentElement.style;
+  AtlasStore.unlock(card.id);
 
   // 承接撕断瞬间的变色与弹卡动势，无缝完成翻面揭晓（不再二次停顿蓄力）
+  canManualFlip = false;
+  isShowingBack = false;
+  frontFlipDeg = parseFloat(cfg.flipDeg) || 180;
   setThemeColor(card.rarity);
   root.setProperty("--flip-deg", cfg.flipDeg);
   root.setProperty("--flip-dur", cfg.flipDur);
@@ -3783,6 +4697,7 @@ function playRevealSequence(card) {
   flipCard.className = "flip-card enter";
   cardBackGlow.classList.remove("show");
   revealBanner.classList.remove("show");
+  tiltHint.textContent = "👆 滑动赏玩镭射反光 · 点击卡牌翻面看卡背";
   tiltHint.classList.remove("show");
   revealActions.style.opacity = "0";
   revealActions.style.pointerEvents = "none";
@@ -3790,6 +4705,15 @@ function playRevealSequence(card) {
 
   CardRenderer.render(card);
   revealBanner.textContent = cfg.banner;
+
+  const goLabel = document.getElementById("btn-go-quiz-label");
+  if (goLabel) {
+    if (card.type === "easter") goLabel.textContent = "进入 30 秒放空";
+    else if (card.type === "intuition") goLabel.textContent = "进入直觉体验";
+    else if (card.type === "scenario") goLabel.textContent = "进入情境演练";
+    else if (card.memoryWords) goLabel.textContent = "开始记忆挑战";
+    else goLabel.textContent = `开始拉伸（${card.timeLimit || 15} 秒）`;
+  }
 
   showScreen("screen-2", true);
 
@@ -3802,12 +4726,27 @@ function playRevealSequence(card) {
       spawnGachaBurst(cfg);
 
       setTimeout(() => {
+        canManualFlip = true;
         revealActions.style.opacity = "1";
         revealActions.style.pointerEvents = "auto";
         tiltHint.classList.add("show");
       }, card.rarity === "SSR" ? 540 : 340);
     }, 65);
   });
+}
+
+function toggleCardFlip() {
+  if (!canManualFlip) return;
+  isShowingBack = !isShowingBack;
+  const root = document.documentElement.style;
+  const targetDeg = isShowingBack ? frontFlipDeg - 180 : frontFlipDeg;
+  root.setProperty("--flip-dur", "0.62s");
+  root.setProperty("--flip-deg", `${targetDeg}deg`);
+  tiltHint.textContent = isShowingBack
+    ? "👆 滑动赏玩星云卡背 · 点击翻回正面"
+    : "👆 滑动赏玩镭射反光 · 点击卡牌翻面看卡背";
+  SoundFX.playSquishUp();
+  Haptics.vibrate(10);
 }
 
 // 收藏卡 5 层 3D 视差倾斜 + 动态全息与角度闪粉（统一 Pointer Events）
@@ -3863,18 +4802,35 @@ function handleCardTilt(clientX, clientY) {
   tcgFrontBezel.style.setProperty("--py-l5", `${(dy * 5).toFixed(1)}px`);
 }
 
+let tiltDownX = 0;
+let tiltDownY = 0;
+let tiltDownTime = 0;
+let tiltMoved = false;
+
 cardScene.addEventListener("pointerdown", e => {
   if (cardTiltPointerId !== null) return;
   cardTiltPointerId = e.pointerId;
+  tiltDownX = e.clientX;
+  tiltDownY = e.clientY;
+  tiltDownTime = performance.now();
+  tiltMoved = false;
   try { cardScene.setPointerCapture(e.pointerId); } catch (_) {}
   handleCardTilt(e.clientX, e.clientY);
 });
 cardScene.addEventListener("pointermove", e => {
-  if (cardTiltPointerId === e.pointerId || (cardTiltPointerId === null && e.pointerType === "mouse")) {
+  if (cardTiltPointerId === e.pointerId) {
+    if (Math.hypot(e.clientX - tiltDownX, e.clientY - tiltDownY) > 10) tiltMoved = true;
+    handleCardTilt(e.clientX, e.clientY);
+  } else if (cardTiltPointerId === null && e.pointerType === "mouse") {
     handleCardTilt(e.clientX, e.clientY);
   }
 });
-cardScene.addEventListener("pointerup", () => resetCardTilt());
+cardScene.addEventListener("pointerup", e => {
+  if (cardTiltPointerId !== e.pointerId) return;
+  const isTap = !tiltMoved && (performance.now() - tiltDownTime) < 360;
+  resetCardTilt();
+  if (isTap) toggleCardFlip();
+});
 cardScene.addEventListener("pointercancel", () => resetCardTilt());
 cardScene.addEventListener("lostpointercapture", () => resetCardTilt());
 cardScene.addEventListener("pointerleave", e => {
@@ -3892,130 +4848,462 @@ btnRevealAgain.addEventListener("pointerup", () => {
   showScreen("screen-1", false);
 });
 
-/* ================= 10. 状态 3：15 秒微训练 ================= */
+/* ================= 10. 状态 3：四卡种互动（客观 / 直觉 / 情境 / 恢复彩蛋） ================= */
+let quizStartMs = 0;
+let lastElapsedSec = 0;
+let lastAnswerStatus = "done";
+let memoryTimer = null;
+let easterTimer = null;
+let breathTimer = null;
+
+function clearAllQuizTimers() {
+  clearInterval(timerInterval);
+  clearInterval(memoryTimer);
+  clearInterval(easterTimer);
+  clearInterval(breathTimer);
+  timerInterval = null;
+  memoryTimer = null;
+  easterTimer = null;
+  breathTimer = null;
+}
+
+function shuffleArray(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
 function enterQuiz() {
+  clearAllQuizTimers();
   showScreen("screen-3", false);
-  document.getElementById("quiz-rarity").textContent = `${currentCard.rarity} 级`;
-  document.getElementById("quiz-card-name").textContent = currentCard.name;
-  document.getElementById("quiz-q").textContent = currentCard.q;
-  document.getElementById("feedback-box").classList.remove("show");
+  setThemeColor(currentCard.rarity);
   document.getElementById("btn-to-poster").style.visibility = "hidden";
 
+  const quizWrap = document.getElementById("quiz-wrap");
+  const easterWrap = document.getElementById("easter-wrap");
+
+  if (currentCard.type === "easter") {
+    quizWrap.style.display = "none";
+    easterWrap.style.display = "flex";
+    startEasterSession(currentCard);
+    return;
+  }
+
+  quizWrap.style.display = "flex";
+  easterWrap.style.display = "none";
+
+  const typeNames = { objective: "客观挑战", intuition: "直觉体验", scenario: "情境演练" };
+  document.getElementById("quiz-rarity").textContent = `${currentCard.rarity} 级`;
+  document.getElementById("quiz-card-name").textContent = currentCard.name;
+  document.getElementById("quiz-type-tag").textContent = typeNames[currentCard.type] || "拉伸挑战";
+
+  const teaserEl = document.getElementById("quiz-teaser");
+  if (currentCard.teaser) {
+    teaserEl.textContent = currentCard.teaser;
+    teaserEl.style.display = "block";
+  } else {
+    teaserEl.style.display = "none";
+  }
+
+  const premisesEl = document.getElementById("quiz-premises");
+  if (currentCard.premises && currentCard.premises.length) {
+    premisesEl.innerHTML = currentCard.premises.map(p => `<span class="premise-chip">${p}</span>`).join("");
+    premisesEl.style.display = "flex";
+  } else {
+    premisesEl.style.display = "none";
+  }
+
+  document.getElementById("doors-diagram").style.display = currentCard.hasDoorsDiagram ? "grid" : "none";
+
+  const goalEl = document.getElementById("quiz-goal-pill");
+  if (currentCard.goal) {
+    goalEl.textContent = `目标：${currentCard.goal}`;
+    goalEl.style.display = "inline-block";
+  } else {
+    goalEl.style.display = "none";
+  }
+
+  const fbBox = document.getElementById("feedback-box");
+  const fbTakeaway = document.getElementById("feedback-takeaway");
+  fbBox.classList.remove("show");
+  fbTakeaway.style.display = "none";
+
+  const memoryStage = document.getElementById("memory-stage");
+  const quizQEl = document.getElementById("quiz-q");
   const optWrap = document.getElementById("quiz-options");
-  optWrap.innerHTML = "";
-  let answered = false;
-  const keys = ["A", "B", "C"];
-
-  currentCard.options.forEach((text, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.type = "button";
-    btn.innerHTML = `<span class="opt-key">${keys[idx]}</span><span>${text}</span>`;
-    btn.addEventListener("pointerup", () => {
-      if (answered) return;
-      answered = true;
-      clearInterval(timerInterval);
-      handleAnswer(idx, btn);
-    });
-    optWrap.appendChild(btn);
-  });
-
-  let left = 15.0;
-  let lastSec = 15;
+  const timerTrack = document.getElementById("timer-track");
   const fill = document.getElementById("timer-fill");
   const num = document.getElementById("timer-num");
   fill.classList.remove("urgent");
   num.classList.remove("urgent");
-  fill.style.width = "100%";
-  num.textContent = "15s";
 
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    left -= 0.1;
-    if (left <= 0) {
-      left = 0;
-      clearInterval(timerInterval);
-      if (!answered) {
+  const startAnswerPhase = () => {
+    memoryStage.style.display = "none";
+    quizQEl.style.display = "block";
+    optWrap.style.display = "flex";
+    quizQEl.textContent = currentCard.q;
+    optWrap.innerHTML = "";
+
+    const shuffled = shuffleArray(currentCard.options);
+    const keys = ["A", "B", "C"];
+    let answered = false;
+    quizStartMs = performance.now();
+
+    shuffled.forEach((text, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.type = "button";
+      btn.dataset.optText = text;
+      btn.innerHTML = `<span class="opt-key">${keys[idx]}</span><span>${text}</span>`;
+      btn.addEventListener("pointerup", () => {
+        if (answered) return;
         answered = true;
-        handleAnswer(-1, null);
+        clearAllQuizTimers();
+        handleAnswer(text, btn);
+      });
+      optWrap.appendChild(btn);
+    });
+
+    if (currentCard.type === "objective") {
+      timerTrack.style.display = "block";
+      const totalSec = currentCard.timeLimit || 15;
+      let left = totalSec;
+      let lastSec = totalSec;
+      fill.style.width = "100%";
+      num.textContent = `${totalSec}s`;
+
+      timerInterval = setInterval(() => {
+        left -= 0.1;
+        if (left <= 0) {
+          left = 0;
+          clearAllQuizTimers();
+          if (!answered) {
+            answered = true;
+            handleAnswer(null, null);
+          }
+        }
+        const sec = Math.ceil(left);
+        if (sec <= 5 && sec > 0) {
+          fill.classList.add("urgent");
+          num.classList.add("urgent");
+          if (sec !== lastSec) SoundFX.playTick();
+        }
+        lastSec = sec;
+        fill.style.width = `${(left / totalSec) * 100}%`;
+        num.textContent = `${sec}s`;
+      }, 100);
+    } else {
+      // 直觉体验卡 / 情境演练卡：不设倒计时压力，仅记录真实用时
+      timerTrack.style.display = "none";
+      num.textContent = "不限时";
+      timerInterval = setInterval(() => {
+        const sec = Math.floor((performance.now() - quizStartMs) / 1000);
+        num.textContent = sec > 0 ? `不限时 · ${sec}s` : "不限时";
+      }, 500);
+    }
+  };
+
+  // 02《多看了一眼》专属：先展示 4 秒纯文字词语，再自动进入 12 秒作答
+  if (currentCard.memoryWords && currentCard.memoryWords.length) {
+    quizQEl.style.display = "none";
+    optWrap.style.display = "none";
+    memoryStage.style.display = "flex";
+    timerTrack.style.display = "block";
+
+    const wordsWrap = document.getElementById("memory-words");
+    const memCountdown = document.getElementById("memory-countdown");
+    wordsWrap.innerHTML = currentCard.memoryWords.map(w => `<span class="memory-word-pill">${w}</span>`).join("");
+
+    const memTotal = currentCard.memoryTime || 4;
+    let memLeft = memTotal;
+    fill.style.width = "100%";
+    num.textContent = `记忆 ${memTotal}s`;
+    memCountdown.textContent = `给你 ${memTotal} 秒，记住它们的顺序`;
+
+    memoryTimer = setInterval(() => {
+      memLeft -= 0.1;
+      if (memLeft <= 0) {
+        clearInterval(memoryTimer);
+        memoryTimer = null;
+        startAnswerPhase();
+        return;
       }
-    }
-    const sec = Math.ceil(left);
-    if (sec <= 5 && sec > 0) {
-      fill.classList.add("urgent");
-      num.classList.add("urgent");
-      if (sec !== lastSec) SoundFX.playTick();
-    }
-    lastSec = sec;
-    fill.style.width = `${(left / 15) * 100}%`;
-    num.textContent = `${sec}s`;
-  }, 100);
+      const sec = Math.ceil(memLeft);
+      fill.style.width = `${(memLeft / memTotal) * 100}%`;
+      num.textContent = `记忆 ${sec}s`;
+      memCountdown.textContent = `还有 ${sec} 秒，记住顺序…`;
+    }, 100);
+  } else {
+    startAnswerPhase();
+  }
 }
 
-function handleAnswer(idx, clickedBtn) {
-  const buttons = document.querySelectorAll(".opt-btn");
+function handleAnswer(chosenText, clickedBtn) {
+  lastElapsedSec = Math.max(0.1, (performance.now() - quizStartMs) / 1000);
+  const buttons = Array.from(document.querySelectorAll("#quiz-options .opt-btn"));
   const quizCard = document.getElementById("quiz-card");
   const fbBox = document.getElementById("feedback-box");
   const fbTitle = document.getElementById("feedback-title");
   const fbText = document.getElementById("feedback-text");
+  const fbTakeaway = document.getElementById("feedback-takeaway");
 
-  isCorrect = idx === currentCard.answer;
-  buttons[currentCard.answer].classList.add("correct");
+  if (currentCard.type === "objective") {
+    isCorrect = chosenText === currentCard.correct;
+    lastAnswerStatus = isCorrect ? "correct" : (chosenText === null ? "timeout" : "wrong");
+    const rightBtn = buttons.find(b => b.dataset.optText === currentCard.correct);
+    if (rightBtn) rightBtn.classList.add("correct");
 
-  if (isCorrect) {
-    SoundFX.playCorrect();
-    edgeGlow.className = "edge-glow win";
-    setTimeout(() => { edgeGlow.className = "edge-glow"; }, 420);
-    spawnGachaBurst(RARITY_CONFIG.R);
-    fbTitle.textContent = "✅ 漂亮！大脑皮层褶皱 +1";
-    fbTitle.style.color = "#15803d";
-  } else {
-    if (clickedBtn) clickedBtn.classList.add("wrong");
-    SoundFX.playWrong();
-    Haptics.vibrate([30, 40, 30]);
-    edgeGlow.className = "edge-glow lose";
-    setTimeout(() => { edgeGlow.className = "edge-glow"; }, 380);
-    quizCard.classList.remove("shake");
-    void quizCard.offsetWidth;
-    quizCard.classList.add("shake");
-    fbTitle.textContent = idx === -1 ? "⏰ 超时啦！脑子有点卡顿" : "❌ 差点意思！被陷阱骗到了";
-    fbTitle.style.color = "#b91c1c";
+    if (isCorrect) {
+      SoundFX.playCorrect();
+      edgeGlow.className = "edge-glow win";
+      setTimeout(() => { edgeGlow.className = "edge-glow"; }, 420);
+      spawnGachaBurst(RARITY_CONFIG.R);
+      fbTitle.textContent = "✓ 答对啦";
+      fbTitle.style.color = "#15803d";
+      fbText.textContent = currentCard.win;
+    } else {
+      if (clickedBtn) clickedBtn.classList.add("wrong");
+      SoundFX.playWrong();
+      Haptics.vibrate([30, 40, 30]);
+      edgeGlow.className = "edge-glow lose";
+      setTimeout(() => { edgeGlow.className = "edge-glow"; }, 380);
+      quizCard.classList.remove("shake");
+      void quizCard.offsetWidth;
+      quizCard.classList.add("shake");
+      fbTitle.textContent = chosenText === null ? "时间到" : "差一点点";
+      fbTitle.style.color = "#b91c1c";
+      fbText.textContent = currentCard.lose;
+    }
+    fbTakeaway.textContent = `一句话带走：${currentCard.takeaway}`;
+    fbTakeaway.style.display = "block";
+  } else if (currentCard.type === "intuition") {
+    isCorrect = true;
+    lastAnswerStatus = "done";
+    if (clickedBtn) clickedBtn.classList.add("selected-neutral");
+    SoundFX.playSquishUp();
+    fbTitle.textContent = "直觉观察";
+    fbTitle.style.color = "#4f46e5";
+    fbText.textContent = (currentCard.branchFeedback && currentCard.branchFeedback[chosenText]) || "";
+    fbTakeaway.textContent = `实验说明：${currentCard.commonReveal}`;
+    fbTakeaway.style.display = "block";
+  } else if (currentCard.type === "scenario") {
+    const isRec = chosenText === currentCard.recommended;
+    isCorrect = isRec;
+    lastAnswerStatus = "done";
+    const recBtn = buttons.find(b => b.dataset.optText === currentCard.recommended);
+    if (recBtn) recBtn.classList.add("recommended");
+    if (clickedBtn && !isRec) clickedBtn.classList.add("selected-neutral");
+    if (isRec) SoundFX.playCorrect();
+    else SoundFX.playSquishUp();
+    fbTitle.textContent = isRec ? "贴合目标的回应" : "另一种回应角度";
+    fbTitle.style.color = "#0f766e";
+    fbText.textContent = isRec ? currentCard.recFeedback : currentCard.otherFeedback;
+    fbTakeaway.textContent = `情境目标：${currentCard.goal}`;
+    fbTakeaway.style.display = "block";
   }
 
-  fbText.textContent = currentCard.explain;
   fbBox.classList.add("show");
   document.getElementById("btn-to-poster").style.visibility = "visible";
 }
 
-/* ================= 11. 状态 4：结课打卡海报 ================= */
-document.getElementById("btn-to-poster").addEventListener("pointerup", () => {
+// 恢复彩蛋卡（16 大脑休假卡 / 17 清空缓存卡）专属 30 秒交互
+function startEasterSession(card) {
+  quizStartMs = performance.now();
+  lastAnswerStatus = "done";
+  let remaining = card.timeLimit || 30;
+
+  const muteBtn = document.getElementById("btn-easter-mute");
+  const timerEl = document.getElementById("easter-timer");
+  const titleEl = document.getElementById("easter-title");
+  const descEl = document.getElementById("easter-desc");
+  const stageEl = document.getElementById("easter-stage");
+  const rhythmRow = document.getElementById("easter-rhythm-row");
+  const noteEl = document.getElementById("easter-note");
+  const btnFree = document.getElementById("btn-rhythm-free");
+  const btn46 = document.getElementById("btn-rhythm-46");
+
+  const syncMuteLabel = () => {
+    muteBtn.textContent = SoundFX.muted ? "🔇 已静音" : "🔊 声音开";
+  };
+  syncMuteLabel();
+  muteBtn.onclick = () => {
+    SoundFX.muted = !SoundFX.muted;
+    syncMuteLabel();
+  };
+
+  titleEl.textContent = card.name;
+  descEl.textContent = card.teaser;
+  timerEl.textContent = `剩余 ${remaining}s`;
+  stageEl.innerHTML = "";
+
+  if (card.mode === "tap") {
+    rhythmRow.style.display = "none";
+    noteEl.textContent = "轻点云朵呼呼触发轻弹音效 · 可随时结束或静音";
+    let taps = 0;
+    const cloudBtn = document.createElement("button");
+    cloudBtn.type = "button";
+    cloudBtn.className = "huu-cloud-btn";
+    cloudBtn.innerHTML = `<svg viewBox="0 0 160 160" width="148" height="148" fill="none">
+      <circle cx="80" cy="80" r="64" fill="rgba(125,211,252,0.18)"/>
+      <path d="M36 104h88a22 22 0 0 0 2-44 32 32 0 0 0-62-7 20 20 0 0 0-28 51z" fill="#ffffff" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="66" cy="84" r="4" fill="#0f172a"/>
+      <circle cx="94" cy="84" r="4" fill="#0f172a"/>
+      <path d="M73 93q7 6 14 0" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>`;
+    cloudBtn.addEventListener("pointerdown", () => {
+      taps++;
+      cloudBtn.classList.remove("boing");
+      void cloudBtn.offsetWidth;
+      cloudBtn.classList.add("boing");
+      setTimeout(() => cloudBtn.classList.remove("boing"), 180);
+      SoundFX.playSquishUp();
+      Haptics.vibrate(10);
+      noteEl.textContent = `呼呼软绵绵地弹了一下（第 ${taps} 次）· 休息不需要理由`;
+    });
+    stageEl.appendChild(cloudBtn);
+  } else {
+    rhythmRow.style.display = "flex";
+    noteEl.textContent = "默认自由放空 · 如需引导可切换「吸 4 秒 · 呼 6 秒」";
+    const orb = document.createElement("div");
+    orb.className = "breath-orb";
+    orb.textContent = "自由呼吸";
+    stageEl.appendChild(orb);
+
+    const setBreathMode = mode => {
+      clearInterval(breathTimer);
+      breathTimer = null;
+      btnFree.classList.toggle("active", mode === "free");
+      btn46.classList.toggle("active", mode === "46");
+      if (mode === "free") {
+        orb.style.transform = "scale(1)";
+        orb.textContent = "自由呼吸";
+        let expand = true;
+        breathTimer = setInterval(() => {
+          orb.style.transform = expand ? "scale(1.08)" : "scale(0.96)";
+          expand = !expand;
+        }, 2600);
+      } else {
+        let phaseSec = 0;
+        const tick46 = () => {
+          const inCycle = phaseSec % 10;
+          if (inCycle < 4) {
+            orb.style.transform = "scale(1.22)";
+            orb.textContent = `慢慢吸气 ${4 - inCycle}`;
+          } else {
+            orb.style.transform = "scale(0.88)";
+            orb.textContent = `缓缓呼气 ${10 - inCycle}`;
+          }
+          phaseSec++;
+        };
+        tick46();
+        breathTimer = setInterval(tick46, 1000);
+      }
+    };
+    btnFree.onclick = () => setBreathMode("free");
+    btn46.onclick = () => setBreathMode("46");
+    setBreathMode("free");
+  }
+
+  easterTimer = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearAllQuizTimers();
+      lastElapsedSec = card.timeLimit || 30;
+      timerEl.textContent = "放空完成";
+      noteEl.textContent = card.closingMsg;
+      document.getElementById("btn-to-poster").style.visibility = "visible";
+      return;
+    }
+    timerEl.textContent = `剩余 ${remaining}s`;
+  }, 1000);
+}
+
+document.getElementById("btn-easter-skip").addEventListener("click", () => {
+  lastElapsedSec = Math.max(1, (performance.now() - quizStartMs) / 1000);
+  openPoster();
+});
+
+/* ================= 11. 状态 4：V3 合规打卡单 ================= */
+function openPoster() {
+  clearAllQuizTimers();
   const now = new Date();
   const dateStr = `${now.getMonth() + 1}.${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const char = CHARACTERS[currentCard.character] || CHARACTERS.qiaoqiao;
+  const counts = AtlasStore.getCounts();
+  const isEgg = currentCard.type === "easter";
 
-  document.getElementById("poster-serial").textContent = `BRAIN-LAB // #00${packCount}`;
+  document.getElementById("poster-serial").textContent = isEgg
+    ? `BRAIN-STRETCH // 彩蛋 ${currentCard.eggIndex || 1}/2`
+    : `BRAIN-STRETCH // #${String(currentCard.id).padStart(2, "0")}`;
   document.getElementById("poster-date").textContent = dateStr;
   document.getElementById("poster-card-name").textContent = currentCard.name;
-  document.getElementById("poster-rarity").textContent = `${currentCard.rarity} 级`;
-  document.getElementById("poster-stat1").textContent = isCorrect ? "脑龄 -2 岁" : "脑雾 88%";
-  document.getElementById("poster-stat2").textContent = isCorrect
-    ? `击败 ${83 + Math.floor(Math.random() * 15)}%`
-    : "急需再撕一包";
-  document.getElementById("poster-rank").textContent = isCorrect ? currentCard.winRank : currentCard.loseRank;
-  document.getElementById("poster-comment").textContent = isCorrect
-    ? "思维极其敏捷，AI 暂时还取代不了你！"
-    : "短视频刷多啦，赶紧再撕一包急救一下！";
+  document.getElementById("poster-rarity").textContent = isEgg ? "彩蛋 ✦" : `${currentCard.rarity} 级`;
+  document.getElementById("poster-series-line").textContent = isEgg
+    ? `今日休息：${char.name} · ${char.ability}`
+    : `今日挑战：${char.name} · ${char.ability}`;
+
+  const stat1El = document.getElementById("poster-stat1");
+  const stat1Lbl = document.getElementById("poster-stat1-lbl");
+  if (isEgg) {
+    stat1El.textContent = `休息 ${Math.max(1, Math.round(lastElapsedSec))}s`;
+    stat1Lbl.textContent = "本次放空时长";
+  } else if (currentCard.type === "objective") {
+    stat1El.textContent = lastAnswerStatus === "timeout" ? "已超时" : `用时 ${lastElapsedSec.toFixed(1)}s`;
+    stat1Lbl.textContent = lastAnswerStatus === "correct" ? "真实用时 · 答对" : "真实用时 · 已完成";
+  } else {
+    stat1El.textContent = `用时 ${lastElapsedSec.toFixed(1)}s`;
+    stat1Lbl.textContent = "真实用时 · 已体验";
+  }
+
+  document.getElementById("poster-stat2").textContent = `${counts.challenge}/${counts.totalChallenge} · 彩蛋 ${counts.egg}/${counts.totalEgg}`;
+
+  const rankTag = document.getElementById("poster-rank-tag");
+  const rankEl = document.getElementById("poster-rank");
+  const commentEl = document.getElementById("poster-comment");
+  if (isEgg) {
+    rankTag.textContent = "REST · 休息寄语";
+    rankEl.textContent = currentCard.title;
+    commentEl.textContent = currentCard.closingQuote;
+  } else if (currentCard.type === "objective") {
+    rankTag.textContent = "TAKEAWAY · 一句话带走";
+    rankEl.textContent = currentCard.name;
+    commentEl.textContent = currentCard.takeaway;
+  } else if (currentCard.type === "intuition") {
+    rankTag.textContent = "INSIGHT · 实验观察";
+    rankEl.textContent = currentCard.name;
+    commentEl.textContent = currentCard.commonReveal;
+  } else {
+    rankTag.textContent = "PRACTICE · 演练目标";
+    rankEl.textContent = currentCard.name;
+    commentEl.textContent = currentCard.goal;
+  }
+
+  const leftChallenge = counts.totalChallenge - counts.challenge;
+  document.getElementById("poster-progress-line").textContent = leftChallenge > 0
+    ? `15 张挑战卡已解锁 ${counts.challenge} 张，还有 ${leftChallenge} 张没解锁`
+    : `15 张挑战卡已全部解锁！彩蛋已解锁 ${counts.egg}/${counts.totalEgg}`;
 
   showScreen("screen-4", false);
+}
+
+document.getElementById("btn-to-poster").addEventListener("pointerup", () => {
+  openPoster();
 });
 
 document.getElementById("btn-again").addEventListener("pointerup", () => {
   SoundFX.playSquish();
+  clearAllQuizTimers();
   prepareNewPack();
   showScreen("screen-1", false);
 });
 
 document.getElementById("btn-share").addEventListener("pointerup", () => {
-  const shareText = `我刚在【AI 健脑房】撕出 ${currentCard.rarity} 级卡《${currentCard.name}》，获得称号「${isCorrect ? currentCard.winRank : currentCard.loseRank}」！来测测你脑子锈没锈？`;
+  const shareText = `我在解压健脑房解锁了「${currentCard.name}」。${currentCard.hook} 你也来撕一包？`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(shareText).catch(() => {});
   }
@@ -4023,6 +5311,8 @@ document.getElementById("btn-share").addEventListener("pointerup", () => {
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 2200);
 });
+
+AtlasStore.syncUI();
 </script>
 </body>
 </html>
