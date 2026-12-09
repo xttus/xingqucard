@@ -305,8 +305,8 @@
       inset 0 0 22px rgba(255, 255, 255, 0.24);
     z-index: 3;
     opacity: 0;
-    transform: translateY(28px) scale(0.92);
-    clip-path: inset(0 100% 0 0);
+    transform: translateY(28px) translateZ(-12px) scale(0.92);
+    clip-path: inset(0 100% 84% 0);
     pointer-events: none;
     overflow: hidden;
   }
@@ -335,10 +335,10 @@
     100% { transform: translateX(80%); }
   }
   .inner-card-peek.pull-out {
-    transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, box-shadow 0.4s ease;
+    transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, box-shadow 0.4s ease, clip-path 0.32s ease;
     clip-path: inset(0 0 0 0) !important;
     opacity: 1 !important;
-    transform: translateY(-112px) scale(1.12) !important;
+    transform: translateY(-112px) translateZ(-4px) scale(1.12) !important;
     box-shadow:
       0 26px 56px rgba(0, 0, 0, 0.42),
       0 0 96px rgba(var(--accent-rgb), 0.98),
@@ -880,11 +880,15 @@
     justify-content: center;
     transform: rotateY(0deg) translateZ(1px);
   }
+  .tcg-back.has-art {
+    padding: var(--card-bezel-pad, 7px);
+    background: linear-gradient(var(--bezel-ang, 130deg), #e2e8f0 0%, #c084fc 28%, #fde68a 54%, #818cf8 80%, #f8fafc 100%);
+  }
   .tcg-back-inner {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 16px;
+    border-radius: 15px;
     overflow: hidden;
     isolation: isolate;
     backface-visibility: hidden;
@@ -899,6 +903,39 @@
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .tcg-back.has-art .tcg-back-inner {
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .tcg-back-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center;
+    transform: none;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .tcg-back-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    pointer-events: none;
+    background: radial-gradient(circle 220px at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.14) 0%, rgba(192, 132, 252, 0.06) 45%, transparent 72%);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .tcg-back.has-art .tcg-back-nebula,
+  .tcg-back.has-art .tcg-back-brand-wrap {
+    display: none;
   }
   .tcg-back-nebula {
     position: absolute;
@@ -938,23 +975,159 @@
   }
 
   .tcg-front { transform: rotateY(180deg) translateZ(1px); }
+
+  /* N 级：深石墨哑光极简卡（干净高清、无特效） */
+  .tcg-front[data-rarity="N"] {
+    box-shadow:
+      0 22px 46px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(148, 163, 184, 0.28);
+  }
+  .tcg-front[data-rarity="N"] .tcg-rarity-hex {
+    background: linear-gradient(135deg, #334155 0%, #64748b 52%, #1e293b 100%);
+    color: #f8fafc;
+  }
+
+  /* R 级：深翡翠冷银拉丝金属（高对比度青银金属边 + 单道清脆冷银斜扫） */
+  .tcg-front[data-rarity="R"] {
+    box-shadow:
+      0 24px 52px rgba(0, 0, 0, 0.80),
+      0 0 0 1px rgba(94, 234, 212, 0.45),
+      0 0 30px rgba(20, 184, 166, 0.36);
+  }
+  .tcg-front[data-rarity="R"] .tcg-l4-sweep {
+    background: linear-gradient(116deg, transparent 43%, rgba(94, 234, 212, 0.32) 48%, rgba(255, 255, 255, 0.92) 50%, rgba(45, 212, 191, 0.24) 52%, transparent 57%);
+    animation-duration: 4.4s;
+  }
+  .tcg-front[data-rarity="R"] .tcg-l4-holo {
+    background: linear-gradient(118deg, transparent 34%, rgba(45, 212, 191, 0.28) 46%, rgba(240, 253, 250, 0.42) 50%, rgba(20, 184, 166, 0.24) 54%, transparent 66%);
+  }
+  .tcg-front[data-rarity="R"] .tcg-rarity-hex {
+    background: linear-gradient(135deg, #042f2e 0%, #14b8a6 52%, #99f6e4 100%);
+    color: #022c22;
+  }
+
+  /* SR 级：电光紫青极光金属（深紫电光高对比度流光框 + 锐利彩虹斜带 + 闪烁星芒） */
+  .tcg-front[data-rarity="SR"] {
+    background-size: 220% 220% !important;
+    animation: srBezelPulse 3.4s ease-in-out infinite, bezelFlow 6.5s ease-in-out infinite;
+  }
+  .tcg-front[data-rarity="SR"] .tcg-inner {
+    border: 1px solid rgba(216, 180, 254, 0.65);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+  }
+  .tcg-front[data-rarity="SR"] .tcg-l4-sweep {
+    background: linear-gradient(116deg, transparent 40%, rgba(192, 132, 252, 0.42) 47%, rgba(255, 255, 255, 0.94) 50%, rgba(56, 189, 248, 0.42) 53%, transparent 60%);
+    animation-duration: 3.0s;
+  }
+  .tcg-front[data-rarity="SR"] .tcg-rarity-hex {
+    background: linear-gradient(135deg, #3b0764 0%, #a855f7 48%, #38bdf8 100%);
+    color: #ffffff;
+  }
+  @keyframes srBezelPulse {
+    0%, 100% {
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(216, 180, 254, 0.65),
+        0 0 38px rgba(168, 85, 247, 0.56),
+        0 0 68px rgba(56, 189, 248, 0.22);
+    }
+    50% {
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.84),
+        0 0 0 1.5px rgba(245, 208, 254, 0.90),
+        0 0 52px rgba(168, 85, 247, 0.80),
+        0 0 88px rgba(56, 189, 248, 0.36);
+    }
+  }
+
+  /* SSR 级：锻金黑金鎏金棱镜（真金箔高对比度流动厚框 + 双道金虹锐利扫光 + 璀璨金星） */
   .tcg-front[data-rarity="SSR"] {
-    animation: ssrBezelPulse 3.2s ease-in-out infinite;
+    background-size: 260% 260% !important;
+    animation: ssrBezelPulse 2.6s ease-in-out infinite, bezelFlow 4.8s linear infinite;
+  }
+  .tcg-front[data-rarity="SSR"] .tcg-inner {
+    border: 1.5px solid rgba(254, 240, 138, 0.92);
+    box-shadow: inset 0 0 18px rgba(250, 204, 21, 0.22);
+  }
+  .tcg-front[data-rarity="SSR"] .tcg-l4-sweep {
+    background: linear-gradient(
+      116deg,
+      transparent 34%,
+      rgba(250, 204, 21, 0.45) 42%,
+      rgba(255, 255, 255, 0.98) 46.5%,
+      rgba(254, 240, 138, 0.50) 49.5%,
+      transparent 52%,
+      rgba(244, 114, 182, 0.36) 55%,
+      rgba(255, 255, 255, 0.82) 57.5%,
+      rgba(56, 189, 248, 0.34) 60%,
+      transparent 66%
+    );
+    animation-duration: 2.4s;
+  }
+  .tcg-front[data-rarity="SSR"] .tcg-l4-glints {
+    filter: drop-shadow(0 0 7px rgba(254, 240, 138, 1)) drop-shadow(0 0 14px rgba(250, 204, 21, 0.9));
+  }
+  .tcg-front[data-rarity="SSR"] .tcg-rarity-hex {
+    background: linear-gradient(135deg, #78350f 0%, #facc15 40%, #fffbeb 62%, #d97706 100%);
+    color: #1c1002;
+  }
+  @keyframes bezelFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
   @keyframes ssrBezelPulse {
     0%, 100% {
       box-shadow:
-        0 26px 54px rgba(0, 0, 0, 0.78),
-        0 0 0 1px rgba(254, 240, 138, 0.65),
-        0 0 38px rgba(234, 179, 8, 0.55),
-        0 0 72px rgba(192, 132, 252, 0.24);
+        0 26px 56px rgba(0, 0, 0, 0.84),
+        0 0 0 1.5px rgba(254, 240, 138, 0.82),
+        0 0 46px rgba(234, 179, 8, 0.72),
+        0 0 92px rgba(250, 204, 21, 0.28);
     }
     50% {
       box-shadow:
-        0 26px 56px rgba(0, 0, 0, 0.80),
-        0 0 0 1.5px rgba(255, 255, 255, 0.90),
-        0 0 54px rgba(250, 204, 21, 0.85),
-        0 0 96px rgba(56, 189, 248, 0.36);
+        0 26px 60px rgba(0, 0, 0, 0.86),
+        0 0 0 2px rgba(255, 255, 255, 0.98),
+        0 0 68px rgba(250, 204, 21, 0.96),
+        0 0 118px rgba(244, 114, 182, 0.32);
+    }
+  }
+
+  /* EGG 彩蛋级：星夜极光钻边隐藏卡（深靛蓝高对比度极光钻边 + 宝石徽章 + 清透极光扫光 + 梦幻星光） */
+  .tcg-front[data-rarity="EGG"] {
+    background-size: 260% 260% !important;
+    animation: eggBezelPulse 3.2s ease-in-out infinite, bezelFlow 5.4s ease-in-out infinite;
+  }
+  .tcg-front[data-rarity="EGG"] .tcg-inner {
+    border: 1.5px solid rgba(196, 181, 253, 0.85);
+    box-shadow: inset 0 0 18px rgba(125, 211, 252, 0.22);
+  }
+  .tcg-front[data-rarity="EGG"] .tcg-l4-sweep {
+    background: linear-gradient(116deg, transparent 38%, rgba(56, 189, 248, 0.44) 45%, rgba(255, 255, 255, 0.95) 50%, rgba(240, 171, 252, 0.46) 55%, transparent 62%);
+    animation-duration: 3.1s;
+  }
+  .tcg-front[data-rarity="EGG"] .tcg-l4-glints {
+    filter: drop-shadow(0 0 6px rgba(186, 230, 253, 1)) drop-shadow(0 0 12px rgba(192, 132, 252, 0.9));
+  }
+  .tcg-front[data-rarity="EGG"] .tcg-rarity-hex {
+    background: linear-gradient(135deg, #1e1b4b 0%, #6366f1 42%, #c084fc 74%, #38bdf8 100%);
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(15, 23, 42, 0.65);
+  }
+  @keyframes eggBezelPulse {
+    0%, 100% {
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.82),
+        0 0 0 1.5px rgba(186, 230, 253, 0.78),
+        0 0 42px rgba(99, 102, 241, 0.58),
+        0 0 86px rgba(240, 171, 252, 0.36);
+    }
+    50% {
+      box-shadow:
+        0 26px 58px rgba(0, 0, 0, 0.84),
+        0 0 0 2px rgba(255, 255, 255, 0.95),
+        0 0 58px rgba(56, 189, 248, 0.82),
+        0 0 106px rgba(192, 132, 252, 0.50);
     }
   }
   .tcg-inner {
@@ -994,8 +1167,7 @@
     transition: opacity 0.25s ease;
   }
   .tcg-inner[data-art-mode="fullbleed"] .tcg-layer-l2 {
-    z-index: 4;
-    opacity: 0.52;
+    display: none;
   }
 
   /* L3 · 核心美术资产层（透明角色 cutout vs 全幅故事插画 fullbleed） */
@@ -1045,26 +1217,9 @@
     z-index: 5;
     overflow: hidden;
   }
-  /* 丝滑棱镜全息折射膜：仅在受光区域绽放彩虹光晕，绝不发灰盖脸 */
+  /* 已移除发灰圆锥雾斑，保持 3D 插画通透鲜亮 */
   .tcg-l4-texture {
-    position: absolute;
-    inset: -20%;
-    opacity: var(--l4-tex-op, 0.26);
-    mix-blend-mode: color-dodge;
-    background:
-      conic-gradient(
-        from var(--bezel-ang, 130deg) at var(--gx, 50%) var(--gy, 32%),
-        rgba(56, 189, 248, 0.0) 0deg,
-        rgba(56, 189, 248, 0.42) 48deg,
-        rgba(184, 255, 0, 0.34) 96deg,
-        rgba(250, 204, 21, 0.48) 150deg,
-        rgba(244, 114, 182, 0.40) 210deg,
-        rgba(192, 132, 252, 0.46) 275deg,
-        rgba(56, 189, 248, 0.0) 360deg
-      );
-    -webkit-mask-image: radial-gradient(circle 190px at var(--gx, 50%) var(--gy, 32%), #000 0%, rgba(0,0,0,0.45) 52%, transparent 86%);
-    mask-image: radial-gradient(circle 190px at var(--gx, 50%) var(--gy, 32%), #000 0%, rgba(0,0,0,0.45) 52%, transparent 86%);
-    filter: saturate(1.35);
+    display: none;
   }
   /* 角度响应全息彩虹光带（随手指倾斜丝滑游走） */
   .tcg-l4-holo {
@@ -1163,18 +1318,18 @@
     left: 0;
     right: 0;
     top: 0;
-    height: 22%;
+    height: 15%;
     z-index: 0;
-    background: linear-gradient(to bottom, rgba(6, 8, 16, 0.68) 0%, rgba(6, 8, 16, 0.24) 60%, rgba(6, 8, 16, 0) 100%);
+    background: linear-gradient(to bottom, rgba(6, 8, 16, 0.36) 0%, rgba(6, 8, 16, 0.10) 60%, rgba(6, 8, 16, 0) 100%);
   }
   .tcg-l5-scrim {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 44%;
+    height: 34%;
     z-index: 0;
-    background: linear-gradient(to top, rgba(6, 8, 16, 0.90) 0%, rgba(6, 8, 16, 0.50) 56%, rgba(6, 8, 16, 0) 100%);
+    background: linear-gradient(to top, rgba(6, 8, 16, 0.82) 0%, rgba(6, 8, 16, 0.36) 54%, rgba(6, 8, 16, 0) 100%);
   }
 
   .tcg-header {
@@ -2363,6 +2518,8 @@
           <div class="flip-card" id="flip-card">
             <div class="tcg-face tcg-back">
               <div class="tcg-back-inner">
+                <img class="tcg-back-img" src="./霓虹星海脑内小宇宙.png" alt="brain. 脑内小宇宙卡背" onload="this.closest('.tcg-back').classList.add('has-art')" onerror="this.style.display='none';this.closest('.tcg-back').classList.remove('has-art')" />
+                <div class="tcg-back-glare" aria-hidden="true"></div>
                 <svg class="tcg-back-nebula" viewBox="0 0 268 390" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="nebulaArc1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2446,8 +2603,6 @@
                     <div class="tcg-meta-pill">
                       <span class="tcg-char-icon" id="reveal-char-icon"></span>
                       <span class="tcg-char-text" id="reveal-char-text">衡衡 · 决策力</span>
-                      <span class="tcg-meta-sep"></span>
-                      <span class="tcg-serial" id="reveal-serial">#06/14</span>
                     </div>
                   </div>
                 </div>
@@ -3382,7 +3537,7 @@ function getCardFallbackArt(card) {
 const CARDS = [
   {
     id: 1, rarity: "N", type: "objective", character: "qiaoqiao", timeLimit: 12,
-    art: { mode: "fullbleed", src: "./霓虹全息侦探瞧瞧.png", scale: 1.03, offsetY: -10 },
+    art: { mode: "fullbleed", src: "./01_N_瞧瞧_别脑补.png", scale: 1.03, offsetY: -10 },
     name: "别脑补",
     teaser: "瞧瞧举起放大镜：熟悉的词里，藏着一个小破绽！",
     q: "下面哪个词写错了？",
@@ -3395,7 +3550,7 @@ const CARDS = [
   },
   {
     id: 2, rarity: "R", type: "objective", character: "qiaoqiao", timeLimit: 12, memoryTime: 4,
-    art: { mode: "fullbleed", src: "./魔法图书馆里的探险瞧瞧.png", scale: 1.02, offsetY: -8 },
+    art: { mode: "fullbleed", src: "./02_R_瞧瞧_多看了一眼.png", scale: 1.02, offsetY: -8 },
     name: "多看了一眼",
     teaser: "瞧瞧藏起一串词：给你 4 秒，记住它们的顺序！",
     memoryWords: ["苹果", "钥匙", "火车", "雨伞", "眼镜"],
@@ -3409,7 +3564,7 @@ const CARDS = [
   },
   {
     id: 3, rarity: "N", type: "intuition", character: "qiaoqiao",
-    art: { mode: "fullbleed", src: "./聚光灯下的六角色图书馆.png", scale: 1.02, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./03_N_瞧瞧_聚光灯下.png", scale: 1.02, offsetY: 0 },
     name: "聚光灯下",
     teaser: "瞧瞧打开聚光灯：等等，大家真的都在看你吗？",
     q: "实验里，参与者穿着一件印有搞笑人物的 T 恤走进教室。你猜有多少人真的注意到了？",
@@ -3424,7 +3579,7 @@ const CARDS = [
   },
   {
     id: 4, rarity: "R", type: "objective", character: "manbanpai", timeLimit: 15,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./04_R_慢半拍_脑子急刹车.png", scale: 1.02, offsetY: -8 },
     name: "脑子急刹车",
     teaser: "慢半拍拉响小警报：先别急着按答案！",
     q: "50 ÷ 0.5 + 20 = ？",
@@ -3437,7 +3592,7 @@ const CARDS = [
   },
   {
     id: 5, rarity: "SR", type: "objective", character: "manbanpai", timeLimit: 18,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./05_SR_慢半拍_成功者滤镜.png", scale: 1.02, offsetY: -8 },
     name: "成功者滤镜",
     teaser: "慢半拍扒开奖杯堆：镜头之外，还有谁没被看见？",
     q: "刷到几个辞职创业、年入百万的博主，就认为辞职创业更容易赚钱。哪一项最能说明这个推断不可靠？",
@@ -3450,7 +3605,7 @@ const CARDS = [
   },
   {
     id: 6, rarity: "SSR", type: "objective", character: "manbanpai", timeLimit: 20,
-    art: { mode: "fullbleed", src: "./慢半拍的幸运之门.png", scale: 1.04, offsetY: -14 },
+    art: { mode: "fullbleed", src: "./06_SSR_慢半拍_幸运三扇门.png", scale: 1.04, offsetY: -14 },
     name: "幸运三扇门",
     teaser: "一道曾让数学家展开激烈争论的选择题。",
     premises: ["奖品随机藏放", "主持人知情", "必开未选羊门"],
@@ -3465,7 +3620,7 @@ const CARDS = [
   },
   {
     id: 7, rarity: "R", type: "objective", character: "pinpin", timeLimit: 15,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./07_R_拼拼_画饼防弹衣.png", scale: 1.02, offsetY: -8 },
     name: "画饼防弹衣",
     teaser: "拼拼掰开一块大饼：这句话是在回答问题，还是在评价你？",
     q: "员工问加班报酬，老板说：「真正有上进心的人，才不会计较这点钱。」问题在哪？",
@@ -3478,7 +3633,7 @@ const CARDS = [
   },
   {
     id: 8, rarity: "R", type: "objective", character: "pinpin", timeLimit: 15,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./08_R_拼拼_拒绝二选一.png", scale: 1.02, offsetY: -8 },
     name: "拒绝二选一",
     teaser: "拼拼推开第三扇门：谁规定只能二选一？",
     q: "有人说「你不支持我的方案，就是不支持我」。哪句话最能拆掉这个陷阱？",
@@ -3491,7 +3646,7 @@ const CARDS = [
   },
   {
     id: 9, rarity: "R", type: "objective", character: "pinpin", timeLimit: 15,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./09_R_拼拼_多米诺警报.png", scale: 1.02, offsetY: -8 },
     name: "多米诺警报",
     teaser: "拼拼推倒第一块骨牌：后面真的会全部倒下吗？",
     q: "有人说「今天允许迟到 5 分钟，明天就会有人迟到 1 小时」，这段推断缺了什么？",
@@ -3504,7 +3659,7 @@ const CARDS = [
   },
   {
     id: 10, rarity: "N", type: "scenario", character: "bobo",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./10_N_啵啵_任务排排队.png", scale: 1.02, offsetY: -8 },
     name: "任务排排队",
     goal: "说明当前安排，并确认优先级",
     teaser: "啵啵抱着一摞积木：新任务来了，先把顺序排清楚！",
@@ -3517,7 +3672,7 @@ const CARDS = [
   },
   {
     id: 11, rarity: "N", type: "scenario", character: "bobo",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./11_N_啵啵_温柔拒绝术.png", scale: 1.02, offsetY: -8 },
     name: "温柔拒绝术",
     goal: "理解对方处境，同时明确拒绝",
     teaser: "啵啵举起爱心和拒绝牌：温柔和坚定，可以同时存在。",
@@ -3530,7 +3685,7 @@ const CARDS = [
   },
   {
     id: 12, rarity: "R", type: "scenario", character: "bobo",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./12_R_啵啵_群聊接招.png", scale: 1.02, offsetY: -8 },
     name: "群聊接招",
     goal: "继续分享，且不引起争吵",
     teaser: "啵啵拿起话筒：不接火药味，也能好好说话。",
@@ -3543,7 +3698,7 @@ const CARDS = [
   },
   {
     id: 13, rarity: "N", type: "intuition", character: "hengheng",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./13_N_衡衡_折扣照妖镜.png", scale: 1.02, offsetY: -8 },
     name: "折扣照妖镜",
     teaser: "衡衡盯着两张价格签：到底省了多少？",
     q: "同款衣服，300 元打 4 折 vs 直接标 120 元。你觉得哪个更划算？",
@@ -3558,7 +3713,7 @@ const CARDS = [
   },
   {
     id: 14, rarity: "SR", type: "objective", character: "hengheng", timeLimit: 18,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./14_SR_衡衡_纠结粉碎机.png", scale: 1.02, offsetY: -8 },
     name: "纠结粉碎机",
     teaser: "衡衡放下一枚旧砝码：已经花掉的钱，还能替你做决定吗？",
     q: "花了 99 元买了一门不能退款的课，学了几节发现不适合自己。接下来怎么决定？",
@@ -3571,7 +3726,7 @@ const CARDS = [
   },
   {
     id: 15, rarity: "R", type: "intuition", character: "hengheng",
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./15_R_衡衡_得失平衡球.png", scale: 1.02, offsetY: -8 },
     name: "得失平衡球",
     teaser: "衡衡守着金币天平：同样是 100 元，为什么两边感受可能不一样？",
     q: "路上捡到 100 元的快乐，能抵消弄丢 100 元的难受吗？",
@@ -3586,7 +3741,7 @@ const CARDS = [
   },
   {
     id: 16, rarity: "EGG", type: "easter", character: "huhu", eggIndex: 1, mode: "tap", timeLimit: 30,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./16_EGG_呼呼_大脑休假卡.png", scale: 1.02, offsetY: -6 },
     name: "大脑休假卡",
     teaser: "恭喜抽中隐藏款！呼呼铺好了云朵软垫，今天免做题，允许发呆 30 秒。",
     closingQuote: "休息不需要理由。",
@@ -3596,7 +3751,7 @@ const CARDS = [
   },
   {
     id: 17, rarity: "EGG", type: "easter", character: "huhu", eggIndex: 2, mode: "breath", timeLimit: 30,
-    art: { mode: "cutout", src: "", scale: 1, offsetY: 0 },
+    art: { mode: "fullbleed", src: "./17_EGG_呼呼_清空缓存卡.png", scale: 1.02, offsetY: -6 },
     name: "清空缓存卡",
     teaser: "呼呼吹起一颗透明气泡：这一刻，不用想那么多。",
     closingQuote: "不必同时处理所有事情，一次只专注当下这一刻。",
@@ -4123,8 +4278,8 @@ function prepareNewPack() {
 
   innerCardPeek.classList.remove("pull-out");
   innerCardPeek.style.opacity = "0";
-  innerCardPeek.style.clipPath = "inset(0 100% 0 0)";
-  innerCardPeek.style.transform = "translateY(28px) scale(0.92)";
+  innerCardPeek.style.clipPath = "inset(0 100% 84% 0)";
+  innerCardPeek.style.transform = "translateY(28px) translateZ(-12px) scale(0.92)";
 }
 
 // 核心：将任意进度 p ∈ [0, 1] 实时映射到渐进撕裂裂口、封条卷曲、拉扯形变和纯白微光（全程不剧透稀有度）
@@ -4173,12 +4328,12 @@ function applyTearProgress(progress, speed = 0, emitFX = false, zoneRect = null)
   // 4. 袋内卡片仅露中性银白轮廓背影，不暴露稀有度
   if (p > 0.14) {
     const openP = Math.min(1, (p - 0.14) / 0.62);
-    innerCardPeek.style.clipPath = `inset(0 ${Math.max(0, 100 - pct - 6)}% 0 0)`;
+    innerCardPeek.style.clipPath = `inset(0 ${Math.max(0, 100 - pct - 6)}% 84% 0)`;
     innerCardPeek.style.opacity = String(Math.min(0.92, openP * 1.05));
-    innerCardPeek.style.transform = `translateY(${28 - openP * 28}px) scale(${0.92 + openP * 0.05})`;
+    innerCardPeek.style.transform = `translateY(${28 - openP * 28}px) translateZ(-12px) scale(${0.92 + openP * 0.05})`;
   } else {
     innerCardPeek.style.opacity = "0";
-    innerCardPeek.style.clipPath = "inset(0 100% 0 0)";
+    innerCardPeek.style.clipPath = "inset(0 100% 84% 0)";
   }
 
   // 5. 袋身适度拉扯形变 + 阻力微颤 + 镭射联动
@@ -4229,8 +4384,8 @@ function snapBackTear() {
   tearCutGlow.style.width = "0%";
   tearHint.style.opacity = "1";
   innerCardPeek.style.opacity = "0";
-  innerCardPeek.style.clipPath = "inset(0 100% 0 0)";
-  innerCardPeek.style.transform = "translateY(28px) scale(0.92)";
+  innerCardPeek.style.clipPath = "inset(0 100% 84% 0)";
+  innerCardPeek.style.transform = "translateY(28px) translateZ(-12px) scale(0.92)";
   setNeutralWhiteTheme();
 
   setTimeout(() => {
@@ -4421,64 +4576,64 @@ document.addEventListener("visibilitychange", () => {
 // 四级稀有度材质预设（全部参数可配置，未锁定最终美术风格）
 const CARD_MATERIAL_PRESETS = {
   N: {
-    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #94a3b8 0%, #e2e8f0 32%, #64748b 62%, #cbd5e1 100%)",
-    bezelPad: "6px",
-    l1Bg: "radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.20) 0%, transparent 62%), linear-gradient(165deg, #161c2c 0%, #0d111a 60%, #121726 100%)",
-    l2Stroke: "rgba(203, 213, 225, 0.34)",
-    l2Corner: "rgba(148, 163, 184, 0.72)",
-    l4TexOp: "0.08",
-    l4HoloOp: "0.16",
+    bezelBg: "linear-gradient(145deg, #1e293b 0%, #64748b 46%, #334155 72%, #94a3b8 100%)",
+    bezelPad: "5px",
+    l1Bg: "radial-gradient(circle at 50% 34%, rgba(148, 163, 184, 0.14) 0%, transparent 62%), linear-gradient(165deg, #161c2c 0%, #0d111a 60%, #121726 100%)",
+    l2Stroke: "rgba(203, 213, 225, 0.24)",
+    l2Corner: "rgba(148, 163, 184, 0.50)",
+    l4TexOp: "0",
+    l4HoloOp: "0",
     l4SweepOp: "0",
     l4SparkleOp: "0",
-    l4GlareOp: "0.24"
+    l4GlareOp: "0.10"
   },
   R: {
-    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #99f6e4 0%, #14b8a6 28%, #e2e8f0 52%, #0f766e 78%, #5eead4 100%)",
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #042f2e 0%, #14b8a6 24%, #f8fafc 46%, #0f766e 70%, #5eead4 100%)",
     bezelPad: "6.5px",
     l1Bg: "radial-gradient(circle at 50% 34%, rgba(20, 184, 166, 0.28) 0%, transparent 62%), linear-gradient(165deg, #13222b 0%, #0c121b 58%, #101d26 100%)",
-    l2Stroke: "rgba(94, 234, 212, 0.42)",
-    l2Corner: "rgba(45, 212, 191, 0.85)",
-    l4TexOp: "0.18",
-    l4HoloOp: "0.28",
-    l4SweepOp: "0.25",
-    l4SparkleOp: "0.22",
-    l4GlareOp: "0.30"
+    l2Stroke: "rgba(94, 234, 212, 0.45)",
+    l2Corner: "rgba(45, 212, 191, 0.88)",
+    l4TexOp: "0",
+    l4HoloOp: "0.14",
+    l4SweepOp: "0.48",
+    l4SparkleOp: "0",
+    l4GlareOp: "0.16"
   },
   SR: {
-    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #f5d0fe 0%, #a855f7 26%, #38bdf8 50%, #7c3aed 76%, #e9d5ff 100%)",
-    bezelPad: "7px",
-    l1Bg: "radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.36) 0%, transparent 62%), linear-gradient(165deg, #211636 0%, #0e0b1a 56%, #1d1233 100%)",
-    l2Stroke: "rgba(216, 180, 254, 0.52)",
-    l2Corner: "rgba(192, 132, 252, 0.95)",
-    l4TexOp: "0.34",
-    l4HoloOp: "0.44",
-    l4SweepOp: "0.55",
-    l4SparkleOp: "0.58",
-    l4GlareOp: "0.36"
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #1e1b4b 0%, #a855f7 22%, #e0f2fe 42%, #06b6d4 58%, #4c1d95 78%, #f0abfc 100%)",
+    bezelPad: "7.5px",
+    l1Bg: "radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.38) 0%, transparent 62%), linear-gradient(165deg, #211636 0%, #0e0b1a 56%, #1d1233 100%)",
+    l2Stroke: "rgba(216, 180, 254, 0.62)",
+    l2Corner: "rgba(192, 132, 252, 0.98)",
+    l4TexOp: "0",
+    l4HoloOp: "0.46",
+    l4SweepOp: "0.74",
+    l4SparkleOp: "0.78",
+    l4GlareOp: "0.18"
   },
   SSR: {
-    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #fef08a 0%, #38bdf8 18%, #b8ff00 34%, #facc15 52%, #c084fc 72%, #ffffff 88%, #eab308 100%)",
-    bezelPad: "8px",
-    l1Bg: "radial-gradient(circle at 50% 30%, rgba(250, 204, 21, 0.38) 0%, rgba(168, 85, 247, 0.14) 44%, transparent 70%), linear-gradient(165deg, #261f12 0%, #0f0d16 56%, #1e1828 100%)",
-    l2Stroke: "rgba(254, 240, 138, 0.68)",
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #451a03 0%, #facc15 18%, #fffbeb 32%, #d97706 48%, #fef08a 64%, #78350f 80%, #fde047 100%)",
+    bezelPad: "8.5px",
+    l1Bg: "radial-gradient(circle at 50% 30%, rgba(250, 204, 21, 0.42) 0%, rgba(168, 85, 247, 0.16) 44%, transparent 70%), linear-gradient(165deg, #261f12 0%, #0f0d16 56%, #1e1828 100%)",
+    l2Stroke: "rgba(254, 240, 138, 0.85)",
     l2Corner: "rgba(250, 204, 21, 1)",
-    l4TexOp: "0.52",
+    l4TexOp: "0",
     l4HoloOp: "0.58",
-    l4SweepOp: "0.82",
-    l4SparkleOp: "0.85",
-    l4GlareOp: "0.42"
+    l4SweepOp: "0.96",
+    l4SparkleOp: "1",
+    l4GlareOp: "0.20"
   },
   EGG: {
-    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #e0f2fe 0%, #7dd3fc 28%, #e9d5ff 56%, #ffffff 80%, #bae6fd 100%)",
-    bezelPad: "7.5px",
+    bezelBg: "linear-gradient(var(--bezel-ang, 130deg), #1e1b4b 0%, #38bdf8 20%, #ffffff 34%, #f0abfc 50%, #6366f1 68%, #fef08a 84%, #312e81 100%)",
+    bezelPad: "8px",
     l1Bg: "radial-gradient(circle at 50% 32%, rgba(125, 211, 252, 0.36) 0%, rgba(196, 181, 253, 0.18) 48%, transparent 72%), linear-gradient(165deg, #102033 0%, #0b1120 58%, #1a1533 100%)",
-    l2Stroke: "rgba(186, 230, 253, 0.56)",
-    l2Corner: "rgba(125, 211, 252, 0.95)",
-    l4TexOp: "0.32",
+    l2Stroke: "rgba(224, 242, 254, 0.72)",
+    l2Corner: "rgba(186, 230, 253, 1)",
+    l4TexOp: "0",
     l4HoloOp: "0.42",
-    l4SweepOp: "0.60",
-    l4SparkleOp: "0.68",
-    l4GlareOp: "0.38"
+    l4SweepOp: "0.78",
+    l4SparkleOp: "0.92",
+    l4GlareOp: "0.16"
   }
 };
 
@@ -4537,9 +4692,6 @@ const CardRenderer = {
     this.applyArt(card);
     const char = CHARACTERS[card.character] || CHARACTERS.qiaoqiao;
     const isEgg = card.rarity === "EGG";
-    const serial = isEgg
-      ? `彩蛋 ${card.eggIndex || 1}/2`
-      : `#${String(card.id).padStart(2, "0")}/${String(CARD_DECK_META.totalCount).padStart(2, "0")}`;
 
     document.getElementById("reveal-brand").textContent = CARD_DECK_META.brand;
     document.getElementById("reveal-series").textContent = CARD_DECK_META.series;
@@ -4547,7 +4699,6 @@ const CardRenderer = {
     document.getElementById("reveal-name").textContent = card.name;
     document.getElementById("reveal-char-icon").innerHTML = char.icon;
     document.getElementById("reveal-char-text").textContent = `${char.name} · ${char.ability}`;
-    document.getElementById("reveal-serial").textContent = serial;
   }
 };
 
