@@ -1465,7 +1465,12 @@
   }
   .card-tilt-hint.show { opacity: 1; }
 
-  /* ========== 状态 3：15 秒微训练 ========== */
+  /* ========== 状态 3：暗夜黑曜石 · 脑内拉伸微训练 ========== */
+  #screen-3 {
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 10px;
+  }
   .quiz-wrap {
     width: 100%;
     flex: 1;
@@ -1473,48 +1478,26 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 4px 0;
   }
-  .timer-bar-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .timer-track {
-    flex: 1;
-    height: 9px;
-    border-radius: 999px;
-    background: rgba(17, 19, 24, 0.10);
-    overflow: hidden;
-  }
-  .timer-fill {
-    height: 100%;
-    width: 100%;
-    background: #111318;
-    border-radius: 999px;
-    transition: width 0.1s linear, background 0.2s ease;
-  }
-  .timer-fill.urgent { background: #ef4444; }
-  .timer-num {
-    font-size: 15px;
-    font-weight: 900;
-    color: #111318;
-    min-width: 34px;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  .timer-num.urgent { color: #ef4444; animation: urgentPop 0.6s infinite; }
-  @keyframes urgentPop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.16)} }
+  .quiz-wrap::-webkit-scrollbar { display: none; }
 
   .quiz-card {
+    position: relative;
     width: 100%;
-    background: #ffffff;
-    border-radius: 22px;
-    padding: 20px 18px;
-    border: 1px solid rgba(17, 19, 24, 0.08);
-    box-shadow: 0 18px 36px rgba(17, 19, 24, 0.09), 0 2px 6px rgba(17, 19, 24, 0.05);
+    background: #0d101d;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    color: #f8fafc;
   }
+  .quiz-card[data-rarity="R"] { border-color: rgba(45, 212, 191, 0.34); }
+  .quiz-card[data-rarity="SR"] { border-color: rgba(168, 85, 247, 0.40); }
+  .quiz-card[data-rarity="SSR"] { border-color: rgba(250, 204, 21, 0.46); }
+  .quiz-card[data-rarity="EGG"] { border-color: rgba(192, 132, 252, 0.44); }
   .quiz-card.shake { animation: quizShake 0.36s ease; }
   @keyframes quizShake {
     0%,100%{transform:translateX(0)}
@@ -1523,22 +1506,125 @@
     72%{transform:translateX(-4px)}
   }
 
-  .quiz-meta {
+  .quiz-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    gap: 12px;
+    padding: 16px 18px 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
+  }
+  .quiz-card-anchor {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .quiz-thumb-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #15192b;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+  }
+  .quiz-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 26%;
+    display: block;
+  }
+  .quiz-title-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .quiz-sub-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: rgba(203, 213, 225, 0.68);
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quiz-ip-badge {
     font-weight: 800;
-    color: #6b7280;
-    letter-spacing: 0.8px;
-    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+  .quiz-card-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quiz-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .quiz-tier-pill {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    color: rgba(248, 250, 252, 0.86);
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .timer-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--lime);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2px;
+  }
+  .timer-num.relaxed {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: rgba(148, 163, 184, 0.88);
+  }
+  .timer-num.urgent { color: #f87171; animation: urgentPop 0.6s infinite; }
+  @keyframes urgentPop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+  .timer-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--lime) 100%);
+    box-shadow: 0 0 12px rgba(184, 255, 0, 0.45);
+    transition: width 0.1s linear, background 0.2s ease;
+  }
+  .timer-fill.urgent {
+    background: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+  }
+
+  .quiz-body {
+    padding: 18px 18px 20px;
   }
   .quiz-q {
     font-size: 17px;
     font-weight: 800;
-    line-height: 1.52;
-    color: #111318;
+    line-height: 1.56;
+    color: #f8fafc;
     margin-bottom: 16px;
+    letter-spacing: 0.1px;
   }
   .options {
     display: flex;
@@ -1549,51 +1635,74 @@
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 12px;
     text-align: left;
     padding: 13px 14px;
-    border-radius: 14px;
-    border: 1.5px solid #e5e7eb;
-    background: #f8fafc;
-    color: #111318;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.045);
+    color: #f1f5f9;
     font-size: 14.5px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.44;
     cursor: pointer;
-    transition: all 0.14s ease;
+    transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.22s ease;
+  }
+  .opt-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
   }
   .opt-key {
     flex-shrink: 0;
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
     border-radius: 8px;
-    background: #111318;
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.10);
+    color: #e2e8f0;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 12px;
-    font-weight: 900;
+    font-weight: 800;
+    transition: background 0.18s ease, color 0.18s ease;
   }
   .opt-btn:active { transform: scale(0.985); }
-  .opt-btn.correct { border-color: #16a34a; background: #f0fdf4; color: #14532d; }
-  .opt-btn.correct .opt-key { background: #16a34a; }
-  .opt-btn.wrong { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
-  .opt-btn.wrong .opt-key { background: #dc2626; }
+  .opt-btn.dimmed { opacity: 0.42; }
+  .opt-btn.correct {
+    border-color: rgba(74, 222, 128, 0.68);
+    background: rgba(34, 197, 94, 0.15);
+    color: #dcfce7;
+    opacity: 1;
+  }
+  .opt-btn.correct .opt-key { background: #22c55e; color: #052e16; }
+  .opt-btn.wrong {
+    border-color: rgba(248, 113, 113, 0.68);
+    background: rgba(239, 68, 68, 0.15);
+    color: #fee2e2;
+    opacity: 1;
+  }
+  .opt-btn.wrong .opt-key { background: #ef4444; color: #ffffff; }
 
   .feedback-box {
     display: none;
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: #f3f4f6;
-    font-size: 13px;
-    line-height: 1.55;
-    color: #374151;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
     animation: screenIn 0.24s ease;
   }
   .feedback-box.show { display: block; }
-  .feedback-title { font-weight: 900; margin-bottom: 4px; font-size: 14px; }
+  .feedback-inner {
+    padding-left: 13px;
+    border-left: 2.5px solid var(--accent);
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: #cbd5e1;
+  }
+  .feedback-box.state-win .feedback-inner { border-left-color: #4ade80; }
+  .feedback-box.state-lose .feedback-inner { border-left-color: #f87171; }
+  .feedback-box.state-intuition .feedback-inner { border-left-color: #a5b4fc; }
+  .feedback-box.state-scenario .feedback-inner { border-left-color: #2dd4bf; }
+  .feedback-title { font-weight: 800; margin-bottom: 5px; font-size: 14px; letter-spacing: 0.2px; }
 
   /* ========== 状态 4：实体潮玩结课打卡海报 ========== */
   #screen-4 {
@@ -1892,6 +2001,30 @@
     grid-template-columns: 1fr 1.32fr;
     gap: 10px;
   }
+
+  .sound-fab {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, calc(50% - 200px));
+    z-index: 85;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.62);
+    color: #f8fafc;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .sound-fab:active { transform: scale(0.92); }
+  .sound-fab.muted { opacity: 0.55; }
 
   .global-toast {
     position: fixed;
@@ -2329,119 +2462,143 @@
     letter-spacing: 0.4px;
   }
 
-  /* ========== V3 状态 3：四卡种交互样式 ========== */
+  /* ========== V3 状态 3：四卡种交互样式（暗夜黑曜石统一版） ========== */
   .quiz-teaser {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #475569;
-    background: #f8fafc;
-    border-left: 3px solid var(--accent);
-    padding: 8px 10px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-    line-height: 1.45;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(148, 163, 184, 0.92);
+    margin-bottom: 10px;
+    line-height: 1.5;
   }
   .quiz-premises {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
   .premise-chip {
     font-size: 11.5px;
-    font-weight: 800;
-    color: #92400e;
-    background: #fef3c7;
-    border: 1px solid #fcd34d;
-    padding: 4px 9px;
-    border-radius: 8px;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.10);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
   }
   .doors-diagram {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .door-box {
-    border-radius: 12px;
-    padding: 9px 6px;
+    border-radius: 14px;
+    padding: 11px 6px;
     text-align: center;
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 11.5px;
-    font-weight: 800;
-    color: #1e293b;
+    font-weight: 700;
+    color: #e2e8f0;
   }
-  .door-box.chosen { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
-  .door-box.open-goat { border-style: dashed; border-color: #94a3b8; background: #f1f5f9; color: #64748b; }
-  .door-box.remain { border-color: #eab308; background: #fefce8; color: #854d0e; }
-  .door-sym { display: block; font-size: 18px; font-weight: 900; margin-bottom: 2px; }
+  .door-box.chosen {
+    border-color: rgba(96, 165, 250, 0.55);
+    background: rgba(59, 130, 246, 0.14);
+    color: #bfdbfe;
+  }
+  .door-box.open-goat {
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.34);
+    background: rgba(15, 23, 42, 0.45);
+    color: #64748b;
+  }
+  .door-box.remain {
+    border-color: rgba(250, 204, 21, 0.58);
+    background: rgba(234, 179, 8, 0.14);
+    color: #fef08a;
+  }
+  .door-sym { display: block; font-size: 19px; font-weight: 900; margin-bottom: 3px; }
   .quiz-goal-pill {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     font-size: 11.5px;
-    font-weight: 800;
-    color: #6d28d9;
-    background: #f5f3ff;
-    border: 1px solid #ddd6fe;
-    padding: 5px 10px;
-    border-radius: 10px;
-    margin-bottom: 10px;
+    font-weight: 700;
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.12);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
   }
   .memory-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 10px 4px;
+    gap: 16px;
+    padding: 16px 4px 10px;
   }
   .memory-countdown {
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 800;
-    color: #0f766e;
-    letter-spacing: 0.5px;
+    color: var(--lime);
+    letter-spacing: 0.4px;
   }
   .memory-words {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: 9px;
   }
   .memory-word-pill {
-    padding: 9px 14px;
-    border-radius: 12px;
-    background: #0f172a;
-    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: 1px;
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
   }
-  .opt-btn.selected-neutral { border-color: #6366f1; background: #eef2ff; color: #312e81; }
-  .opt-btn.selected-neutral .opt-key { background: #6366f1; }
-  .opt-btn.recommended { border-color: #0d9488; background: #f0fdfa; color: #115e59; }
-  .opt-btn.recommended .opt-key { background: #0d9488; }
+  .opt-btn.selected-neutral {
+    border-color: rgba(129, 140, 248, 0.68);
+    background: rgba(99, 102, 241, 0.16);
+    color: #e0e7ff;
+    opacity: 1;
+  }
+  .opt-btn.selected-neutral .opt-key { background: #6366f1; color: #ffffff; }
+  .opt-btn.recommended {
+    border-color: rgba(45, 212, 191, 0.68);
+    background: rgba(20, 184, 166, 0.16);
+    color: #ccfbf1;
+    opacity: 1;
+  }
+  .opt-btn.recommended .opt-key { background: #14b8a6; color: #042f2e; }
   .feedback-takeaway {
     margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(17, 19, 24, 0.14);
     font-size: 12.5px;
-    font-weight: 700;
-    color: #111318;
+    font-weight: 600;
+    color: rgba(248, 250, 252, 0.92);
+    line-height: 1.55;
   }
 
-  /* 恢复彩蛋卡专属面板 */
+  /* 恢复彩蛋卡专属面板：暗夜星空放空舱 */
   .easter-panel {
+    position: relative;
     width: 100%;
-    background: linear-gradient(160deg, #f0f9ff 0%, #ffffff 48%, #f5f3ff 100%);
+    background:
+      radial-gradient(circle at 50% 24%, rgba(168, 85, 247, 0.18) 0%, rgba(56, 189, 248, 0.08) 46%, rgba(13, 16, 29, 0) 74%),
+      #0d101d;
     border-radius: 24px;
-    padding: 18px 16px;
-    border: 1.5px solid rgba(56, 189, 248, 0.28);
-    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+    padding: 18px 18px 22px;
+    border: 1px solid rgba(192, 132, 252, 0.36);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     text-align: center;
+    color: #f8fafc;
   }
   .easter-top-bar {
     width: 100%;
@@ -2450,49 +2607,88 @@
     justify-content: space-between;
     gap: 8px;
   }
+  .easter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #d8b4fe;
+  }
+  .easter-tag-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c084fc;
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.85);
+  }
+  .easter-top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
   .easter-ctrl-btn {
     padding: 5px 11px;
     border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    background: rgba(255, 255, 255, 0.85);
-    color: #334155;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
     font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .easter-ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
   }
   .easter-timer {
     font-size: 13px;
-    font-weight: 900;
-    color: #0284c7;
+    font-weight: 800;
+    color: #7dd3fc;
     font-variant-numeric: tabular-nums;
+  }
+  .easter-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #f8fafc;
+    letter-spacing: 0.2px;
+  }
+  .easter-desc {
+    font-size: 13px;
+    color: rgba(203, 213, 225, 0.78);
+    margin-top: 5px;
+    line-height: 1.5;
   }
   .easter-stage {
     position: relative;
-    width: 186px;
-    height: 186px;
+    width: 190px;
+    height: 190px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
   }
   .huu-cloud-btn {
-    width: 152px;
-    height: 152px;
+    width: 156px;
+    height: 156px;
     border: none;
     background: transparent;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    filter: drop-shadow(0 0 22px rgba(192, 132, 252, 0.38));
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .huu-cloud-btn.boing { transform: scale(1.16, 0.84); }
   .breath-orb {
-    width: 132px;
-    height: 132px;
+    width: 134px;
+    height: 134px;
     border-radius: 50%;
-    background: radial-gradient(circle at 38% 34%, #ffffff 0%, #bae6fd 48%, #c4b5fd 100%);
-    box-shadow: 0 0 36px rgba(125, 211, 252, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.85);
+    background: radial-gradient(circle at 36% 32%, #ffffff 0%, #bae6fd 42%, #a78bfa 100%);
+    box-shadow: 0 0 46px rgba(125, 211, 252, 0.45), 0 0 80px rgba(168, 85, 247, 0.28), inset 0 0 20px rgba(255, 255, 255, 0.85);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2506,21 +2702,22 @@
     gap: 8px;
   }
   .easter-rhythm-btn {
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: 999px;
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    font-size: 11.5px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 12px;
     font-weight: 700;
-    color: #475569;
+    color: #cbd5e1;
     cursor: pointer;
+    transition: all 0.16s ease;
   }
   .easter-rhythm-btn.active {
-    border-color: #0284c7;
-    background: #e0f2fe;
-    color: #0369a1;
+    border-color: rgba(125, 211, 252, 0.65);
+    background: rgba(56, 189, 248, 0.16);
+    color: #e0f2fe;
   }
-  .easter-note { font-size: 11.5px; color: #64748b; line-height: 1.45; }
+  .easter-note { font-size: 12px; color: #94a3b8; line-height: 1.5; }
 
   /* 打卡单补充样式 */
   .poster-series-row {
@@ -3135,35 +3332,47 @@
   <!-- ========== 状态 3：四卡种互动（客观 / 直觉 / 情境 / 恢复彩蛋） ========== -->
   <section class="screen" id="screen-3">
     <div class="quiz-wrap" id="quiz-wrap">
-      <div class="timer-bar-row" id="timer-bar-row">
-        <span class="rarity-badge" id="quiz-rarity">R</span>
-        <div class="timer-track" id="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
-        <div class="timer-num" id="timer-num">15s</div>
-      </div>
+      <div class="quiz-card" id="quiz-card" data-rarity="N">
+        <div class="quiz-header">
+          <div class="quiz-card-anchor">
+            <div class="quiz-thumb-wrap">
+              <img class="quiz-thumb-img" id="quiz-thumb-img" src="./01_N_瞧瞧_别脑补.png" alt="当前拉伸卡" />
+            </div>
+            <div class="quiz-title-stack">
+              <div class="quiz-sub-meta" id="quiz-type-tag">洞察力 · 客观挑战</div>
+              <div class="quiz-card-name" id="quiz-card-name">画饼防弹衣</div>
+            </div>
+          </div>
+          <div class="quiz-header-right">
+            <span class="quiz-tier-pill" id="quiz-rarity">R</span>
+            <div class="timer-num" id="timer-num">15s</div>
+          </div>
+        </div>
 
-      <div class="quiz-card" id="quiz-card">
-        <div class="quiz-meta">
-          <span id="quiz-card-name">画饼防弹衣</span>
-          <span id="quiz-type-tag">客观挑战</span>
-        </div>
-        <div class="quiz-teaser" id="quiz-teaser" style="display:none;"></div>
-        <div class="quiz-premises" id="quiz-premises" style="display:none;"></div>
-        <div class="doors-diagram" id="doors-diagram" style="display:none;">
-          <div class="door-box chosen"><span class="door-sym">？</span>你的选择</div>
-          <div class="door-box open-goat"><span class="door-sym">羊</span>已排除</div>
-          <div class="door-box remain"><span class="door-sym">？</span>剩余门</div>
-        </div>
-        <div class="quiz-goal-pill" id="quiz-goal-pill" style="display:none;"></div>
-        <div class="memory-stage" id="memory-stage" style="display:none;">
-          <div class="memory-countdown" id="memory-countdown">给你 4 秒，记住它们的顺序</div>
-          <div class="memory-words" id="memory-words"></div>
-        </div>
-        <div class="quiz-q" id="quiz-q">题目加载中...</div>
-        <div class="options" id="quiz-options"></div>
-        <div class="feedback-box" id="feedback-box">
-          <div class="feedback-title" id="feedback-title"></div>
-          <div id="feedback-text"></div>
-          <div class="feedback-takeaway" id="feedback-takeaway" style="display:none;"></div>
+        <div class="timer-track" id="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+
+        <div class="quiz-body">
+          <div class="quiz-teaser" id="quiz-teaser" style="display:none;"></div>
+          <div class="quiz-premises" id="quiz-premises" style="display:none;"></div>
+          <div class="doors-diagram" id="doors-diagram" style="display:none;">
+            <div class="door-box chosen"><span class="door-sym">？</span>你的选择</div>
+            <div class="door-box open-goat"><span class="door-sym">羊</span>已排除</div>
+            <div class="door-box remain"><span class="door-sym">？</span>剩余门</div>
+          </div>
+          <div class="quiz-goal-pill" id="quiz-goal-pill" style="display:none;"></div>
+          <div class="memory-stage" id="memory-stage" style="display:none;">
+            <div class="memory-countdown" id="memory-countdown">给你 4 秒，记住它们的顺序</div>
+            <div class="memory-words" id="memory-words"></div>
+          </div>
+          <div class="quiz-q" id="quiz-q">题目加载中...</div>
+          <div class="options" id="quiz-options"></div>
+          <div class="feedback-box" id="feedback-box">
+            <div class="feedback-inner">
+              <div class="feedback-title" id="feedback-title"></div>
+              <div id="feedback-text"></div>
+              <div class="feedback-takeaway" id="feedback-takeaway" style="display:none;"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -3172,20 +3381,22 @@
     <div class="quiz-wrap" id="easter-wrap" style="display:none;">
       <div class="easter-panel">
         <div class="easter-top-bar">
-          <button class="easter-ctrl-btn" id="btn-easter-mute" type="button">🔊 声音开</button>
-          <span class="easter-timer" id="easter-timer">剩余 30s</span>
-          <button class="easter-ctrl-btn" id="btn-easter-skip" type="button">随时结束</button>
+          <span class="easter-tag"><span class="easter-tag-dot"></span>呼呼 · 恢复力</span>
+          <div class="easter-top-right">
+            <span class="easter-timer" id="easter-timer">剩余 30s</span>
+            <button class="easter-ctrl-btn" id="btn-easter-skip" type="button">随时结束</button>
+          </div>
         </div>
         <div>
-          <div style="font-size:18px;font-weight:900;color:#0f172a;" id="easter-title">大脑休假卡</div>
-          <div style="font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45;" id="easter-desc"></div>
+          <div class="easter-title" id="easter-title">大脑休假卡</div>
+          <div class="easter-desc" id="easter-desc"></div>
         </div>
         <div class="easter-stage" id="easter-stage"></div>
         <div class="easter-rhythm-row" id="easter-rhythm-row" style="display:none;">
           <button class="easter-rhythm-btn active" id="btn-rhythm-free" type="button">自由放空</button>
           <button class="easter-rhythm-btn" id="btn-rhythm-46" type="button">吸 4 秒 · 呼 6 秒（3 轮）</button>
         </div>
-        <div class="easter-note" id="easter-note">点击呼呼触发轻弹音效 · 可随时跳过或静音</div>
+        <div class="easter-note" id="easter-note">轻点呼呼放松一下 · 可随时结束</div>
       </div>
     </div>
 
@@ -3277,6 +3488,7 @@
 </div>
 
 <div class="global-toast" id="global-toast">已复制分享文案！</div>
+<button class="sound-fab" id="btn-global-sound" type="button" title="声音开关（点击试音）" aria-label="声音开关">🔊</button>
 
 <script>
 /* ================= 1. 节流音效引擎 & 震动静默降级 ================= */
@@ -3297,6 +3509,7 @@ const Haptics = {
 
 const SoundFX = {
   ctx: null,
+  master: null,
   muted: false,
   unavailable: false,
   unlocked: false,
@@ -3314,13 +3527,23 @@ const SoundFX = {
   ensureContext() {
     if (this.unavailable) return false;
     try {
-      if (!this.ctx) {
+      if (!this.ctx || this.ctx.state === "closed") {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) {
           this.unavailable = true;
           return false;
         }
         this.ctx = new AudioCtx();
+        const gain = this.ctx.createGain();
+        gain.gain.value = 1.65;
+        const comp = this.ctx.createDynamicsCompressor();
+        comp.threshold.value = -10;
+        comp.knee.value = 18;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.003;
+        comp.release.value = 0.12;
+        gain.connect(comp).connect(this.ctx.destination);
+        this.master = gain;
       }
       return true;
     } catch (_) {
@@ -3328,10 +3551,13 @@ const SoundFX = {
       return false;
     }
   },
+  getOut() {
+    return this.master || (this.ctx && this.ctx.destination);
+  },
   unlock() {
     if (!this.ensureContext()) return;
     try {
-      if (this.ctx.state === "suspended") {
+      if (this.ctx.state !== "running") {
         const p = this.ctx.resume();
         if (p && typeof p.catch === "function") p.catch(() => {});
       }
@@ -3339,7 +3565,7 @@ const SoundFX = {
         const buf = this.ctx.createBuffer(1, 1, 22050);
         const src = this.ctx.createBufferSource();
         src.buffer = buf;
-        src.connect(this.ctx.destination);
+        src.connect(this.getOut());
         src.start(0);
         this.unlocked = true;
       }
@@ -3358,18 +3584,20 @@ const SoundFX = {
 
     const exec = () => {
       try {
-        if (!this.ctx || this.ctx.state !== "running") return;
-        renderFn(this.ctx, this.ctx.currentTime);
+        if (!this.ctx) return;
+        renderFn(this.ctx, this.ctx.currentTime, this.getOut());
       } catch (_) {}
     };
 
     if (this.ctx.state === "running") {
       exec();
-    } else if (this.ctx.state === "suspended") {
+    } else {
       try {
         const p = this.ctx.resume();
+        // Safari 在同步手势里直接启动节点更可靠，同时兼容异步 resume
+        exec();
         if (p && typeof p.then === "function") {
-          p.then(exec).catch(() => {});
+          p.then(() => {}).catch(() => {});
         }
       } catch (_) {}
     }
@@ -3385,7 +3613,7 @@ const SoundFX = {
       osc.frequency.exponentialRampToValueAtTime(102 * r, now + 0.075);
       gain.gain.setValueAtTime(0.28, now);
       gain.gain.exponentialRampToValueAtTime(0.006, now + 0.085);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.getOut());
       osc.start(now);
       osc.stop(now + 0.09);
 
@@ -3411,7 +3639,7 @@ const SoundFX = {
       const g2 = ctx.createGain();
       g2.gain.setValueAtTime(0.24, now);
       g2.gain.exponentialRampToValueAtTime(0.006, now + dur);
-      src.connect(bp).connect(hs).connect(g2).connect(ctx.destination);
+      src.connect(bp).connect(hs).connect(g2).connect(this.getOut());
       src.start(now);
     });
   },
@@ -3427,7 +3655,7 @@ const SoundFX = {
       osc.frequency.exponentialRampToValueAtTime(360 * r, now + 0.095);
       gain.gain.setValueAtTime(0.26, now);
       gain.gain.exponentialRampToValueAtTime(0.006, now + 0.105);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.getOut());
       osc.start(now);
       osc.stop(now + 0.11);
 
@@ -3444,7 +3672,7 @@ const SoundFX = {
       const g2 = ctx.createGain();
       g2.gain.setValueAtTime(0.18, now);
       g2.gain.exponentialRampToValueAtTime(0.005, now + dur);
-      src.connect(hp).connect(g2).connect(ctx.destination);
+      src.connect(hp).connect(g2).connect(this.getOut());
       src.start(now);
     });
   },
@@ -3478,7 +3706,7 @@ const SoundFX = {
       gain.gain.setValueAtTime(Math.min(0.55, 0.30 + speed * 0.09), now);
       gain.gain.exponentialRampToValueAtTime(0.01, now + dur);
 
-      noise.connect(bp).connect(hs).connect(gain).connect(ctx.destination);
+      noise.connect(bp).connect(hs).connect(gain).connect(this.getOut());
       noise.start(now);
     });
   },
@@ -3496,7 +3724,7 @@ const SoundFX = {
       const g1 = ctx.createGain();
       g1.gain.setValueAtTime(0.55, now);
       g1.gain.exponentialRampToValueAtTime(0.01, now + 0.095);
-      src.connect(hp).connect(g1).connect(ctx.destination);
+      src.connect(hp).connect(g1).connect(this.getOut());
       src.start(now);
 
       const osc = ctx.createOscillator();
@@ -3507,7 +3735,7 @@ const SoundFX = {
       g2.gain.setValueAtTime(0.001, now + 0.04);
       g2.gain.linearRampToValueAtTime(0.24, now + 0.16);
       g2.gain.exponentialRampToValueAtTime(0.005, now + 0.38);
-      osc.connect(g2).connect(ctx.destination);
+      osc.connect(g2).connect(this.getOut());
       osc.start(now + 0.04);
       osc.stop(now + 0.4);
     });
@@ -3524,7 +3752,7 @@ const SoundFX = {
         sub.frequency.exponentialRampToValueAtTime(42, now + 0.44);
         sg.gain.setValueAtTime(audioCfg.subBass.gain * 1.25, now);
         sg.gain.exponentialRampToValueAtTime(0.005, now + 0.45);
-        sub.connect(sg).connect(ctx.destination);
+        sub.connect(sg).connect(this.getOut());
         sub.start(now);
         sub.stop(now + 0.46);
       }
@@ -3537,7 +3765,7 @@ const SoundFX = {
         osc.frequency.setValueAtTime(freq, t);
         gain.gain.setValueAtTime(Math.min(0.36, audioCfg.gain * 1.3), t);
         gain.gain.exponentialRampToValueAtTime(0.004, t + audioCfg.sustain);
-        osc.connect(gain).connect(ctx.destination);
+        osc.connect(gain).connect(this.getOut());
         osc.start(t);
         osc.stop(t + audioCfg.sustain + 0.03);
       });
@@ -3551,7 +3779,7 @@ const SoundFX = {
       osc.frequency.setValueAtTime(880, now);
       gain.gain.setValueAtTime(0.14, now);
       gain.gain.exponentialRampToValueAtTime(0.004, now + 0.045);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.getOut());
       osc.start(now);
       osc.stop(now + 0.05);
     });
@@ -3568,7 +3796,7 @@ const SoundFX = {
       osc.frequency.linearRampToValueAtTime(105, now + 0.22);
       gain.gain.setValueAtTime(0.22, now);
       gain.gain.exponentialRampToValueAtTime(0.008, now + 0.24);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(this.getOut());
       osc.start(now);
       osc.stop(now + 0.25);
     });
@@ -3576,6 +3804,28 @@ const SoundFX = {
 };
 
 // 在首次任意用户手势（含 Safari/WebKit 认可的 pointerdown/touchstart/mousedown/click）立刻解锁音频上下文
+const globalSoundBtn = document.getElementById("btn-global-sound");
+function syncGlobalSoundBtn() {
+  if (!globalSoundBtn) return;
+  globalSoundBtn.textContent = SoundFX.muted ? "🔇" : "🔊";
+  globalSoundBtn.classList.toggle("muted", SoundFX.muted);
+}
+if (globalSoundBtn) {
+  globalSoundBtn.addEventListener("click", () => {
+    SoundFX.muted = !SoundFX.muted;
+    syncGlobalSoundBtn();
+    if (!SoundFX.muted) {
+      SoundFX.unlock();
+      SoundFX.lastPlayed.reveal = 0;
+      SoundFX.playCorrect();
+      const st = SoundFX.ctx ? SoundFX.ctx.state : "none";
+      showToastMessage(st === "running" ? "声音已开启 🔊" : `声音已开启（状态: ${st}）`);
+    } else {
+      showToastMessage("已静音 🔇");
+    }
+  });
+}
+
 ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach(evt => {
   window.addEventListener(evt, () => SoundFX.unlock(), { capture: true, passive: true });
 });
@@ -4050,8 +4300,8 @@ const CARDS = [
     options: ["墨守成规", "迫不急待", "一筹莫展"],
     correct: "迫不急待",
     takeaway: "越熟悉的词，越容易凭印象扫过，漏掉细节。",
-    win: "瞧瞧眨眨眼：这个小破绽被你发现啦！",
-    lose: "瞧瞧递上放大镜：再看一眼，正确写法是「迫不及待」。",
+    win: "这个小破绽被你发现啦！",
+    lose: "再看一眼，正确写法是「迫不及待」。",
     hook: "三个熟悉的词，竟然藏了一个错别字？"
   },
   {
@@ -4064,8 +4314,8 @@ const CARDS = [
     options: ["钥匙", "火车", "雨伞"],
     correct: "火车",
     takeaway: "回忆一串信息时，开头和结尾往往更容易被记住，中间段最容易丢。",
-    win: "瞧瞧举起放大镜：位置记准了！中间那段你没漏。",
-    lose: "瞧瞧摊开词语卡：中间这段最难记，心理学里叫系列位置效应。",
+    win: "位置记准了！中间那段你没漏。",
+    lose: "中间这段最难记，心理学里叫系列位置效应。",
     hook: "五个词只给你 4 秒，第三位是哪个？"
   },
   {
@@ -4077,9 +4327,9 @@ const CARDS = [
     options: ["约一半的人", "约四分之一的人", "几乎没人"],
     commonReveal: "参与者自己平均估计约 46% 的人注意到了；实际只有约 23%。这是该实验的结果，不是普遍固定规律。",
     branchFeedback: {
-      "约一半的人": "瞧瞧调暗灯光：你的直觉落在「约一半」——参与者自己也普遍这么猜，实际只有约 23%。",
-      "约四分之一的人": "瞧瞧关掉灯：你的直觉落在「约四分之一」——和实际数字（约 23%）最接近。",
-      "几乎没人": "瞧瞧关掉灯：你的直觉落在「几乎没人」——实际比这多一些，约 23%。"
+      "约一半的人": "你的直觉落在「约一半」——参与者自己也普遍这么猜，实际只有约 23%。",
+      "约四分之一的人": "你的直觉落在「约四分之一」——和实际数字（约 23%）最接近。",
+      "几乎没人": "你的直觉落在「几乎没人」——实际比这多一些，约 23%。"
     },
     hook: "穿件搞笑 T 恤出门，你猜多少人注意到了？"
   },
@@ -4092,8 +4342,8 @@ const CARDS = [
     options: ["120", "45", "70"],
     correct: "120",
     takeaway: "除以 0.5 等于乘以 2。第一反应不一定可靠，值得检查一步。",
-    win: "慢半拍点点头：稳稳踩住刹车啦！",
-    lose: "慢半拍拿出算式：50 ÷ 0.5 = 100，再加 20，就是 120。",
+    win: "稳稳踩住刹车啦！",
+    lose: "50 ÷ 0.5 = 100，再加 20，就是 120。",
     hook: "50 ÷ 0.5 + 20 = ？先别急着按答案。"
   },
   {
@@ -4105,8 +4355,8 @@ const CARDS = [
     options: ["博主的人数太少了", "那些同样辞职创业、却没成功的人没被算进来", "博主说的收入不一定真实"],
     correct: "那些同样辞职创业、却没成功的人没被算进来",
     takeaway: "你看到的成功故事，不等于所有尝试者的真实结果。",
-    win: "慢半拍举起奖杯：你看见了镜头之外的人！",
-    lose: "慢半拍掀开奖杯后的幕布：只看成功者，容易漏掉那些没成功的尝试。",
+    win: "你看见了镜头之外的人！",
+    lose: "只看成功者，容易漏掉那些没成功的尝试。",
     hook: "刷到的成功故事，真能代表所有人吗？"
   },
   {
@@ -4120,8 +4370,8 @@ const CARDS = [
     options: ["不换，相信第一选择", "随便，都是五五开", "换，赢面更大"],
     correct: "换，赢面更大",
     takeaway: "第一次选对是 1/3，选错是 2/3。主持人开空门后，换门胜率升到 2/3。",
-    win: "慢半拍鼓掌：解锁概率反转！换门胜率是 2/3。",
-    lose: "慢半拍推开另一扇门：不是五五开——第一次选错的 2/3，都是换门能赢的情况。",
+    win: "解锁概率反转！换门胜率是 2/3。",
+    lose: "不是五五开——第一次选错的 2/3，都是换门能赢的情况。",
     hook: "三扇门，一辆车，两只羊。主持人开了扇羊门后，你会换吗？"
   },
   {
@@ -4133,8 +4383,8 @@ const CARDS = [
     options: ["老板没说明这钱什么时候给", "用评价员工动机代替回答报酬问题", "「上进心」这个词不该由老板来定义"],
     correct: "用评价员工动机代替回答报酬问题",
     takeaway: "一个人的动机如何，和他提的问题是否合理，是两回事。",
-    win: "拼拼拼上缺失的一块：问题归问题，评价归评价！",
-    lose: "拼拼指向缺失的一块：评价上进心，并没有回答报酬问题。",
+    win: "问题归问题，评价归评价！",
+    lose: "评价上进心，并没有回答报酬问题。",
     hook: "老板说「真正有上进心的人，才不会计较这点钱」，问题在哪？"
   },
   {
@@ -4146,8 +4396,8 @@ const CARDS = [
     options: ["我可以支持你，同时不同意这个方案。", "那你也没有支持我。", "好吧，那我只能支持了。"],
     correct: "我可以支持你，同时不同意这个方案。",
     takeaway: "不同意一个方案，不等于反对提出方案的人。",
-    win: "拼拼找到第三块拼图：原来还有另一种可能！",
-    lose: "拼拼推开第三扇门：支持一个人，也可以对他的方案提修改意见。",
+    win: "原来还有另一种可能！",
+    lose: "支持一个人，也可以对他的方案提修改意见。",
     hook: "「你不支持我的方案，就是不支持我」——还有第三种回答吗？"
   },
   {
@@ -4159,8 +4409,8 @@ const CARDS = [
     options: ["没证明真的会有人迟到 1 小时", "没说明从 5 分钟到 1 小时之间的因果依据", "没说明这个规定对谁适用"],
     correct: "没说明从 5 分钟到 1 小时之间的因果依据",
     takeaway: "第一块骨牌会倒，不代表最后一块一定倒。连续后果的每一环都要单独给依据。",
-    win: "拼拼扶住骨牌：找到缺失的那一环啦！",
-    lose: "拼拼指向骨牌之间的空隙：重点不是后果会不会发生，而是有没有依据说明它会发生。",
+    win: "找到缺失的那一环啦！",
+    lose: "重点不是后果会不会发生，而是有没有依据说明它会发生。",
     hook: "今天放宽 5 分钟，明天就会失控？中间那一环谁证明了？"
   },
   {
@@ -4172,8 +4422,8 @@ const CARDS = [
     q: "手头正处理两项任务，领导又交来急活。想说明当前安排并确认优先级，怎么回复？",
     options: ["好，我今晚加班全部赶出来。", "我实在太忙了，做不完。", "我正在处理 A 和 B，您看这三项需要优先完成哪一项？"],
     recommended: "我正在处理 A 和 B，您看这三项需要优先完成哪一项？",
-    recFeedback: "啵啵排好积木：既说明了现状，也留出了协商空间！",
-    otherFeedback: "啵啵挪动积木：可以先把手上的任务说清楚，再一起排顺序。",
+    recFeedback: "既说明了现状，也留出了协商空间！",
+    otherFeedback: "可以先把手上的任务说清楚，再一起排顺序。",
     hook: "手头两件事，领导又塞来一件，怎么回最不内耗？"
   },
   {
@@ -4185,8 +4435,8 @@ const CARDS = [
     q: "朋友开口借钱，但你不想借。既想理解对方，又想明确拒绝，哪句更合适？",
     options: ["我理解你现在需要帮助，不过这次我不方便借钱。", "我再想想吧，过几天再说。", "你怎么又找人借钱？"],
     recommended: "我理解你现在需要帮助，不过这次我不方便借钱。",
-    recFeedback: "啵啵捧起爱心：把关心和边界都说清楚啦！",
-    otherFeedback: "啵啵递出拒绝牌：不用编造理由，也可以直接、友善地说不。",
+    recFeedback: "把关心和边界都说清楚啦！",
+    otherFeedback: "不用编造理由，也可以直接、友善地说不。",
     hook: "怎么说出「不行」，才既不伤感情又不拖泥带水？"
   },
   {
@@ -4198,8 +4448,8 @@ const CARDS = [
     q: "群里分享好物，有人回复「这早就有了，你才知道啊？」如果想继续分享，又不想引起争吵，怎么回？",
     options: ["那我来补个分享，给还没发现的朋友～", "你这么厉害，怎么不早点分享？", "不喜欢看就别看。"],
     recommended: "那我来补个分享，给还没发现的朋友～",
-    recFeedback: "啵啵收起话筒：分享继续，火药味就留在原地吧！",
-    otherFeedback: "啵啵递上小话筒：如果目标是不引起争吵，可以试着把话题拉回分享本身。",
+    recFeedback: "分享继续，火药味就留在原地吧！",
+    otherFeedback: "如果目标是不引起争吵，可以试着把话题拉回分享本身。",
     hook: "群里有人回「这早有了你才发」，想继续分享又不想吵，怎么回？"
   },
   {
@@ -4211,9 +4461,9 @@ const CARDS = [
     options: ["打 4 折的", "直接标价的", "一样"],
     commonReveal: "实际支付都是 120 元。但很多人会觉得打 4 折的更值——原价成了判断的锚点。",
     branchFeedback: {
-      "打 4 折的": "衡衡翻开价格签：两边实际都付 120 元。觉得前者更值，是因为「300」这个数字成了锚点。",
-      "直接标价的": "衡衡翻开价格签：两边实际都付 120 元。你的判断没被原价带走。",
-      "一样": "衡衡稳住天平：两边都是 120 元，正好平衡。"
+      "打 4 折的": "两边实际都付 120 元。觉得前者更值，是因为「300」这个数字成了锚点。",
+      "直接标价的": "两边实际都付 120 元。你的判断没被原价带走。",
+      "一样": "两边都是 120 元，正好平衡。"
     },
     hook: "300 打 4 折和直接标 120，你会选哪个？"
   },
@@ -4226,8 +4476,8 @@ const CARDS = [
     options: ["必须学完，不然钱就白花了", "买错了，以后再也不买课了", "比较继续学习的收益和接下来要投入的时间"],
     correct: "比较继续学习的收益和接下来要投入的时间",
     takeaway: "别让已经无法挽回的成本，决定下一步的投入。",
-    win: "衡衡放下旧砝码：过去归过去，下一步重新算！",
-    lose: "衡衡重新摆好天平：钱已经花掉了，现在更值得考虑的是继续投入能带来什么。",
+    win: "过去归过去，下一步重新算！",
+    lose: "钱已经花掉了，现在更值得考虑的是继续投入能带来什么。",
     hook: "已经花掉的钱，还该不该替你决定下一步？"
   },
   {
@@ -4239,9 +4489,9 @@ const CARDS = [
     options: ["能，账面上不亏不赚", "不能，丢钱的更难受", "看当天心情"],
     commonReveal: "研究里，人们对损失的敏感度通常高于等额收益，这叫损失厌恶。但个体差异很大，「看心情」也是真实答案。",
     branchFeedback: {
-      "能，账面上不亏不赚": "衡衡轻轻倾斜天平：账面确实打平，但研究里人们对「失去」通常更敏感。",
-      "不能，丢钱的更难受": "衡衡扶住天平：和多数研究结果一致——人对损失比对等额收益更敏感。",
-      "看当天心情": "衡衡稳住天平：个体差异确实存在，同一天的不同时刻感受都可能不同。"
+      "能，账面上不亏不赚": "账面确实打平，但研究里人们对「失去」通常更敏感。",
+      "不能，丢钱的更难受": "和多数研究结果一致——人对损失比对等额收益更敏感。",
+      "看当天心情": "个体差异确实存在，同一天的不同时刻感受都可能不同。"
     },
     hook: "捡到 100 的快乐，能抵消丢 100 的难受吗？"
   },
@@ -5635,7 +5885,7 @@ function shuffleArray(list) {
 
 function enterQuiz() {
   clearAllQuizTimers();
-  showScreen("screen-3", false);
+  showScreen("screen-3", true);
   setThemeColor(currentCard.rarity);
   document.getElementById("btn-to-poster").style.visibility = "hidden";
 
@@ -5652,10 +5902,19 @@ function enterQuiz() {
   quizWrap.style.display = "flex";
   easterWrap.style.display = "none";
 
+  const quizCardEl = document.getElementById("quiz-card");
+  if (quizCardEl) quizCardEl.dataset.rarity = currentCard.rarity;
+  const quizThumbEl = document.getElementById("quiz-thumb-img");
+  if (quizThumbEl && currentCard.art && currentCard.art.src) {
+    quizThumbEl.src = currentCard.art.src;
+    quizThumbEl.alt = currentCard.name;
+  }
+
+  const char = CHARACTERS[currentCard.character] || CHARACTERS.qiaoqiao;
   const typeNames = { objective: "客观挑战", intuition: "直觉体验", scenario: "情境演练" };
-  document.getElementById("quiz-rarity").textContent = `${currentCard.rarity} 级`;
+  document.getElementById("quiz-rarity").textContent = currentCard.rarity;
   document.getElementById("quiz-card-name").textContent = currentCard.name;
-  document.getElementById("quiz-type-tag").textContent = typeNames[currentCard.type] || "拉伸挑战";
+  document.getElementById("quiz-type-tag").innerHTML = `<span class="quiz-ip-badge" style="color:${char.accent}">${char.name}</span> · ${char.ability}`;
 
   const teaserEl = document.getElementById("quiz-teaser");
   if (currentCard.teaser) {
@@ -5685,7 +5944,7 @@ function enterQuiz() {
 
   const fbBox = document.getElementById("feedback-box");
   const fbTakeaway = document.getElementById("feedback-takeaway");
-  fbBox.classList.remove("show");
+  fbBox.className = "feedback-box";
   fbTakeaway.style.display = "none";
 
   const memoryStage = document.getElementById("memory-stage");
@@ -5695,7 +5954,7 @@ function enterQuiz() {
   const fill = document.getElementById("timer-fill");
   const num = document.getElementById("timer-num");
   fill.classList.remove("urgent");
-  num.classList.remove("urgent");
+  num.classList.remove("urgent", "relaxed");
 
   const startAnswerPhase = () => {
     memoryStage.style.display = "none";
@@ -5755,6 +6014,7 @@ function enterQuiz() {
     } else {
       // 直觉体验卡 / 情境演练卡：不设倒计时压力，仅记录真实用时
       timerTrack.style.display = "none";
+      num.classList.add("relaxed");
       num.textContent = "不限时";
       timerInterval = setInterval(() => {
         const sec = Math.floor((performance.now() - quizStartMs) / 1000);
@@ -5807,6 +6067,8 @@ function handleAnswer(chosenText, clickedBtn) {
   const fbText = document.getElementById("feedback-text");
   const fbTakeaway = document.getElementById("feedback-takeaway");
 
+  buttons.forEach(b => b.classList.add("dimmed"));
+
   if (currentCard.type === "objective") {
     isCorrect = chosenText === currentCard.correct;
     lastAnswerStatus = isCorrect ? "correct" : (chosenText === null ? "timeout" : "wrong");
@@ -5818,8 +6080,9 @@ function handleAnswer(chosenText, clickedBtn) {
       edgeGlow.className = "edge-glow win";
       setTimeout(() => { edgeGlow.className = "edge-glow"; }, 420);
       spawnGachaBurst(RARITY_CONFIG.R);
+      fbBox.classList.add("state-win");
       fbTitle.textContent = "✓ 答对啦";
-      fbTitle.style.color = "#15803d";
+      fbTitle.style.color = "#4ade80";
       fbText.textContent = currentCard.win;
     } else {
       if (clickedBtn) clickedBtn.classList.add("wrong");
@@ -5830,8 +6093,9 @@ function handleAnswer(chosenText, clickedBtn) {
       quizCard.classList.remove("shake");
       void quizCard.offsetWidth;
       quizCard.classList.add("shake");
+      fbBox.classList.add("state-lose");
       fbTitle.textContent = chosenText === null ? "时间到" : "差一点点";
-      fbTitle.style.color = "#b91c1c";
+      fbTitle.style.color = "#f87171";
       fbText.textContent = currentCard.lose;
     }
     fbTakeaway.textContent = `一句话带走：${currentCard.takeaway}`;
@@ -5841,8 +6105,9 @@ function handleAnswer(chosenText, clickedBtn) {
     lastAnswerStatus = "done";
     if (clickedBtn) clickedBtn.classList.add("selected-neutral");
     SoundFX.playSquishUp();
+    fbBox.classList.add("state-intuition");
     fbTitle.textContent = "直觉观察";
-    fbTitle.style.color = "#4f46e5";
+    fbTitle.style.color = "#a5b4fc";
     fbText.textContent = (currentCard.branchFeedback && currentCard.branchFeedback[chosenText]) || "";
     fbTakeaway.textContent = `实验说明：${currentCard.commonReveal}`;
     fbTakeaway.style.display = "block";
@@ -5855,8 +6120,9 @@ function handleAnswer(chosenText, clickedBtn) {
     if (clickedBtn && !isRec) clickedBtn.classList.add("selected-neutral");
     if (isRec) SoundFX.playCorrect();
     else SoundFX.playSquishUp();
+    fbBox.classList.add("state-scenario");
     fbTitle.textContent = isRec ? "贴合目标的回应" : "另一种回应角度";
-    fbTitle.style.color = "#0f766e";
+    fbTitle.style.color = "#2dd4bf";
     fbText.textContent = isRec ? currentCard.recFeedback : currentCard.otherFeedback;
     fbTakeaway.textContent = `情境目标：${currentCard.goal}`;
     fbTakeaway.style.display = "block";
@@ -5872,7 +6138,6 @@ function startEasterSession(card) {
   lastAnswerStatus = "done";
   let remaining = card.timeLimit || 30;
 
-  const muteBtn = document.getElementById("btn-easter-mute");
   const timerEl = document.getElementById("easter-timer");
   const titleEl = document.getElementById("easter-title");
   const descEl = document.getElementById("easter-desc");
@@ -5882,15 +6147,6 @@ function startEasterSession(card) {
   const btnFree = document.getElementById("btn-rhythm-free");
   const btn46 = document.getElementById("btn-rhythm-46");
 
-  const syncMuteLabel = () => {
-    muteBtn.textContent = SoundFX.muted ? "🔇 已静音" : "🔊 声音开";
-  };
-  syncMuteLabel();
-  muteBtn.onclick = () => {
-    SoundFX.muted = !SoundFX.muted;
-    syncMuteLabel();
-  };
-
   titleEl.textContent = card.name;
   descEl.textContent = card.teaser;
   timerEl.textContent = `剩余 ${remaining}s`;
@@ -5898,7 +6154,7 @@ function startEasterSession(card) {
 
   if (card.mode === "tap") {
     rhythmRow.style.display = "none";
-    noteEl.textContent = "轻点云朵呼呼触发轻弹音效 · 可随时结束或静音";
+    noteEl.textContent = "轻点云朵呼呼，给大脑放个小假 · 可随时结束";
     let taps = 0;
     const cloudBtn = document.createElement("button");
     cloudBtn.type = "button";
