@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>解压健脑房 · 醒脑拉伸包</title>
+<title>brain. 脑内小宇宙 · 醒脑拉伸包</title>
 <style>
   :root {
     --studio-bg-1: #eef0f4;
@@ -1596,89 +1596,294 @@
   .feedback-title { font-weight: 900; margin-bottom: 4px; font-size: 14px; }
 
   /* ========== 状态 4：实体潮玩结课打卡海报 ========== */
+  #screen-4 {
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 10px;
+  }
   .poster-card {
     position: relative;
     width: 100%;
-    background: #ffffff;
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 595px;
+    background: #0d101d;
     border-radius: 24px;
-    padding: 20px 18px 18px;
-    border: 1px solid rgba(17, 19, 24, 0.08);
-    box-shadow: 0 22px 44px rgba(17, 19, 24, 0.12), 0 3px 8px rgba(17, 19, 24, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 13px;
     overflow: hidden;
+    color: #f8fafc;
+    margin: auto 0;
   }
-  .poster-stripe {
+  .poster-card[data-rarity="R"] { border-color: rgba(45, 212, 191, 0.32); }
+  .poster-card[data-rarity="SR"] { border-color: rgba(168, 85, 247, 0.38); }
+  .poster-card[data-rarity="SSR"] { border-color: rgba(250, 204, 21, 0.44); }
+  .poster-card[data-rarity="EGG"] { border-color: rgba(192, 132, 252, 0.44); }
+
+  /* 上半部：全幅氛围头图（完整露出主角，平滑过渡到下方文案） */
+  .poster-art-stage {
+    position: relative;
+    width: 100%;
+    height: 266px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .poster-art-bg {
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, #111318 0%, var(--accent) 55%, var(--lime) 100%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+  }
+  .poster-art-fade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(8, 10, 18, 0.44) 0%, rgba(8, 10, 18, 0.0) 26%, rgba(13, 16, 29, 0.06) 64%, rgba(13, 16, 29, 0.86) 89%, #0d101d 100%);
   }
   .poster-top-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
-    color: #6b7280;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    margin-top: 4px;
-  }
-  .poster-head {
+    position: relative;
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 12px;
-    border-bottom: 1.5px dashed #e5e7eb;
+    padding: 14px 18px 0;
   }
-  .poster-title-row {
+  .poster-gym-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: rgba(248, 250, 252, 0.94);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+  }
+  .poster-gym-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 10px rgba(184, 255, 0, 0.85);
+    flex-shrink: 0;
+  }
+  .poster-card[data-rarity="EGG"] .poster-gym-dot {
+    background: #c084fc;
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.85);
+  }
+  .poster-tier-text {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.90);
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(13, 16, 29, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .poster-tier-text[data-rarity="R"] { color: #99f6e4; border-color: rgba(45, 212, 191, 0.45); }
+  .poster-tier-text[data-rarity="SR"] { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.5); }
+  .poster-tier-text[data-rarity="SSR"] { color: #fef08a; border-color: rgba(250, 204, 21, 0.55); }
+  .poster-tier-text[data-rarity="EGG"] { color: #f5d0fe; border-color: rgba(216, 180, 254, 0.55); }
+
+  /* 下半部：清晰讲透「为什么这么练 + 练完能带走」，无套娃方框 */
+  .poster-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    padding: 4px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #0d101d;
+  }
+  .poster-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .poster-kicker-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 18px;
-    font-weight: 900;
-    color: #111318;
-  }
-  .poster-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .poster-stat-box {
-    background: #f4f6f9;
-    border-radius: 14px;
-    padding: 13px 10px;
-    text-align: center;
-  }
-  .poster-stat-val { font-size: 21px; font-weight: 900; color: #111318; }
-  .poster-stat-lbl { font-size: 11px; font-weight: 600; color: #6b7280; margin-top: 3px; }
-  .poster-rank-box {
-    background: #111318;
-    color: #ffffff;
-    border-radius: 16px;
-    padding: 14px 15px;
-    position: relative;
-    overflow: hidden;
-  }
-  .poster-rank-box::after {
-    content: "";
-    position: absolute;
-    right: -20px; top: -20px;
-    width: 90px; height: 90px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(184, 255, 0, 0.35), transparent 70%);
-  }
-  .poster-rank-tag { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: var(--lime); margin-bottom: 4px; }
-  .poster-rank-name { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
-  .poster-rank-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
-  .poster-cta {
     font-size: 11.5px;
     font-weight: 700;
-    color: #4b5563;
-    text-align: center;
-    padding-top: 8px;
-    border-top: 1.5px dashed #e5e7eb;
+    letter-spacing: 0.4px;
+  }
+  .poster-kicker-main {
+    color: var(--lime);
+  }
+  .poster-card[data-rarity="EGG"] .poster-kicker-main {
+    color: #d8b4fe;
+  }
+  .poster-kicker-sub {
+    color: rgba(148, 163, 184, 0.72);
+    font-weight: 500;
+  }
+  .poster-model-name {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.18;
+    letter-spacing: 0.3px;
+  }
+  .poster-model-en {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: rgba(148, 163, 184, 0.68);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .poster-learn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding-top: 2px;
+  }
+  .poster-learn-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 11px;
+    border-left: 2px solid rgba(196, 181, 253, 0.45);
+  }
+  .poster-learn-item.takeaway {
+    border-left-color: rgba(184, 255, 0, 0.72);
+  }
+  .poster-card[data-rarity="EGG"] .poster-learn-item.takeaway {
+    border-left-color: rgba(216, 180, 254, 0.75);
+  }
+  .poster-learn-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: rgba(196, 181, 253, 0.88);
+  }
+  .poster-learn-item.takeaway .poster-learn-lbl {
+    color: var(--lime);
+  }
+  .poster-card[data-rarity="EGG"] .poster-learn-item.takeaway .poster-learn-lbl {
+    color: #e9d5ff;
+  }
+  .poster-learn-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: rgba(241, 245, 249, 0.92);
+    line-height: 1.58;
+    letter-spacing: 0.1px;
+  }
+  .poster-learn-item.takeaway .poster-learn-text {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  /* 极简落款页脚 */
+  .poster-foot {
+    margin-top: 6px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .poster-brand-mark {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: rgba(248, 250, 252, 0.88);
+    letter-spacing: 0.4px;
+  }
+  .poster-foot-meta {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(148, 163, 184, 0.76);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* 海报外极简文字操作行 */
+  .poster-share-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-shrink: 0;
+  }
+  .poster-share-link {
+    background: none;
+    border: none;
+    padding: 4px 2px;
+    color: rgba(203, 213, 225, 0.72);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .poster-share-link:hover, .poster-share-link:active { color: #ffffff; }
+  .poster-share-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.35);
+  }
+
+  .poster-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.32fr;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .poster-btn-atlas {
+    padding: 15px 14px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .poster-btn-atlas:active { transform: scale(0.97); }
+  .poster-btn-again {
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: none;
+    background: #ffffff;
+    color: #0d101d;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease;
+  }
+  .poster-btn-again:active { transform: scale(0.97); }
+  .poster-btn-again .btn-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7c3aed;
   }
 
   .btn-row {
@@ -2478,7 +2683,7 @@
   <!-- ========== 状态 0：卡面首屏（仅点击触发） ========== -->
   <section class="screen active" id="screen-0">
     <div class="top-header">
-      <div class="studio-tag"><span class="dot"></span>解压健脑房 · SERIES 01</div>
+      <div class="studio-tag"><span class="dot"></span>brain. 脑内小宇宙 · SERIES 01</div>
       <div class="hook-title">刷屏累了吗？<br>撕开一包，15 秒给大脑做个拉伸</div>
       <div class="hook-sub">挑战卡十几秒，偶尔还有 30 秒休息彩蛋</div>
     </div>
@@ -2990,55 +3195,64 @@
     </button>
   </section>
 
-  <!-- ========== 状态 4：V3 合规打卡单（底部单一主按钮：再撕一包） ========== -->
+  <!-- ========== 状态 4：脑内小宇宙 · 健脑拉伸打卡单（含设计原理与带走收获） ========== -->
   <section class="screen" id="screen-4">
-    <div class="top-header">
-      <div class="studio-tag"><span class="dot"></span>解压健脑房 · 今日拉伸打卡单</div>
+    <div class="poster-card" id="poster-card" data-rarity="N">
+      <div class="poster-art-stage">
+        <img class="poster-art-bg" id="poster-thumb-img" src="./01_N_瞧瞧_别脑补.png" alt="卡面主视觉" />
+        <div class="poster-art-fade"></div>
+
+        <div class="poster-top-meta">
+          <span class="poster-gym-tag"><span class="poster-gym-dot"></span><span id="poster-gym-label">今日健脑 ✓</span></span>
+          <span class="poster-tier-text" id="poster-rarity" data-rarity="N">N</span>
+        </div>
+      </div>
+
+      <div class="poster-body">
+        <div class="poster-heading-group">
+          <div class="poster-kicker-row">
+            <span class="poster-kicker-main" id="poster-kicker-main">今日拉伸 · 洞察力</span>
+            <span class="poster-kicker-sub" id="poster-kicker-sub">别脑补</span>
+          </div>
+          <div class="poster-model-name" id="poster-model-name">模式补全</div>
+          <div class="poster-model-en" id="poster-model-en">Pattern Completion</div>
+        </div>
+
+        <div class="poster-learn-stack">
+          <div class="poster-learn-item">
+            <div class="poster-learn-lbl" id="poster-why-lbl">为什么这么练 · 大脑机制</div>
+            <div class="poster-learn-text" id="poster-principle">越熟悉的词或信息，大脑越容易凭经验自动补全，从而漏掉眼前的破绽。</div>
+          </div>
+
+          <div class="poster-learn-item takeaway">
+            <div class="poster-learn-lbl" id="poster-gain-lbl">练完能带走 · 日常怎么用</div>
+            <div class="poster-learn-text" id="poster-usage">核对重要文字、合同或数字时，刻意放慢一拍逐字扫读，别靠印象跳过。</div>
+          </div>
+        </div>
+
+        <div class="poster-foot">
+          <span class="poster-brand-mark">brain. 脑内小宇宙</span>
+          <span class="poster-foot-meta" id="poster-foot-meta">12.10 · 已点亮 1/17</span>
+        </div>
+      </div>
     </div>
 
-    <div class="poster-card">
-      <div class="poster-stripe"></div>
-      <div class="poster-top-meta">
-        <span id="poster-serial">BRAIN-STRETCH // #01</span>
-        <span id="poster-date">TODAY</span>
-      </div>
-
-      <div class="poster-head">
-        <div class="poster-title-row">
-          <span id="poster-card-name">别脑补</span>
-        </div>
-        <span class="rarity-badge" id="poster-rarity">N</span>
-      </div>
-
-      <div class="poster-series-row">
-        <span id="poster-series-line">今日挑战：洞察力</span>
-        <button class="poster-share-inline" id="btn-share" type="button">复制分享文案</button>
-      </div>
-
-      <div class="poster-stats">
-        <div class="poster-stat-box">
-          <div class="poster-stat-val" id="poster-stat1">用时 4.2s</div>
-          <div class="poster-stat-lbl" id="poster-stat1-lbl">真实用时</div>
-        </div>
-        <div class="poster-stat-box">
-          <div class="poster-stat-val" id="poster-stat2" style="font-size:15px;">1/15 · 彩蛋 0/2</div>
-          <div class="poster-stat-lbl">图鉴解锁进度</div>
-        </div>
-      </div>
-
-      <div class="poster-rank-box">
-        <div class="poster-rank-tag" id="poster-rank-tag">TAKEAWAY · 今日收获</div>
-        <div class="poster-rank-name" id="poster-rank">别脑补</div>
-        <div class="poster-rank-desc" id="poster-comment">越熟悉的词，越容易凭印象扫过，漏掉细节。</div>
-      </div>
-
-      <div class="poster-cta" id="poster-progress-line">还有 14 张没解锁</div>
+    <div class="poster-share-bar">
+      <button class="poster-share-link" id="btn-save-poster" type="button">保存打卡图</button>
+      <span class="poster-share-sep" aria-hidden="true"></span>
+      <button class="poster-share-link" id="btn-share" type="button">复制打卡文案</button>
     </div>
 
-    <button class="btn-tactile" id="btn-again" type="button">
-      <span class="btn-dot"></span>
-      <span>再撕一包</span>
-    </button>
+    <div class="poster-actions">
+      <button class="poster-btn-atlas" id="btn-poster-atlas" type="button">
+        <span>✦</span>
+        <span id="btn-poster-atlas-text">图鉴 0/17</span>
+      </button>
+      <button class="poster-btn-again" id="btn-again" type="button">
+        <span class="btn-dot"></span>
+        <span>再撕一包</span>
+      </button>
+    </div>
   </section>
 </div>
 
@@ -5185,9 +5399,9 @@ const MENTAL_MODELS = {
   7:  { name: "诉诸动机谬误", en: "Appeal to Motive", principle: "一个人的动机或态度如何，和他提出的问题本身是否合理，是两码事。", usage: "讨论中对方开始评价你的格局或动机时，温和把话题拉回具体事实本身。" },
   8:  { name: "虚假二分法", en: "False Dilemma", principle: "把复杂问题压缩成“非A即B”的二选一，往往会人为遮蔽更合理的第三条路。", usage: "被逼着非此即彼表态时，主动拆开立意与方案，提出第三个选项。" },
   9:  { name: "滑坡谬误", en: "Slippery Slope", principle: "第一块骨牌倒下，不代表最后一块必然倒下，连续推论的每一环都需要独立依据。", usage: "听到“只要允许A就会导致极端Z”时，逐环追问中间的因果必然性。" },
-  10: { name: "优先级对齐", en: "Priority Alignment", principle: "把当前在办事项透明化，能把“接不接活”转化为共同排顺序的协作决策。", usage: "临时插入急活时，先亮出已有清单，请对方一起确认哪一件最优先。" },
-  11: { name: "温和边界表达", en: "Compassionate Boundary", principle: "先接住对方的处境与情绪，再清晰亮出自己的底线，温柔和坚定可以并存。", usage: "不想答应时用「理解你 + 但这次我不方便」，少编借口反而更得体。" },
-  12: { name: "情绪降噪转向", en: "De-escalation & Redirect", principle: "不接对方抛来的情绪火药味，直接把对话轨道拉回有价值的分享与目标本身。", usage: "群聊遇到阴阳怪气时，不自证不对骂，顺势把焦点转回正事。" },
+  10: { name: "优先级对齐", en: "Priority Alignment", principle: "临时加活容易触发大脑的“立刻答应”惯性，不先摊开现有负荷，很快就会被多任务过载拖垮。", usage: "临时插入急活时，先亮出已有清单，请对方一起确认哪一件最优先。" },
+  11: { name: "温和边界表达", en: "Compassionate Boundary", principle: "直接拒绝常让人陷入“怕伤关系”的内疚焦虑，结果反而编出一堆站不住脚的借口消耗自己。", usage: "不想答应时用「理解你 + 但这次我不方便」，少编借口反而更得体。" },
+  12: { name: "情绪降噪转向", en: "De-escalation & Redirect", principle: "带刺的挑衅会瞬间触发大脑的防御本能，一旦顺着对方节奏自证，对话主导权就交出去了。", usage: "群聊遇到阴阳怪气时，不自证不对骂，顺势把焦点转回正事。" },
   13: { name: "锚定效应", en: "Anchoring Effect", principle: "先看到的参考数字（如划掉的原价）会成为大脑的锚点，悄悄扭曲对真实价值的判断。", usage: "面对大额折扣时，遮住原价只问自己：按实付价，我真的愿意买吗？" },
   14: { name: "沉没成本谬误", en: "Sunk Cost Fallacy", principle: "已经花掉且无法挽回的钱与时间，不应该继续绑架你下一步的投入决策。", usage: "纠结要不要放弃时，把过去清零，只比较“继续”与“止损”的未来收益。" },
   15: { name: "损失厌恶", en: "Loss Aversion", principle: "同等额度下，失去带来的痛感往往显著强于获得带来的快乐。", usage: "舍不得放弃鸡肋选项时反问自己：如果还没拥有它，现在还会选吗？" },
@@ -5770,70 +5984,239 @@ document.getElementById("btn-easter-skip").addEventListener("click", () => {
 });
 
 /* ================= 11. 状态 4：V3 合规打卡单 ================= */
+let lastPosterMeta = { gymLabel: "", kickerMain: "", kickerSub: "", whyLbl: "", gainLbl: "", principle: "", usage: "", metaLine: "" };
+
+function showToastMessage(msg) {
+  const toast = document.getElementById("global-toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toast._tid);
+  toast._tid = setTimeout(() => toast.classList.remove("show"), 2300);
+}
+
 function openPoster() {
   clearAllQuizTimers();
   const now = new Date();
-  const dateStr = `${now.getMonth() + 1}.${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const dateStr = `${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
   const char = CHARACTERS[currentCard.character] || CHARACTERS.qiaoqiao;
   const counts = AtlasStore.getCounts();
+  const totalUnlocked = counts.challenge + counts.egg;
+  const totalAll = counts.totalChallenge + counts.totalEgg;
   const isEgg = currentCard.type === "easter";
+  const model = MENTAL_MODELS[currentCard.id] || { name: currentCard.name, en: "", principle: currentCard.takeaway || "", usage: "" };
 
-  document.getElementById("poster-serial").textContent = isEgg
-    ? `BRAIN-STRETCH // 彩蛋 ${currentCard.eggIndex || 1}/2`
-    : `BRAIN-STRETCH // #${String(currentCard.id).padStart(2, "0")}`;
-  document.getElementById("poster-date").textContent = dateStr;
-  document.getElementById("poster-card-name").textContent = currentCard.name;
-  document.getElementById("poster-rarity").textContent = isEgg ? "彩蛋 ✦" : `${currentCard.rarity} 级`;
-  document.getElementById("poster-series-line").textContent = isEgg
-    ? `今日休息：${char.name} · ${char.ability}`
-    : `今日挑战：${char.name} · ${char.ability}`;
-
-  const stat1El = document.getElementById("poster-stat1");
-  const stat1Lbl = document.getElementById("poster-stat1-lbl");
-  if (isEgg) {
-    stat1El.textContent = `休息 ${Math.max(1, Math.round(lastElapsedSec))}s`;
-    stat1Lbl.textContent = "本次放空时长";
-  } else if (currentCard.type === "objective") {
-    stat1El.textContent = lastAnswerStatus === "timeout" ? "已超时" : `用时 ${lastElapsedSec.toFixed(1)}s`;
-    stat1Lbl.textContent = lastAnswerStatus === "correct" ? "真实用时 · 答对" : "真实用时 · 已完成";
-  } else {
-    stat1El.textContent = `用时 ${lastElapsedSec.toFixed(1)}s`;
-    stat1Lbl.textContent = "真实用时 · 已体验";
+  const posterCardEl = document.getElementById("poster-card");
+  if (posterCardEl) posterCardEl.dataset.rarity = currentCard.rarity;
+  const thumbImg = document.getElementById("poster-thumb-img");
+  if (thumbImg && currentCard.art && currentCard.art.src) {
+    thumbImg.src = currentCard.art.src;
+    thumbImg.alt = currentCard.name;
   }
 
-  document.getElementById("poster-stat2").textContent = `${counts.challenge}/${counts.totalChallenge} · 彩蛋 ${counts.egg}/${counts.totalEgg}`;
+  const gymLabel = isEgg ? "今日放空 ✓" : "今日健脑 ✓";
+  document.getElementById("poster-gym-label").textContent = gymLabel;
 
-  const rankTag = document.getElementById("poster-rank-tag");
-  const rankEl = document.getElementById("poster-rank");
-  const commentEl = document.getElementById("poster-comment");
-  if (isEgg) {
-    rankTag.textContent = "REST · 休息寄语";
-    rankEl.textContent = currentCard.title;
-    commentEl.textContent = currentCard.closingQuote;
-  } else if (currentCard.type === "objective") {
-    rankTag.textContent = "TAKEAWAY · 一句话带走";
-    rankEl.textContent = currentCard.name;
-    commentEl.textContent = currentCard.takeaway;
-  } else if (currentCard.type === "intuition") {
-    rankTag.textContent = "INSIGHT · 实验观察";
-    rankEl.textContent = currentCard.name;
-    commentEl.textContent = currentCard.commonReveal;
-  } else {
-    rankTag.textContent = "PRACTICE · 演练目标";
-    rankEl.textContent = currentCard.name;
-    commentEl.textContent = currentCard.goal;
+  const rarityEl = document.getElementById("poster-rarity");
+  rarityEl.dataset.rarity = currentCard.rarity;
+  rarityEl.textContent = isEgg ? "彩蛋" : currentCard.rarity;
+
+  const kickerMain = isEgg ? `今日休整 · ${char.ability}` : `今日拉伸 · ${char.ability}`;
+  const kickerSub = currentCard.name;
+  document.getElementById("poster-kicker-main").textContent = kickerMain;
+  document.getElementById("poster-kicker-sub").textContent = kickerSub;
+  document.getElementById("poster-model-name").textContent = model.name;
+  document.getElementById("poster-model-en").textContent = model.en;
+
+  const whyLbl = isEgg ? "为什么需要停一下 · 恢复原理" : "为什么这么练 · 大脑机制";
+  const gainLbl = isEgg ? "放空后能带走 · 恢复习惯" : "练完能带走 · 日常怎么用";
+  document.getElementById("poster-why-lbl").textContent = whyLbl;
+  document.getElementById("poster-gain-lbl").textContent = gainLbl;
+  document.getElementById("poster-principle").textContent = model.principle;
+  document.getElementById("poster-usage").textContent = model.usage;
+
+  const metaLine = `${dateStr} · 已点亮 ${totalUnlocked}/${totalAll}`;
+  document.getElementById("poster-foot-meta").textContent = metaLine;
+
+  const atlasBtnText = document.getElementById("btn-poster-atlas-text");
+  if (atlasBtnText) atlasBtnText.textContent = `图鉴 ${totalUnlocked}/${totalAll}`;
+
+  lastPosterMeta = { gymLabel, kickerMain, kickerSub, whyLbl, gainLbl, principle: model.principle, usage: model.usage, metaLine };
+  showScreen("screen-4", true);
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
+  let line = "";
+  let lines = [];
+  for (let i = 0; i < text.length; i++) {
+    const test = line + text[i];
+    if (ctx.measureText(test).width > maxW && line) {
+      lines.push(line);
+      line = text[i];
+    } else {
+      line = test;
+    }
   }
+  if (line) lines.push(line);
+  if (maxLines && lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+  }
+  lines.forEach((l, idx) => ctx.fillText(l, x, y + idx * lineH));
+  return y + lines.length * lineH;
+}
 
-  const leftChallenge = counts.totalChallenge - counts.challenge;
-  document.getElementById("poster-progress-line").textContent = leftChallenge > 0
-    ? `15 张挑战卡已解锁 ${counts.challenge} 张，还有 ${leftChallenge} 张没解锁`
-    : `15 张挑战卡已全部解锁！彩蛋已解锁 ${counts.egg}/${counts.totalEgg}`;
+function savePosterPNG() {
+  try {
+    const W = 780, H = 1140;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const model = MENTAL_MODELS[currentCard.id] || { name: currentCard.name, en: "" };
+    const isEgg = currentCard.type === "easter";
+    const accent = isEgg ? "#d8b4fe" : "#b8ff00";
 
-  showScreen("screen-4", false);
+    ctx.fillStyle = "#080a14";
+    ctx.fillRect(0, 0, W, H);
+
+    drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 40);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = "#0d101d";
+    ctx.fillRect(28, 28, W - 56, H - 56);
+
+    const imgEl = document.getElementById("poster-thumb-img");
+    const artH = 448;
+    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+      const iw = imgEl.naturalWidth, ih = imgEl.naturalHeight;
+      const boxW = W - 56, boxH = artH;
+      const scale = Math.max(boxW / iw, boxH / ih);
+      const dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(imgEl, 28 + (boxW - dw) / 2, 28 + (boxH - dh) * 0.30, dw, dh);
+    }
+
+    const fade = ctx.createLinearGradient(0, 28, 0, 28 + artH);
+    fade.addColorStop(0, "rgba(8,10,18,0.48)");
+    fade.addColorStop(0.28, "rgba(8,10,18,0)");
+    fade.addColorStop(0.56, "rgba(13,16,29,0.20)");
+    fade.addColorStop(0.86, "rgba(13,16,29,0.92)");
+    fade.addColorStop(1, "#0d101d");
+    ctx.fillStyle = fade;
+    ctx.fillRect(28, 28, W - 56, artH + 4);
+
+    // Top gym dot + label
+    ctx.beginPath();
+    ctx.arc(72, 72, 7, 0, Math.PI * 2);
+    ctx.fillStyle = accent;
+    ctx.fill();
+    ctx.font = "800 21px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "rgba(248,250,252,0.94)";
+    ctx.fillText(lastPosterMeta.gymLabel, 90, 79);
+
+    const tierTxt = isEgg ? "彩蛋" : currentCard.rarity;
+    ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
+    const tw = ctx.measureText(tierTxt).width + 30;
+    drawRoundedRect(ctx, W - 64 - tw, 52, tw, 38, 12);
+    ctx.fillStyle = "rgba(13,16,29,0.50)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(tierTxt, W - 64 - tw + 15, 78);
+
+    // Kicker + Title
+    ctx.font = "700 23px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = accent;
+    ctx.fillText(lastPosterMeta.kickerMain, 68, 514);
+    const kmW = ctx.measureText(lastPosterMeta.kickerMain).width;
+    ctx.font = "500 22px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "rgba(148,163,184,0.75)";
+    ctx.fillText(lastPosterMeta.kickerSub, 68 + kmW + 18, 514);
+
+    ctx.font = "900 48px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(model.name, 68, 578);
+    ctx.font = "500 21px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillStyle = "rgba(148,163,184,0.72)";
+    ctx.fillText(model.en, 68, 614);
+
+    // Why section
+    ctx.fillStyle = "rgba(196,181,253,0.55)";
+    ctx.fillRect(68, 656, 4, 126);
+    ctx.font = "800 21px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "rgba(196,181,253,0.92)";
+    ctx.fillText(lastPosterMeta.whyLbl, 92, 678);
+    ctx.font = "500 27px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "rgba(241,245,249,0.92)";
+    wrapCanvasText(ctx, lastPosterMeta.principle, 92, 720, W - 160, 40, 3);
+
+    // Gain section
+    ctx.fillStyle = accent;
+    ctx.fillRect(68, 822, 4, 126);
+    ctx.font = "800 21px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = accent;
+    ctx.fillText(lastPosterMeta.gainLbl, 92, 844);
+    ctx.font = "600 27px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#ffffff";
+    wrapCanvasText(ctx, lastPosterMeta.usage, 92, 886, W - 160, 40, 3);
+
+    // Footer
+    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(68, 1004);
+    ctx.lineTo(W - 68, 1004);
+    ctx.stroke();
+
+    ctx.font = "800 23px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "rgba(248,250,252,0.90)";
+    ctx.fillText("brain. 脑内小宇宙", 68, 1054);
+    ctx.font = "600 20px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillStyle = "rgba(148,163,184,0.78)";
+    const mw = ctx.measureText(lastPosterMeta.metaLine).width;
+    ctx.fillText(lastPosterMeta.metaLine, W - 68 - mw, 1054);
+
+    ctx.restore();
+    drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 40);
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const dataUrl = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = `brain-脑内小宇宙-${model.name}.png`;
+    a.click();
+    showToastMessage("今日健脑打卡图已保存");
+  } catch (err) {
+    showToastMessage("本地打开模式直接截图即可分享");
+  }
 }
 
 document.getElementById("btn-to-poster").addEventListener("pointerup", () => {
   openPoster();
+});
+
+document.getElementById("btn-poster-atlas").addEventListener("click", () => {
+  SoundFX.init();
+  AtlasStore.open();
+});
+
+document.getElementById("btn-save-poster").addEventListener("click", () => {
+  SoundFX.init();
+  savePosterPNG();
 });
 
 document.getElementById("btn-again").addEventListener("pointerup", () => {
@@ -5844,13 +6227,13 @@ document.getElementById("btn-again").addEventListener("pointerup", () => {
 });
 
 document.getElementById("btn-share").addEventListener("pointerup", () => {
-  const shareText = `我在解压健脑房解锁了「${currentCard.name}」。${currentCard.hook} 你也来撕一包？`;
+  const model = MENTAL_MODELS[currentCard.id] || { name: currentCard.name };
+  const char = CHARACTERS[currentCard.character] || CHARACTERS.qiaoqiao;
+  const shareText = `brain. 脑内小宇宙 · ${lastPosterMeta.gymLabel}｜「${char.ability} · ${model.name}」：${lastPosterMeta.principle} ${lastPosterMeta.usage}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(shareText).catch(() => {});
   }
-  const toast = document.getElementById("global-toast");
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2200);
+  showToastMessage("健脑打卡文案已复制");
 });
 
 AtlasStore.syncUI();
